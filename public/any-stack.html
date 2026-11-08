@@ -17,21 +17,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#100e0a">
 <title>Marketo, Dynamics 365, Klaviyo, Power BI out of sync? Nova keeps them in step</title>
-<meta name="description" content="Whatever your marketing and sales tools are, they drift apart: duplicates, sync errors, misrouted leads, numbers that don't match. Nova, an AI teammate in Slack, keeps them in step and asks you about the tricky fixes.">
+<meta name="description" content="Whatever your marketing and sales tools are, they drift apart: duplicates, sync errors, misrouted leads, numbers that don't match. Nova, an AI teammate in Slack or Teams, keeps them in step and asks you about the tricky fixes.">
 <link rel="canonical" href="https://mouline.co.uk/any-stack.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mouline">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://mouline.co.uk/any-stack.html">
 <meta property="og:title" content="Your tools stopped agreeing. Nova keeps them in step.">
-<meta property="og:description" content="Marketo, Dynamics 365, Klaviyo, Power BI, Looker or Braze: an AI teammate in Slack that keeps them in step.">
+<meta property="og:description" content="Marketo, Dynamics 365, Klaviyo, Power BI, Looker or Braze: an AI teammate in Slack or Teams that keeps them in step.">
 <meta property="og:image" content="https://mouline.co.uk/og-any-stack.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Tangled threads between marketing and sales tools.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Your tools stopped agreeing. Nova keeps them in step.">
-<meta name="twitter:description" content="Marketo, Dynamics 365, Klaviyo, Power BI, Looker or Braze: an AI teammate in Slack that keeps them in step.">
+<meta name="twitter:description" content="Marketo, Dynamics 365, Klaviyo, Power BI, Looker or Braze: an AI teammate in Slack or Teams that keeps them in step.">
 <meta name="twitter:image" content="https://mouline.co.uk/og-any-stack.png">
 <meta name="twitter:image:alt" content="Tangled threads between marketing and sales tools.">
 <link rel="apple-touch-icon" href="/logo-512.png">
@@ -76,7 +76,7 @@ a{color:inherit}
 .btn.big{font-size:17px;padding:17px 30px}
 
 /* ---------- the story: a tall track with a pinned stage ---------- */
-#story{position:relative;height:330vh}
+#story{position:relative;height:420vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
   background:radial-gradient(60% 55% at 50% 62%,rgba(255,90,74,var(--warm,.10)),transparent 70%),var(--night)}
 #threads{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
@@ -89,6 +89,8 @@ a{color:inherit}
 .beat.on{opacity:1;transform:none}
 .beat em{font-style:italic;font-weight:400;color:var(--coral)}
 @media(min-width:900px){.beat{max-width:none;white-space:nowrap}}
+/* "from your Slack." takes its own line */
+.beat em.own{display:block}
 
 /* the tools: plain wordmarks on spools, either side of the threads */
 .tools{position:absolute;inset:0;z-index:3;pointer-events:none}
@@ -105,7 +107,7 @@ a{color:inherit}
 @media(max-width:700px){.t{height:30px;padding:0 11px;font-size:13px}.t i,.t b{display:none}}
 
 /* where a thread snags: a red knot and one word */
-.snag{position:absolute;left:0;top:0;z-index:4;font:600 14px/1.2 var(--sans);color:#fff;white-space:nowrap;padding:4px 9px;border-radius:6px;
+.snag{position:absolute;left:0;top:0;z-index:9;transition:background-color .3s;font:600 14px/1.2 var(--sans);color:#fff;white-space:nowrap;padding:4px 9px;border-radius:6px;
   background:#c8382a;box-shadow:0 6px 18px -6px rgba(0,0,0,.8);pointer-events:none;will-change:transform,opacity}
 @media(max-width:700px){.snag{font-size:12.5px;padding:3px 7px}}
 
@@ -115,21 +117,66 @@ a{color:inherit}
 .nova span{font:600 12.5px/1 var(--sans);color:#f0a08e}
 @media(max-width:700px){.nova img{width:44px;height:44px}}
 
-/* the one question Nova brings to a person, in Slack */
-.dock{position:absolute;z-index:8;left:50%;bottom:clamp(24px,5vh,56px);transform:translateX(-50%);width:min(460px,calc(100% - 32px))}
-.card{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:14px;background:#fff;color:#1d1c1d;font-family:'Lato',var(--sans);
-  box-shadow:0 24px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(242,179,61,.6);opacity:0;transform:translateY(20px);pointer-events:none;
-  visibility:hidden;transition:opacity .45s,transform .45s,visibility 0s .45s}
-/* hidden means out of the tab order too, until its scene */
-.card.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition-delay:0s}
-.card img{width:36px;height:36px;border-radius:8px;flex:none}
-.card .txt{flex:1;min-width:0;font-size:15px;line-height:1.3}
-.card .txt b{display:block;font-weight:900;font-size:14px}
-.card .txt b span{font-size:10px;font-weight:700;background:#e8e8e8;color:#616061;border-radius:2px;padding:1px 4px;margin-left:5px;vertical-align:1px}
-.approve{font:900 15px/1 'Lato',var(--sans);background:#007a5a;color:#fff;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;flex:none}
+/* the channel Nova lives in, docked under the threads: each fixed snag becomes one line here,
+   then the one question Nova brings to a person. Slack by default, Teams on the switch. */
+.dock{position:absolute;z-index:8;left:50%;bottom:clamp(24px,5vh,56px);transform:translateX(-50%);width:min(500px,calc(100% - 32px))}
+@media(max-width:700px){.dock{bottom:40px}}
+.chat{--ok:#007a5a;--okg:rgba(0,122,90,.55);--okd:#e8f3ec;border-radius:12px;background:#fff;color:#1d1c1d;font-family:'Lato',var(--sans);overflow:hidden;
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(246,242,233,.12)}
+.ch-head{display:flex;align-items:center;justify-content:space-between;gap:10px;height:40px;padding:0 6px 0 14px;border-bottom:1px solid #e8e8e8;font-weight:900;font-size:15px}
+.ch-name{display:flex;align-items:center;gap:6px}
+.ch-name .hash{color:#616061;font-weight:400}
+.sw{display:flex;background:#efefef;border-radius:999px;padding:2px}
+.sw button{font:700 12px/1 'Lato',var(--sans);border:0;background:transparent;color:#616061;border-radius:999px;padding:7px 11px;cursor:pointer}
+.sw button[aria-pressed="true"]{background:#fff;color:#1d1c1d;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.ch-body{display:flex;gap:10px;padding:10px 14px 12px}
+.av{width:36px;height:36px;border-radius:8px;flex:none}
+.ch-main{flex:1;min-width:0}
+.who{display:block;font-weight:900;font-size:14px;line-height:18px}
+.who span{font-size:10px;font-weight:700;background:#e8e8e8;color:#616061;border-radius:2px;padding:1px 4px;margin-left:5px;vertical-align:1px}
+/* a fixed window: new lines arrive at the bottom and push the older ones up and out */
+.msgs{height:122px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;margin:0 -10px -10px;padding:0 10px 10px}
+@media(max-width:700px){.msgs{height:106px}}
+@media(max-width:700px) and (max-height:700px){.msgs{height:72px}}
+.msg{display:none;flex:none;align-items:center;gap:8px;margin:0 0 0 -8px;padding:4px 8px;border-radius:6px;font-size:15px;line-height:1.3;transition:background-color .4s,box-shadow .4s}
+@media(max-width:700px){.msg{font-size:14px}}
+.msg.on{display:flex;animation:arrive .35s ease-out}
+/* a line that no longer fits whole has scrolled away */
+.msg.gone{visibility:hidden}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg i{width:9px;height:9px;border-radius:50%;background:var(--pc);flex:none}
+/* the line Nova just posted wears its thread's colour */
+.msg.hot{background:color-mix(in srgb,var(--pc) 18%,#fff);box-shadow:inset 3px 0 0 var(--pc)}
+.msg.q{margin:4px 0 0;padding:0;gap:12px}
+.msg.q > span{flex:1;min-width:0}
+.typing{display:flex;gap:4px;padding:8px 0 6px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#b5b5b5;animation:typing 1.2s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typing{0%,60%,100%{opacity:.35}30%{opacity:1}}
+.msgs.started .typing{display:none}
+.msgs.full{justify-content:flex-end}
+/* a short phone keeps every line to one row, so two fit */
+@media(max-width:700px) and (max-height:700px){.msg[data-k]{display:none;white-space:nowrap}.msg[data-k].on{display:block;overflow:hidden;text-overflow:ellipsis}.msg[data-k] i{display:inline-block;margin-right:8px;vertical-align:1px}}
+.approve{font:900 15px/1 'Lato',var(--sans);background:var(--ok);color:#fff;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;flex:none}
 .approve:not(:disabled){animation:nudge 1.8s ease-in-out infinite}
-@keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(0,122,90,.55)}50%{box-shadow:0 0 0 9px rgba(0,122,90,0)}}
-.approve:disabled{background:#e8f3ec;color:#007a5a;cursor:default}
+@keyframes nudge{0%,100%{box-shadow:0 0 0 0 var(--okg)}50%{box-shadow:0 0 0 9px transparent}}
+.approve:disabled{background:var(--okd);color:var(--ok);cursor:default}
+/* the same channel in Microsoft Teams */
+.chat[data-app="teams"]{--ok:#5b5fc7;--okg:rgba(91,95,199,.55);--okd:#e8e9f8;background:#f5f5f5;color:#242424;font-family:'Segoe UI',var(--sans)}
+.chat[data-app="teams"] .ch-head{background:#4f52b2;color:#fff;border-bottom:0;font-weight:700}
+.chat[data-app="teams"] .ch-name .hash{display:none}
+.chat[data-app="teams"] .ch-name::before{content:"";width:18px;height:18px;border-radius:4px;background:#7f85f5;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.chat[data-app="teams"] .sw{background:rgba(255,255,255,.16)}
+.chat[data-app="teams"] .sw button{color:#e6e7fb;font-family:'Segoe UI',var(--sans)}
+.chat[data-app="teams"] .sw button[aria-pressed="true"]{background:#fff;color:#4f52b2}
+.chat[data-app="teams"] .av{border-radius:50%}
+.chat[data-app="teams"] .who{font-weight:600;font-size:13px}
+.chat[data-app="teams"] .who span{display:none}
+.chat[data-app="teams"] .msgs{gap:3px}
+.chat[data-app="teams"] .msg{margin-left:0;padding:4px 10px;background:#fff;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.1);font-size:14px}
+.chat[data-app="teams"] .msg.hot{background:color-mix(in srgb,var(--pc) 16%,#fff);box-shadow:inset 3px 0 0 var(--pc),0 1px 2px rgba(0,0,0,.1)}
+.chat[data-app="teams"] .msg.q{padding:8px 8px 8px 10px}
+.chat[data-app="teams"] .approve{border-radius:4px;font:600 14px/1 'Segoe UI',var(--sans);padding:10px 16px}
 
 /* the gap, as one number: the records Dynamics 365 is short of Marketo */
 .hud{position:absolute;z-index:6;right:clamp(16px,5vw,72px);bottom:clamp(40px,7vh,64px);text-align:right;pointer-events:none;transition:opacity .4s}
@@ -153,6 +200,7 @@ a{color:inherit}
 .btn.ghost:hover{background:rgba(246,242,233,.08)}
 .ask .fine{margin:18px 0 0;font-size:14px;color:var(--paper-dim)}
 .ask .fine a{color:var(--paper)}
+.ask .fine + .fine{margin-top:8px}
 
 /* ---------- the site footer, as on hubspot-salesforce.html ---------- */
 .sitefoot{padding:56px clamp(16px,5vw,72px) 40px;background:var(--night-2);border-top:1px solid #2a251c}
@@ -173,8 +221,11 @@ html:not(.js) #story{height:auto}
 html:not(.js) .stage{position:relative;height:auto;padding:110px 0 40px}
 html:not(.js) .beats{position:relative;top:0}
 html:not(.js) .beat{position:static;opacity:1;transform:none;margin:0 0 18px;white-space:normal}
-html:not(.js) .dock,html:not(.js) .cue,html:not(.js) .illus{display:none}
-@media(prefers-reduced-motion:reduce){.cue::after,.approve:not(:disabled){animation:none}.beat,.card{transition:none}}
+html:not(.js) .cue,html:not(.js) .illus,html:not(.js) .hud,html:not(.js) .sw,html:not(.js) .typing{display:none}
+html:not(.js) .dock{position:relative;left:auto;bottom:auto;transform:none;width:auto;max-width:500px;margin:28px clamp(16px,5vw,72px) 0}
+html:not(.js) .msgs{height:auto}
+html:not(.js) .msg{display:flex;white-space:normal}
+@media(prefers-reduced-motion:reduce){.cue::after,.approve:not(:disabled),.typing i,.msg.on{animation:none}.beat,.msg,.snag{transition:none}}
 </style>
 </head>
 <body>
@@ -194,15 +245,34 @@ html:not(.js) .dock,html:not(.js) .cue,html:not(.js) .illus{display:none}
 
     <div class="beats">
       <h1 class="beat on" data-beat="0">Your tools stopped <em>agreeing.</em></h1>
-      <h2 class="beat" data-beat="1">Nova keeps them <em>in step.</em></h2>
+      <h2 class="beat" data-beat="1">Nova keeps them in step, <em class="own">from your <span id="appname">Slack</span>.</em></h2>
       <h2 class="beat" data-beat="2">You approve the <em>tricky ones.</em></h2>
     </div>
 
-    <div class="dock">
-      <div class="card" id="card" role="group" aria-label="Nova asks for approval">
-        <img src="img/nova-avatar.jpg" alt="">
-        <div class="txt"><b>Nova<span>APP</span></b>3 Marketo leads are already in Dynamics 365. Merge?</div>
-        <button class="approve" id="approve" type="button">Approve</button>
+    <div class="dock" id="dock">
+      <div class="chat" id="chat" data-app="slack" role="group" aria-label="Nova in your team channel">
+        <div class="ch-head">
+          <span class="ch-name"><span class="hash">#</span>revops</span>
+          <div class="sw" role="group" aria-label="Chat app">
+            <button type="button" data-app="slack" aria-pressed="true">Slack</button>
+            <button type="button" data-app="teams" aria-pressed="false">Teams</button>
+          </div>
+        </div>
+        <div class="ch-body">
+          <img class="av" src="img/nova-avatar.jpg" alt="">
+          <div class="ch-main">
+            <b class="who">Nova<span>APP</span></b>
+            <div class="msgs" id="msgs">
+              <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+              <p class="msg" data-k="0" style="--pc:#e8a33d"><i></i>Merged 3 duplicates</p>
+              <p class="msg" data-k="1" style="--pc:#2bb3a3"><i></i>Re-sent 12 records that failed to sync</p>
+              <p class="msg" data-k="2" style="--pc:#9d8cff"><i></i>Moved 4 leads to the right owner</p>
+              <p class="msg" data-k="3" style="--pc:#e46fb0"><i></i>Filled 9 missing fields before the report</p>
+              <p class="msg" data-k="4" style="--pc:#7fae8c"><i></i>Marketo 1,204 = Dynamics 1,204</p>
+              <div class="msg q" id="card"><span>3 Marketo leads are already in Dynamics 365. Merge?</span><button class="approve" id="approve" type="button">Approve</button></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -218,6 +288,7 @@ html:not(.js) .dock,html:not(.js) .cue,html:not(.js) .illus{display:none}
     <a class="btn big" href="https://control.mouline.co.uk/install" data-loc="closing">Add Nova to Slack</a>
     <a class="btn big ghost" href="https://calendar.app.google/oUFUi6YCjYuzDyt58" target="_blank" rel="noopener" data-loc="closing">Book a call</a>
   </div>
+  <p class="fine"><a href="https://calendar.app.google/oUFUi6YCjYuzDyt58" target="_blank" rel="noopener" data-loc="teams">Using Teams? Book a call</a></p>
   <p class="fine">Free to try. <a href="get-started.html">Setup guide</a></p>
 </section>
 </main>
@@ -281,6 +352,7 @@ html:not(.js) .dock,html:not(.js) .cue,html:not(.js) .illus{display:none}
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var story = $('#story'), stage = $('.stage'), svg = $('#threads'), toolsEl = $('#tools'), nova = $('#nova');
   var beats = [].slice.call(document.querySelectorAll('.beat')), card = $('#card'), cue = $('#cue'), top = $('.top'), hud = $('#hud'), gapEl = $('#gap'), illus = $('.illus');
+  var dock = $('#dock'), chat = $('#chat'), msgsEl = $('#msgs'), msgs = [].slice.call(document.querySelectorAll('.msg[data-k]'));
   var NS = 'http://www.w3.org/2000/svg';
 
   /* ---------- the tools, from the job posts in specs/2026-11-08-other-tools-landing-tools.md ----------
@@ -291,8 +363,16 @@ html:not(.js) .dock,html:not(.js) .cue,html:not(.js) .illus{display:none}
   var N = LEFT.length;
   /* in the tangle each thread lands on the wrong row */
   var CROSS = [3, 5, 0, 6, 1, 2, 4];
-  /* four threads snag; one word each */
-  var SNAGS = [[0,'duplicate'],[1,'sync failed'],[3,'wrong owner'],[5,'missing field']];
+  /* five threads snag, one word each, and Nova fixes them in this order: [row, word, colour]. Each
+     fix posts the matching line in the channel (.msg[data-k]), in the thread's colour. The lead pair's
+     counts are the last fix, so 17 missing goes to 0 just before the question.
+     The colours are repeated as --pc on each .msg, so the list reads the same without script. */
+  var SNAGS = [[2,'duplicate','#e8a33d'],[1,'sync failed','#2bb3a3'],[3,'wrong owner','#9d8cff'],[5,'missing field','#e46fb0'],[0,"numbers don't match",'#7fae8c']];
+  var snagOf = {}; SNAGS.forEach(function(s, k){ snagOf[s[0]] = k; });
+
+  /* the story's timeline, as scroll progress */
+  var FIX0 = .24, FIXSTEP = .075, FIXDUR = .11, END = .72;
+  function fixOf(k){ return ss(FIX0 + k * FIXSTEP, FIX0 + k * FIXSTEP + FIXDUR, prog); }
 
   function pill(name, color, side, i){
     var d = document.createElement('div');
@@ -306,6 +386,10 @@ html:not(.js) .dock,html:not(.js) .cue,html:not(.js) .illus{display:none}
   var cL = document.createElement('b'), cR = document.createElement('b');
   cL.textContent = '1,204'; cR.textContent = '1,187'; L[0].appendChild(cL); R[0].appendChild(cR);
 
+  /* a soft glow for the thread whose line Nova just posted */
+  var defs = document.createElementNS(NS, 'defs');
+  defs.innerHTML = '<filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+  svg.appendChild(defs);
   var paths = [], packets = [], snags = [];
   for (var i = 0; i < N; i++) {
     var p = document.createElementNS(NS, 'path');
@@ -320,34 +404,51 @@ html:not(.js) .dock,html:not(.js) .cue,html:not(.js) .illus{display:none}
     var k = document.createElementNS(NS, 'circle'); k.setAttribute('r', '5'); k.setAttribute('fill', '#ff5a4a');
     svg.appendChild(k);
     var t = document.createElement('div'); t.className = 'snag'; t.textContent = s[1]; stage.appendChild(t);
-    snags.push({ row: s[0], knot: k, tag: t });
+    snags.push({ row: s[0], knot: k, tag: t, col: s[2] });
   });
 
   /* ---------- layout ---------- */
   var G = {};
   function rnd(seed){ var x = Math.sin(seed * 127.1) * 43758.5453; return x - Math.floor(x); }
+  function hexRgb(h){ return [1, 3, 5].map(function(j){ return parseInt(h.substr(j, 2), 16); }); }
   function layout(){
     var W = stage.clientWidth, H = stage.clientHeight, mobile = W < 700;
+    /* the window is always tall enough for the question, whatever the app and the width */
+    msgsEl.style.height = '';
+    var wasOn = card.classList.contains('on'); card.classList.add('on');
+    var need = card.offsetHeight + 10; if (!wasOn) card.classList.remove('on');
+    if (need > msgsEl.clientHeight) msgsEl.style.height = need + 'px';
+    var sr = stage.getBoundingClientRect();
     var bt = 0;
     beats.forEach(function(b){ bt = Math.max(bt, b.offsetHeight); });
     var y0 = $('.beats').offsetTop + bt + (mobile ? 40 : 56);
-    var y1 = H - (mobile ? 200 : 150);
-    /* a short screen never packs the rows tighter than a pill and a gap: they run lower, down to
-       the stage's edge, and if they still don't fit the middle rows step out ("Your tool" stays) */
-    var minGap = L[0].offsetHeight + 10, rows = N;
-    if ((y1 - y0) / (N - 1) < minGap) {
-      y1 = Math.min(y0 + minGap * (N - 1), H - L[0].offsetHeight / 2 - 12);
-      rows = Math.max(3, Math.min(N, Math.floor((y1 - y0) / minGap) + 1));
-      y1 = y0 + minGap * (rows - 1);
-    }
-    var show = []; for (var i = 0; i < N; i++) show.push(i < rows - 1 || i === N - 1);
     var gut = mobile ? 16 : Math.max(24, W * 0.05);
     var wL = 0, wR = 0;
     L.forEach(function(e){ wL = Math.max(wL, e.offsetWidth); });
     R.forEach(function(e){ wR = Math.max(wR, e.offsetWidth); });
     var span = mobile ? W - 2 * gut - 12 - wL - wR : Math.min(560, W - 2 * gut - 12 - wL - wR);
     var x0 = (W - (wL + span + wR + 12)) / 2 + 6;
-    G = { W: W, H: H, mobile: mobile, lx: x0 + wL, rx: x0 + wL + span, y0: y0, y1: y1, span: span, ph: L[0].offsetHeight };
+    var lx = x0 + wL, rx = x0 + wL + span, ph = L[0].offsetHeight, rEdge = rx + 6 + wR;
+    /* the threads end above the channel; the big number sits beside it, or above it where they'd touch */
+    var dr = dock.getBoundingClientRect(), dTop = dr.top - sr.top, floor = dTop - (mobile ? 14 : 22);
+    hud.style.bottom = '';
+    var hr = hud.getBoundingClientRect();
+    if (hr.right > dr.left - 8 && hr.left < dr.right + 8 && hr.bottom > dr.top - 8) {
+      hud.style.bottom = (H - dTop + 10) + 'px'; hr = hud.getBoundingClientRect();
+    }
+    var hudBeside = hr.left - sr.left > rEdge + 12;
+    if (!hudBeside) floor = Math.min(floor, hr.top - sr.top - 8);
+    var y1 = floor - ph / 2;
+    /* a short screen never packs the rows tighter than a pill and a gap: if they don't fit,
+       the middle rows step out ("Your tool" stays) */
+    var minGap = ph + (mobile ? 8 : 10), rows = N;
+    if ((y1 - y0) / (N - 1) < minGap) {
+      rows = Math.max(3, Math.min(N, Math.floor((y1 - y0) / minGap) + 1));
+      /* the tiniest screens keep three rows by packing them closer, down to a hair between pills */
+      y1 = rows > 3 ? y0 + minGap * (rows - 1) : Math.max(y0 + (ph + 2) * 2, Math.min(y1, y0 + minGap * 2));
+    }
+    var show = []; for (var i = 0; i < N; i++) show.push(i < rows - 1 || i === N - 1);
+    G = { W: W, H: H, mobile: mobile, lx: lx, rx: rx, y0: y0, y1: y1, span: span, ph: ph };
     G.cx = (G.lx + G.rx) / 2; G.cy = (y0 + y1) / 2;
     G.show = show; G.ys = [];
     for (i = 0; i < N; i++) G.ys.push(show[i] ? y0 + (rows > 1 ? (y1 - y0) * Math.min(i, rows - 1) / (rows - 1) : 0) : (y0 + y1) / 2);
@@ -357,9 +458,13 @@ html:not(.js) .dock,html:not(.js) .cue,html:not(.js) .illus{display:none}
     L.forEach(function(e, i){ e.style.transform = 'translate(' + (G.lx - e.offsetWidth - 6) + 'px,' + (G.ys[i] - G.ph / 2) + 'px)'; });
     R.forEach(function(e, i){ e.style.transform = 'translate(' + (G.rx + 6) + 'px,' + (G.ys[i] - G.ph / 2) + 'px)'; });
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    /* the big number only shows where it clears the right-hand tools */
-    var hr = hud.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-    G.hudOk = hr.left - sr.left > G.rx + 6 + wR + 12 || hr.top - sr.top > G.y1 + G.ph / 2 + 12;
+    G.hudOk = hudBeside || hr.top - sr.top >= G.y1 + G.ph / 2 + 8;
+    /* where a snag's word flies to: the channel's message column, where its line lands */
+    var mr = msgsEl.getBoundingClientRect();
+    G.tx = mr.left - sr.left + 10; G.mx = mr.top - sr.top; G.my = mr.bottom - sr.top - 10;
+    /* the scroll cue sits beside the channel; a phone needs no cue */
+    if (!mobile) { cue.style.left = (dr.right - sr.left + 34) + 'px'; cue.style.bottom = (H - (dr.bottom - sr.top)) + 'px'; cue.style.display = ''; }
+    else cue.style.display = 'none';
     var nw = nova.offsetWidth, ih = nova.querySelector('img').offsetHeight;
     nova.style.transform = 'translate(' + (G.cx - nw / 2) + 'px,' + (G.cy - ih / 2) + 'px)';
     G.nw = nw; G.ih = ih;
@@ -408,62 +513,89 @@ html:not(.js) .dock,html:not(.js) .cue,html:not(.js) .illus{display:none}
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', function(){ layout(); onScroll(); });
 
+  var POSTED = .62; /* how far a fix has to be before its line is in the channel */
   function frame(now){
     /* nothing to draw while the stage is off screen */
     var sr = stage.getBoundingClientRect();
     if (sr.bottom <= 0 || sr.top >= innerHeight) { requestAnimationFrame(frame); return; }
     var t = now / 1000;
-    var e = ss(.24, .52, prog);           /* tangle -> in step */
-    var b = prog < .3 ? 0 : prog < .62 ? 1 : 2;
+    var e = ss(FIX0, FIX0 + 4 * FIXSTEP + FIXDUR, prog);   /* the threads with no snag come along with the rest */
+    var fx = SNAGS.map(function(s, k){ return fixOf(k); });
+    var b = prog < .22 ? 0 : prog < END ? 1 : 2;
     if (b !== beatOn) { beats[beatOn].classList.remove('on'); beats[b].classList.add('on'); beatOn = b; if (b === 2) trackEvt('story_end'); }
+
+    /* the channel: one line per fixed snag, then the question; the newest pain line glows */
+    var posted = 0;
+    msgs.forEach(function(m, k){ var on = fx[k] > POSTED; m.classList.toggle('on', on); if (on) posted = k + 1; });
     card.classList.toggle('on', b === 2);
-    /* on a phone the card takes the bottom of the stage, so the number and the label step aside */
-    hud.style.opacity = !G.hudOk || (G.mobile && b === 2) ? 0 : 1;
-    illus.style.opacity = G.mobile && b === 2 ? 0 : 1;
+    msgsEl.classList.toggle('started', posted > 0);
+    var hot = b === 2 ? -1 : posted - 1;
+    msgs.forEach(function(m, k){ m.classList.toggle('hot', k === hot); });
+    /* newest at the bottom; older lines show only while they fit whole */
+    var room = msgsEl.clientHeight - 10, all = msgs.concat(card), used = 0;
+    for (var j = all.length - 1; j >= 0; j--) {
+      var el = all[j]; if (!el.classList.contains('on')) continue;
+      used += el.offsetHeight + 3; el.classList.toggle('gone', el !== card && used > room + 3);
+    }
+    /* lines sit under Nova's name until they fill the window, then the newest stays at the bottom */
+    msgsEl.classList.toggle('full', used > room + 3);
+    /* the next line lands just under the last one, or at the bottom once the window is full */
+    G.landY = used > room - 30 ? G.my : G.mx + used + 26;
+
+    hud.style.opacity = G.hudOk ? 1 : 0;
     cue.style.opacity = prog < .05 ? 1 : 0;
     stage.style.setProperty('--warm', (.10 * (1 - e)).toFixed(3));
 
     var red = [255, 90, 74], dim = [125, 118, 104], coral = [224, 86, 63];
     for (var i = 0; i < N; i++) {
-      var P = geom(i, e, t), p = paths[i];
+      var k = snagOf[i], snagged = k !== undefined, ei = snagged ? fx[k] : e;
+      var P = geom(i, ei, t), p = paths[i];
       p.setAttribute('d', d(P));
-      var snagged = SNAGS.some(function(s){ return s[0] === i; });
-      var col = mix(snagged ? red : dim, coral, e);
+      var col = mix(snagged ? red : dim, coral, ei), glow = snagged && k === hot ? ss(POSTED, 1, ei) : 0;
+      if (glow) col = mix(col, hexRgb(SNAGS[k][2]), glow);
       p.setAttribute('stroke', 'rgb(' + col.join(',') + ')');
-      p.setAttribute('stroke-width', (i === 0 ? 2.6 : 1.8).toString());
-      p.setAttribute('stroke-opacity', (0.55 + 0.45 * e).toFixed(2));
-      p.setAttribute('stroke-dasharray', snagged && e < .5 ? '7 6' : 'none');
+      p.setAttribute('stroke-width', ((i === 0 ? 2.6 : 1.8) + glow * 1.4).toString());
+      p.setAttribute('stroke-opacity', (0.55 + 0.45 * ei).toFixed(2));
+      p.setAttribute('stroke-dasharray', snagged && ei < .5 ? '7 6' : 'none');
+      if (glow > .05) p.setAttribute('filter', 'url(#glow)'); else p.removeAttribute('filter');
       /* in step, records flow along every thread */
       var pk = packets[i];
-      if (e > .95 && !reduced) {
+      if (ei > .95 && !reduced) {
         var len = p.getTotalLength(), s = ((t * 0.22 + i * 0.137) % 1) * len, q = p.getPointAtLength(s);
-        pk.setAttribute('cx', q.x); pk.setAttribute('cy', q.y); pk.style.opacity = Math.min(1, (e - .95) * 20) * .9;
+        pk.setAttribute('cx', q.x); pk.setAttribute('cy', q.y); pk.style.opacity = Math.min(1, (ei - .95) * 20) * .9;
       } else pk.style.opacity = 0;
     }
-    /* each word sits beside its knot; words that would touch are pushed apart, top to bottom */
+    /* each word sits beside its knot; words that would touch are pushed apart, top to bottom.
+       As its thread straightens, the word takes the thread's colour and flies down into the channel. */
     var boxes = [];
     snags.forEach(function(s, j){
-      var P = geom(s.row, e, t), M = P[3], o = Math.max(0, 1 - e * 2.5);
-      s.knot.setAttribute('cx', M[0]); s.knot.setAttribute('cy', M[1]); s.knot.style.opacity = o;
+      var f = fx[j], P = geom(s.row, f, t), M = P[3];
+      var ko = G.show[s.row] ? Math.max(0, 1 - f * 2.5) : 0;
+      s.knot.setAttribute('cx', M[0]); s.knot.setAttribute('cy', M[1]); s.knot.style.opacity = ko;
       var tw = s.tag.offsetWidth, th = s.tag.offsetHeight, x = M[0] + (j % 2 ? -tw - 10 : 10);
       /* keep the word between the two columns, off the tool names, whenever it fits there */
       var lo = G.lx + 4, hi = G.rx - tw - 4;
       x = hi > lo ? Math.min(hi, Math.max(lo, x)) : Math.min(G.W - tw - 8, Math.max(8, x));
-      if (!G.show[s.row]) o = 0;
-      s.knot.style.opacity = o;
-      boxes.push({ s: s, x: x, y: M[1] - th - 6, w: tw, h: th, o: G.mobile && j > 2 ? 0 : o });
+      var o = G.show[s.row] ? (reduced ? 1 - ss(.1, .4, f) : 1 - ss(.52, POSTED, f)) : 0;
+      var y = M[1] - th - 6;
+      /* never over Nova's face: a word that would cover it moves just above or below */
+      var nl = G.cx - G.nw / 2 - 6, nr = G.cx + G.nw / 2 + 6, nt = G.cy - G.ih / 2 - 6, nb = G.cy + G.ih / 2 + 22;
+      if (nova.style.opacity > 0 && x < nr && x + tw > nl && y < nb && y + th > nt) y = y + th / 2 < G.cy ? nt - th - 2 : nb + 2;
+      boxes.push({ s: s, x: x, y: y, w: tw, h: th, o: o, f: reduced ? 0 : ss(.08, .55, f) });
     });
     boxes.sort(function(a, b){ return a.y - b.y; });
     boxes.forEach(function(b, k){
       for (var m = 0; m < k; m++) { var a = boxes[m];
-        if (a.o && b.o && b.x < a.x + a.w + 6 && a.x < b.x + b.w + 6 && b.y < a.y + a.h + 8) b.y = a.y + a.h + 8; }
-      b.s.tag.style.transform = 'translate(' + b.x + 'px,' + b.y + 'px)'; b.s.tag.style.opacity = b.o;
+        if (a.o && b.o && !a.f && !b.f && b.x < a.x + a.w + 6 && a.x < b.x + b.w + 6 && b.y < a.y + a.h + 8) b.y = a.y + a.h + 8; }
+      var x = b.x + (G.tx - b.x) * b.f, y = b.y + (G.landY - b.h - b.y) * b.f;
+      b.s.tag.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; b.s.tag.style.opacity = b.o;
+      b.s.tag.style.backgroundColor = b.f > .02 ? b.s.col : '';
     });
-    nova.style.opacity = ss(.38, .5, prog);
-    var m = e > .6;
-    L[0].classList.toggle('match', m); R[0].classList.toggle('match', m);
-    R[0].lastChild.textContent = m ? '1,204' : '1,187';
-    gapEl.textContent = m ? '0' : '17'; hud.classList.toggle('zero', m);
+    nova.style.opacity = ss(.18, .26, prog);
+    var match = fx[snagOf[0]] > POSTED;
+    L[0].classList.toggle('match', match); R[0].classList.toggle('match', match);
+    R[0].lastChild.textContent = match ? '1,204' : '1,187';
+    gapEl.textContent = match ? '0' : '17'; hud.classList.toggle('zero', match);
     requestAnimationFrame(frame);
   }
 
@@ -471,6 +603,20 @@ html:not(.js) .dock,html:not(.js) .cue,html:not(.js) .illus{display:none}
     if (approved) return; approved = true;
     var b = $('#approve'); b.textContent = 'Approved'; b.disabled = true;
     trackEvt('approve_click');
+  });
+
+  /* Slack or Teams: the same channel, the same lines */
+  var sw = [].slice.call(document.querySelectorAll('.sw button')), appName = $('#appname');
+  sw.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var app = btn.getAttribute('data-app');
+      if (chat.getAttribute('data-app') === app) return;
+      chat.setAttribute('data-app', app);
+      sw.forEach(function(o){ o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'); });
+      appName.textContent = app === 'teams' ? 'Teams' : 'Slack';
+      trackEvt('chat_switch', { app: app });
+      layout();
+    });
   });
 
   function start(){ layout(); onScroll(); requestAnimationFrame(frame); }
