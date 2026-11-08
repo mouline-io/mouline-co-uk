@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-26MXN99LBQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* ?pain= marks which outreach angle brought the reader; it goes on the page view and every event (utm_* is read by GA itself) */
+  var pain = new URLSearchParams(location.search).get('pain');
+  window.PAIN = /^(other-tools)$/.test(pain || '') ? pain : undefined;
+  gtag('config', 'G-26MXN99LBQ', window.PAIN ? { pain: window.PAIN } : {});
+  document.documentElement.classList.add('js');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100e0a">
+<title>Marketo, Dynamics 365, Klaviyo, Power BI out of sync? Nova keeps them in step</title>
+<meta name="description" content="Whatever your marketing and sales tools are, they drift apart: duplicates, sync errors, misrouted leads, numbers that don't match. Nova, an AI teammate in Slack, keeps them in step and asks you about the tricky fixes.">
+<link rel="canonical" href="https://mouline.co.uk/any-stack.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mouline">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://mouline.co.uk/any-stack.html">
+<meta property="og:title" content="Your tools stopped agreeing. Nova keeps them in step.">
+<meta property="og:description" content="Marketo, Dynamics 365, Klaviyo, Power BI, Looker or Braze: an AI teammate in Slack that keeps them in step.">
+<meta property="og:image" content="https://mouline.co.uk/og-any-stack.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tangled threads between marketing and sales tools.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your tools stopped agreeing. Nova keeps them in step.">
+<meta name="twitter:description" content="Marketo, Dynamics 365, Klaviyo, Power BI, Looker or Braze: an AI teammate in Slack that keeps them in step.">
+<meta name="twitter:image" content="https://mouline.co.uk/og-any-stack.png">
+<meta name="twitter:image:alt" content="Tangled threads between marketing and sales tools.">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23f6f2e9'/%3E%3Ccircle cx='20' cy='20' r='15.5' fill='none' stroke='%231c1a16' stroke-width='2'/%3E%3Cpath d='M8.4 9.6 Q24 16 31.2 31.4' fill='none' stroke='%231c1a16' stroke-width='1.7'/%3E%3Cpath d='M5.2 16.8 Q19 22 28.4 34' fill='none' stroke='%23bb3a2b' stroke-width='1.7'/%3E%3Cpath d='M8.4 30.4 Q24 24 31.2 8.6' fill='none' stroke='%231c1a16' stroke-width='1.7'/%3E%3Cpath d='M5.2 23.2 Q19 18 28.4 6' fill='none' stroke='%23bb3a2b' stroke-width='1.7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* The night stage of hubspot-salesforce.html, same tokens. Here the picture is thread:
+   every tool pair is a thread, tangled and snagged, until Nova draws them all through one eye. */
+:root{
+  --night:#100e0a;
+  --night-2:#1a1711;
+  --paper:#f6f2e9;
+  --paper-dim:#bdb5a3;
+  --faint:#7d7668;
+  --coral:#e0563f;      /* Nova */
+  --red:#ff5a4a;        /* a snag */
+  --green:#7fae8c;      /* numbers that match */
+  --serif:'Fraunces','Iowan Old Style',Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--night);color:var(--paper);overflow-x:clip}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+
+/* ---------- masthead ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+  padding:14px clamp(16px,3vw,32px);pointer-events:none;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.top > *{pointer-events:auto}
+.top.solid{background:rgba(16,14,10,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom-color:#2a251c}
+@media(max-width:420px){.top .btn{padding:11px 14px;font-size:14px}.brand{gap:8px;font-size:20px}}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.brand svg{width:24px;height:24px}
+.brand small{font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;
+  background:var(--paper);color:var(--night);border:0;border-radius:999px;padding:12px 20px;transition:transform .15s ease,background .15s}
+.btn:hover{transform:translateY(-1px);background:#fff}
+.btn.big{font-size:17px;padding:17px 30px}
+
+/* ---------- the story: a tall track with a pinned stage ---------- */
+#story{position:relative;height:330vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+  background:radial-gradient(60% 55% at 50% 62%,rgba(255,90,74,var(--warm,.10)),transparent 70%),var(--night)}
+#threads{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:2;background:url(img/grain.png);opacity:.05;mix-blend-mode:overlay}
+
+.beats{position:absolute;z-index:5;left:clamp(16px,5vw,72px);right:clamp(16px,5vw,72px);top:clamp(78px,12vh,120px);pointer-events:none}
+.beat{position:absolute;left:0;top:0;max-width:16ch;margin:0;font-family:var(--serif);font-weight:600;
+  font-size:clamp(36px,6.4vw,76px);line-height:1;letter-spacing:-.03em;opacity:0;transform:translateY(18px);
+  transition:opacity .6s ease,transform .6s ease;text-wrap:balance}
+.beat.on{opacity:1;transform:none}
+.beat em{font-style:italic;font-weight:400;color:var(--coral)}
+@media(min-width:900px){.beat{max-width:none;white-space:nowrap}}
+
+/* the tools: plain wordmarks on spools, either side of the threads */
+.tools{position:absolute;inset:0;z-index:3;pointer-events:none}
+.t{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 12px;border-radius:999px;
+  background:var(--night-2);border:1px solid #3a3428;font:600 15px/1 var(--sans);letter-spacing:-.01em;color:var(--paper);white-space:nowrap;
+  will-change:transform;transition:border-color .5s,color .5s}
+.t i{width:9px;height:9px;border-radius:50%;background:var(--c,#888);flex:none}
+.t.lead{border-color:#5a5040;font-weight:700}
+.t.yours{background:transparent;border-style:dashed;color:var(--faint);font-weight:500}
+.t.yours i{background:transparent;border:1.5px dashed var(--faint)}
+.t b{font:600 12.5px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--red);margin-left:4px;transition:color .5s}
+.t.match b{color:var(--green)}
+/* on a phone the dots and counts go (the big number carries the gap), so the threads get the width */
+@media(max-width:700px){.t{height:30px;padding:0 11px;font-size:13px}.t i,.t b{display:none}}
+
+/* where a thread snags: a red knot and one word */
+.snag{position:absolute;left:0;top:0;z-index:4;font:600 14px/1.2 var(--sans);color:#fff;white-space:nowrap;padding:4px 9px;border-radius:6px;
+  background:#c8382a;box-shadow:0 6px 18px -6px rgba(0,0,0,.8);pointer-events:none;will-change:transform,opacity}
+@media(max-width:700px){.snag{font-size:12.5px;padding:3px 7px}}
+
+/* Nova is the eye every thread passes through */
+.nova{position:absolute;left:0;top:0;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;will-change:transform,opacity;opacity:0}
+.nova img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 2px #e8694f,0 0 0 9px rgba(224,86,63,.16),0 0 46px rgba(224,86,63,.5)}
+.nova span{font:600 12.5px/1 var(--sans);color:#f0a08e}
+@media(max-width:700px){.nova img{width:44px;height:44px}}
+
+/* the one question Nova brings to a person, in Slack */
+.dock{position:absolute;z-index:8;left:50%;bottom:clamp(24px,5vh,56px);transform:translateX(-50%);width:min(460px,calc(100% - 32px))}
+.card{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:14px;background:#fff;color:#1d1c1d;font-family:'Lato',var(--sans);
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(242,179,61,.6);opacity:0;transform:translateY(20px);pointer-events:none;
+  visibility:hidden;transition:opacity .45s,transform .45s,visibility 0s .45s}
+/* hidden means out of the tab order too, until its scene */
+.card.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition-delay:0s}
+.card img{width:36px;height:36px;border-radius:8px;flex:none}
+.card .txt{flex:1;min-width:0;font-size:15px;line-height:1.3}
+.card .txt b{display:block;font-weight:900;font-size:14px}
+.card .txt b span{font-size:10px;font-weight:700;background:#e8e8e8;color:#616061;border-radius:2px;padding:1px 4px;margin-left:5px;vertical-align:1px}
+.approve{font:900 15px/1 'Lato',var(--sans);background:#007a5a;color:#fff;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;flex:none}
+.approve:not(:disabled){animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(0,122,90,.55)}50%{box-shadow:0 0 0 9px rgba(0,122,90,0)}}
+.approve:disabled{background:#e8f3ec;color:#007a5a;cursor:default}
+
+/* the gap, as one number: the records Dynamics 365 is short of Marketo */
+.hud{position:absolute;z-index:6;right:clamp(16px,5vw,72px);bottom:clamp(40px,7vh,64px);text-align:right;pointer-events:none;transition:opacity .4s}
+.hud .n{display:block;font-weight:600;font-size:clamp(48px,6vw,76px);line-height:1;letter-spacing:-.04em;color:var(--red);font-variant-numeric:tabular-nums;transition:color .5s}
+.hud .k{display:block;font-size:13px;letter-spacing:.02em;color:var(--faint);margin-top:6px}
+.hud.zero .n{color:var(--green)}
+@media(max-width:700px){.hud{bottom:44px}.hud .n{font-size:48px}}
+.illus{position:absolute;z-index:6;left:clamp(16px,5vw,72px);bottom:18px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);pointer-events:none}
+.cue{position:absolute;z-index:6;left:50%;bottom:22px;transform:translateX(-50%);width:22px;height:34px;border:1.5px solid rgba(246,242,233,.35);border-radius:12px;transition:opacity .4s}
+.cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--paper);animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+
+/* ---------- the ask ---------- */
+.ask{position:relative;min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:80px clamp(16px,5vw,72px) 60px;
+  background:radial-gradient(70% 60% at 80% 40%,rgba(224,86,63,.16),transparent 70%),var(--night)}
+.ask h2{font-family:var(--serif);font-weight:600;font-size:clamp(44px,8vw,110px);line-height:.98;letter-spacing:-.035em;margin:0 0 40px;max-width:12ch}
+.ask h2 em{font-style:italic;font-weight:400;color:var(--coral);white-space:nowrap}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:560px){.cta-row{flex-direction:column;align-items:stretch;width:100%;max-width:340px}}
+.btn.ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(246,242,233,.4)}
+.btn.ghost:hover{background:rgba(246,242,233,.08)}
+.ask .fine{margin:18px 0 0;font-size:14px;color:var(--paper-dim)}
+.ask .fine a{color:var(--paper)}
+
+/* ---------- the site footer, as on hubspot-salesforce.html ---------- */
+.sitefoot{padding:56px clamp(16px,5vw,72px) 40px;background:var(--night-2);border-top:1px solid #2a251c}
+.sitefoot .wrap{display:grid;gap:34px;grid-template-columns:1fr 1fr;max-width:1180px;margin:0 auto}
+.sitefoot .about{grid-column:1/-1}
+.sitefoot .brand{font-size:21px}
+.sitefoot .about p{font-size:14px;color:var(--paper-dim);margin:12px 0 0;max-width:34ch;line-height:1.55}
+.sitefoot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:600;margin:0 0 12px}
+.sitefoot ul{list-style:none;margin:0;padding:0}
+.sitefoot li{margin:0 0 9px;font-size:14.5px}
+.sitefoot li a{color:var(--paper-dim);text-decoration:none}
+.sitefoot li a:hover{color:var(--paper);text-decoration:underline}
+.sitefoot .fine{grid-column:1/-1;border-top:1px solid #2a251c;padding-top:18px;margin:0;font-size:13px;color:var(--faint)}
+@media(min-width:860px){.sitefoot .wrap{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr}.sitefoot .about{grid-column:auto}}
+
+/* no script: the words still read in order, and the ask still works */
+html:not(.js) #story{height:auto}
+html:not(.js) .stage{position:relative;height:auto;padding:110px 0 40px}
+html:not(.js) .beats{position:relative;top:0}
+html:not(.js) .beat{position:static;opacity:1;transform:none;margin:0 0 18px;white-space:normal}
+html:not(.js) .dock,html:not(.js) .cue,html:not(.js) .illus{display:none}
+@media(prefers-reduced-motion:reduce){.cue::after,.approve:not(:disabled){animation:none}.beat,.card{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#f6f2e9" stroke="#f6f2e9" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg>Mouline <small>Nova</small></a>
+  <a class="btn" href="https://control.mouline.co.uk/install" data-loc="nav">Add Nova to Slack</a>
+</header>
+
+<main>
+<section id="story" aria-label="Your tools stopped agreeing. Nova keeps them in step.">
+  <div class="stage">
+    <svg id="threads" aria-hidden="true"></svg>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="tools" id="tools" aria-hidden="true"></div>
+    <div class="nova" id="nova" aria-hidden="true"><img src="img/nova-avatar.jpg" alt=""><span>Nova</span></div>
+
+    <div class="beats">
+      <h1 class="beat on" data-beat="0">Your tools stopped <em>agreeing.</em></h1>
+      <h2 class="beat" data-beat="1">Nova keeps them <em>in step.</em></h2>
+      <h2 class="beat" data-beat="2">You approve the <em>tricky ones.</em></h2>
+    </div>
+
+    <div class="dock">
+      <div class="card" id="card" role="group" aria-label="Nova asks for approval">
+        <img src="img/nova-avatar.jpg" alt="">
+        <div class="txt"><b>Nova<span>APP</span></b>3 Marketo leads are already in Dynamics 365. Merge?</div>
+        <button class="approve" id="approve" type="button">Approve</button>
+      </div>
+    </div>
+
+    <div class="hud" id="hud" aria-hidden="true"><span class="n" id="gap">17</span><span class="k">missing</span></div>
+    <span class="illus">Illustrative</span>
+    <div class="cue" id="cue" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="ask" id="call">
+  <h2>Add Nova to <em>one channel.</em></h2>
+  <div class="cta-row">
+    <a class="btn big" href="https://control.mouline.co.uk/install" data-loc="closing">Add Nova to Slack</a>
+    <a class="btn big ghost" href="https://calendar.app.google/oUFUi6YCjYuzDyt58" target="_blank" rel="noopener" data-loc="closing">Book a call</a>
+  </div>
+  <p class="fine">Free to try. <a href="get-started.html">Setup guide</a></p>
+</section>
+</main>
+
+<footer class="sitefoot">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="./" aria-label="Mouline home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#f6f2e9" stroke="#f6f2e9" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg>Mouline <small>Nova</small></a>
+      <p>Nova, an AI agent that does your team's repetitive work in the tools you already use.</p>
+    </div>
+    <div>
+      <h4>Nova</h4>
+      <ul>
+        <li><a href="./#how">How it works</a></li>
+        <li><a href="./#engage">Pricing</a></li>
+        <li><a href="demo-invoice-exceptions.html">Live demo</a></li>
+        <li><a href="https://platform.mouline.co.uk/">Mouline Platform</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Get started</h4>
+      <ul>
+        <li><a href="get-started.html">Setup guide</a></li>
+        <li><a href="https://control.mouline.co.uk/install" data-loc="footer">Add Nova to Slack</a></li>
+        <li><a href="https://control.mouline.co.uk/login">Sign in</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Talk to us</h4>
+      <ul>
+        <li><a href="mailto:founders@mouline.work">founders@mouline.work</a></li>
+        <li><a href="https://calendar.app.google/oUFUi6YCjYuzDyt58" target="_blank" rel="noopener" data-loc="footer">Book a call</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="refund.html">Refunds</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+    <p class="fine">Built by Artsiom Mezin &amp; Nikita Beletskii.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---------- GA4 ---------- */
+  window.trackEvt = function(name, params){
+    if (typeof gtag === 'function') gtag('event', name, Object.assign({ page: 'any_stack' }, window.PAIN ? { pain: window.PAIN } : {}, params || {}));
+  };
+  document.querySelectorAll('a[href*="calendar.app.google"]').forEach(function(a){
+    a.addEventListener('click', function(){ trackEvt('book_call_click', { location: a.getAttribute('data-loc') || 'other' }); });
+  });
+  document.querySelectorAll('a[href*="control.mouline.co.uk/install"]').forEach(function(a){
+    a.addEventListener('click', function(){ trackEvt('install_click', { location: a.getAttribute('data-loc') || 'other' }); });
+  });
+
+  var $ = function(s){ return document.querySelector(s); };
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var story = $('#story'), stage = $('.stage'), svg = $('#threads'), toolsEl = $('#tools'), nova = $('#nova');
+  var beats = [].slice.call(document.querySelectorAll('.beat')), card = $('#card'), cue = $('#cue'), top = $('.top'), hud = $('#hud'), gapEl = $('#gap'), illus = $('.illus');
+  var NS = 'http://www.w3.org/2000/svg';
+
+  /* ---------- the tools, from the job posts in specs/2026-11-08-other-tools-landing-tools.md ----------
+     left: where marketing data starts; right: where sales and reporting read it. Row 0 is the Marketo to
+     Dynamics 365 sync (Donaldson), the same pain as HubSpot to Salesforce. The last row is anyone else's. */
+  var LEFT  = [['Marketo','#7b5cd6'],['Klaviyo','#e8e4da'],['Selligent','#2bb3a3'],['Braze','#ff6f4d'],['Bloomreach','#ffd23f'],['Customer.io','#7f8cff'],['Your tool',null]];
+  var RIGHT = [['Dynamics 365','#2f7de1'],['Power BI','#f2c811'],['Looker','#4285f4'],['Dataverse','#1fa37a'],['BigQuery','#669df6'],['Power Automate','#3f8cff'],['Your CRM',null]];
+  var N = LEFT.length;
+  /* in the tangle each thread lands on the wrong row */
+  var CROSS = [3, 5, 0, 6, 1, 2, 4];
+  /* four threads snag; one word each */
+  var SNAGS = [[0,'duplicate'],[1,'sync failed'],[3,'wrong owner'],[5,'missing field']];
+
+  function pill(name, color, side, i){
+    var d = document.createElement('div');
+    d.className = 't ' + side + (color ? '' : ' yours') + (i === 0 ? ' lead' : '');
+    d.innerHTML = '<i' + (color ? ' style="--c:' + color + '"' : '') + '></i>' + name;
+    toolsEl.appendChild(d); return d;
+  }
+  var L = LEFT.map(function(t, i){ return pill(t[0], t[1], 'l', i); });
+  var R = RIGHT.map(function(t, i){ return pill(t[0], t[1], 'r', i); });
+  /* the lead pair carries its record counts: short on one side until Nova is in */
+  var cL = document.createElement('b'), cR = document.createElement('b');
+  cL.textContent = '1,204'; cR.textContent = '1,187'; L[0].appendChild(cL); R[0].appendChild(cR);
+
+  var paths = [], packets = [], snags = [];
+  for (var i = 0; i < N; i++) {
+    var p = document.createElementNS(NS, 'path');
+    p.setAttribute('fill', 'none'); p.setAttribute('stroke-linecap', 'round');
+    svg.appendChild(p); paths.push(p);
+  }
+  for (i = 0; i < N; i++) {
+    var c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '2.6'); c.setAttribute('fill', '#f6f2e9'); c.style.opacity = 0;
+    svg.appendChild(c); packets.push(c);
+  }
+  SNAGS.forEach(function(s){
+    var k = document.createElementNS(NS, 'circle'); k.setAttribute('r', '5'); k.setAttribute('fill', '#ff5a4a');
+    svg.appendChild(k);
+    var t = document.createElement('div'); t.className = 'snag'; t.textContent = s[1]; stage.appendChild(t);
+    snags.push({ row: s[0], knot: k, tag: t });
+  });
+
+  /* ---------- layout ---------- */
+  var G = {};
+  function rnd(seed){ var x = Math.sin(seed * 127.1) * 43758.5453; return x - Math.floor(x); }
+  function layout(){
+    var W = stage.clientWidth, H = stage.clientHeight, mobile = W < 700;
+    var bt = 0;
+    beats.forEach(function(b){ bt = Math.max(bt, b.offsetHeight); });
+    var y0 = $('.beats').offsetTop + bt + (mobile ? 40 : 56);
+    var y1 = H - (mobile ? 200 : 150);
+    /* a short screen never packs the rows tighter than a pill and a gap: they run lower, down to
+       the stage's edge, and if they still don't fit the middle rows step out ("Your tool" stays) */
+    var minGap = L[0].offsetHeight + 10, rows = N;
+    if ((y1 - y0) / (N - 1) < minGap) {
+      y1 = Math.min(y0 + minGap * (N - 1), H - L[0].offsetHeight / 2 - 12);
+      rows = Math.max(3, Math.min(N, Math.floor((y1 - y0) / minGap) + 1));
+      y1 = y0 + minGap * (rows - 1);
+    }
+    var show = []; for (var i = 0; i < N; i++) show.push(i < rows - 1 || i === N - 1);
+    var gut = mobile ? 16 : Math.max(24, W * 0.05);
+    var wL = 0, wR = 0;
+    L.forEach(function(e){ wL = Math.max(wL, e.offsetWidth); });
+    R.forEach(function(e){ wR = Math.max(wR, e.offsetWidth); });
+    var span = mobile ? W - 2 * gut - 12 - wL - wR : Math.min(560, W - 2 * gut - 12 - wL - wR);
+    var x0 = (W - (wL + span + wR + 12)) / 2 + 6;
+    G = { W: W, H: H, mobile: mobile, lx: x0 + wL, rx: x0 + wL + span, y0: y0, y1: y1, span: span, ph: L[0].offsetHeight };
+    G.cx = (G.lx + G.rx) / 2; G.cy = (y0 + y1) / 2;
+    G.show = show; G.ys = [];
+    for (i = 0; i < N; i++) G.ys.push(show[i] ? y0 + (rows > 1 ? (y1 - y0) * Math.min(i, rows - 1) / (rows - 1) : 0) : (y0 + y1) / 2);
+    L.concat(R).forEach(function(e, j){ e.style.display = show[j % N] ? '' : 'none'; });
+    paths.forEach(function(p, j){ p.style.display = show[j] ? '' : 'none'; });
+    packets.forEach(function(p, j){ p.style.display = show[j] ? '' : 'none'; });
+    L.forEach(function(e, i){ e.style.transform = 'translate(' + (G.lx - e.offsetWidth - 6) + 'px,' + (G.ys[i] - G.ph / 2) + 'px)'; });
+    R.forEach(function(e, i){ e.style.transform = 'translate(' + (G.rx + 6) + 'px,' + (G.ys[i] - G.ph / 2) + 'px)'; });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    /* the big number only shows where it clears the right-hand tools */
+    var hr = hud.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    G.hudOk = hr.left - sr.left > G.rx + 6 + wR + 12 || hr.top - sr.top > G.y1 + G.ph / 2 + 12;
+    var nw = nova.offsetWidth, ih = nova.querySelector('img').offsetHeight;
+    nova.style.transform = 'translate(' + (G.cx - nw / 2) + 'px,' + (G.cy - ih / 2) + 'px)';
+    G.nw = nw; G.ih = ih;
+  }
+
+  /* each thread is two cubic curves meeting at a middle point M. Tangled: M wanders and the ends cross.
+     In step: M is Nova, and each thread comes out on its own row. */
+  function geom(i, e, t){
+    var lx = G.lx, rx = G.rx, sp = G.span, yi = G.ys[i], yr = yi;
+    var rangeY = G.y1 - G.y0, wob = reduced ? 0 : 1;
+    var a = rnd(i + 1), b = rnd(i + 11), c = rnd(i + 21), d = rnd(i + 31);
+    /* tangled */
+    var Mx = G.cx + (a - .5) * sp * .5 + Math.sin(t * .9 + i) * 6 * wob;
+    var My = G.y0 + rangeY * (.15 + .7 * b) + Math.cos(t * .7 + i * 2) * 8 * wob;
+    var T = [
+      [lx, yi],
+      [lx + sp * (.35 + .3 * c), yi + (d - .5) * rangeY * .9],
+      [Mx - sp * .32, My + (a - .5) * rangeY * .8 + Math.sin(t * 1.1 + i) * 10 * wob],
+      [Mx, My],
+      null,
+      [rx - sp * (.3 + .3 * b), G.ys[CROSS[i]] + (c - .5) * rangeY * .5],
+      [rx, yr]
+    ];
+    T[4] = [2 * Mx - T[2][0], 2 * My - T[2][1]];
+    /* the tangle stays between the first and last row, clear of the headline */
+    for (var j = 1; j < 6; j++) T[j][1] = Math.min(G.y1 + 10, Math.max(G.y0 - 10, T[j][1]));
+    /* in step */
+    var k = (G.cx - lx) * .55;
+    var S = [[lx, yi], [lx + k, yi], [G.cx - k, G.cy], [G.cx, G.cy], [G.cx + k, G.cy], [rx - k, yi], [rx, yi]];
+    return T.map(function(pt, j){ return [pt[0] + (S[j][0] - pt[0]) * e, pt[1] + (S[j][1] - pt[1]) * e]; });
+  }
+  function d(P){
+    var f = function(q){ return q[0].toFixed(1) + ' ' + q[1].toFixed(1); };
+    return 'M' + f(P[0]) + 'C' + f(P[1]) + ',' + f(P[2]) + ',' + f(P[3]) + 'C' + f(P[4]) + ',' + f(P[5]) + ',' + f(P[6]);
+  }
+  function mix(a, b, e){ return a.map(function(v, j){ return Math.round(v + (b[j] - v) * e); }); }
+  function ss(a, b, x){ x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+
+  /* ---------- scroll progress drives everything ---------- */
+  var prog = 0, beatOn = 0, approved = false;
+  function onScroll(){
+    var r = story.getBoundingClientRect();
+    prog = Math.min(1, Math.max(0, -r.top / (story.offsetHeight - innerHeight)));
+    top.classList.toggle('solid', r.bottom < top.offsetHeight);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', function(){ layout(); onScroll(); });
+
+  function frame(now){
+    /* nothing to draw while the stage is off screen */
+    var sr = stage.getBoundingClientRect();
+    if (sr.bottom <= 0 || sr.top >= innerHeight) { requestAnimationFrame(frame); return; }
+    var t = now / 1000;
+    var e = ss(.24, .52, prog);           /* tangle -> in step */
+    var b = prog < .3 ? 0 : prog < .62 ? 1 : 2;
+    if (b !== beatOn) { beats[beatOn].classList.remove('on'); beats[b].classList.add('on'); beatOn = b; if (b === 2) trackEvt('story_end'); }
+    card.classList.toggle('on', b === 2);
+    /* on a phone the card takes the bottom of the stage, so the number and the label step aside */
+    hud.style.opacity = !G.hudOk || (G.mobile && b === 2) ? 0 : 1;
+    illus.style.opacity = G.mobile && b === 2 ? 0 : 1;
+    cue.style.opacity = prog < .05 ? 1 : 0;
+    stage.style.setProperty('--warm', (.10 * (1 - e)).toFixed(3));
+
+    var red = [255, 90, 74], dim = [125, 118, 104], coral = [224, 86, 63];
+    for (var i = 0; i < N; i++) {
+      var P = geom(i, e, t), p = paths[i];
+      p.setAttribute('d', d(P));
+      var snagged = SNAGS.some(function(s){ return s[0] === i; });
+      var col = mix(snagged ? red : dim, coral, e);
+      p.setAttribute('stroke', 'rgb(' + col.join(',') + ')');
+      p.setAttribute('stroke-width', (i === 0 ? 2.6 : 1.8).toString());
+      p.setAttribute('stroke-opacity', (0.55 + 0.45 * e).toFixed(2));
+      p.setAttribute('stroke-dasharray', snagged && e < .5 ? '7 6' : 'none');
+      /* in step, records flow along every thread */
+      var pk = packets[i];
+      if (e > .95 && !reduced) {
+        var len = p.getTotalLength(), s = ((t * 0.22 + i * 0.137) % 1) * len, q = p.getPointAtLength(s);
+        pk.setAttribute('cx', q.x); pk.setAttribute('cy', q.y); pk.style.opacity = Math.min(1, (e - .95) * 20) * .9;
+      } else pk.style.opacity = 0;
+    }
+    /* each word sits beside its knot; words that would touch are pushed apart, top to bottom */
+    var boxes = [];
+    snags.forEach(function(s, j){
+      var P = geom(s.row, e, t), M = P[3], o = Math.max(0, 1 - e * 2.5);
+      s.knot.setAttribute('cx', M[0]); s.knot.setAttribute('cy', M[1]); s.knot.style.opacity = o;
+      var tw = s.tag.offsetWidth, th = s.tag.offsetHeight, x = M[0] + (j % 2 ? -tw - 10 : 10);
+      /* keep the word between the two columns, off the tool names, whenever it fits there */
+      var lo = G.lx + 4, hi = G.rx - tw - 4;
+      x = hi > lo ? Math.min(hi, Math.max(lo, x)) : Math.min(G.W - tw - 8, Math.max(8, x));
+      if (!G.show[s.row]) o = 0;
+      s.knot.style.opacity = o;
+      boxes.push({ s: s, x: x, y: M[1] - th - 6, w: tw, h: th, o: G.mobile && j > 2 ? 0 : o });
+    });
+    boxes.sort(function(a, b){ return a.y - b.y; });
+    boxes.forEach(function(b, k){
+      for (var m = 0; m < k; m++) { var a = boxes[m];
+        if (a.o && b.o && b.x < a.x + a.w + 6 && a.x < b.x + b.w + 6 && b.y < a.y + a.h + 8) b.y = a.y + a.h + 8; }
+      b.s.tag.style.transform = 'translate(' + b.x + 'px,' + b.y + 'px)'; b.s.tag.style.opacity = b.o;
+    });
+    nova.style.opacity = ss(.38, .5, prog);
+    var m = e > .6;
+    L[0].classList.toggle('match', m); R[0].classList.toggle('match', m);
+    R[0].lastChild.textContent = m ? '1,204' : '1,187';
+    gapEl.textContent = m ? '0' : '17'; hud.classList.toggle('zero', m);
+    requestAnimationFrame(frame);
+  }
+
+  $('#approve').addEventListener('click', function(){
+    if (approved) return; approved = true;
+    var b = $('#approve'); b.textContent = 'Approved'; b.disabled = true;
+    trackEvt('approve_click');
+  });
+
+  function start(){ layout(); onScroll(); requestAnimationFrame(frame); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
+</script>
+</body>
+</html>
