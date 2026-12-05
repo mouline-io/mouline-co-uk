@@ -322,6 +322,8 @@ section{padding:78px 0;border-bottom:1px solid var(--rule)}
 .plan .cta-row{margin-top:22px}
 .plan p b{color:var(--ink);font-weight:600}
 @media(min-width:760px){.engage{grid-template-columns:1.55fr 1fr}}
+@media(min-width:760px){.engage.three{grid-template-columns:1fr 1fr}.engage.three .plan:first-child{grid-column:1/-1}}
+@media(min-width:1100px){.engage.three{grid-template-columns:1.7fr 1fr 1fr}.engage.three .plan:first-child{grid-column:auto}.engage.three .timeline:not(.flat){grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
 .priced h3{margin-top:0}
 .timeline{list-style:none;margin:22px 0 22px;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
 .timeline li{border-top:4px solid var(--ink);padding-top:16px}
@@ -1252,10 +1254,10 @@ h3{font-weight:600;letter-spacing:-0.01em}
   <div class="wrap">
     <h2>Pricing</h2>
     <p class="lede">Start free, then pay per channel. You pay Anthropic for usage directly, with no markup.</p>
-    <div class="engage">
+    <div class="engage three">
       <div class="plan priced">
-        <h3>Business</h3>
-        <ol class="timeline" aria-label="Business pricing over time">
+        <h3>Startup</h3>
+        <ol class="timeline" aria-label="Startup pricing over time">
           <li class="try"><div class="price">$0</div><p>for a <span class="nowrap">7-day</span> free trial</p></li>
           <li class="pay"><div class="price">$10</div><p>per channel, per month after that</p></li>
         </ol>
@@ -1267,11 +1269,19 @@ h3{font-weight:600;letter-spacing:-0.01em}
         <div class="cta-row"><a class="btn addslack " href="https://control.mouline.co.uk/install" data-loc="pricing"><span class="sl" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52z"/><path fill="#E01E5A" d="M6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834z"/><path fill="#36C5F0" d="M8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834z"/><path fill="#2EB67D" d="M17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52z"/><path fill="#ECB22E" d="M15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></span>Add Nova to Slack</a></div>
       </div>
       <div class="plan priced">
-        <h3>Enterprise</h3>
-        <ol class="timeline flat" aria-label="Enterprise pricing">
+        <h3>Business</h3>
+        <ol class="timeline flat" aria-label="Business pricing">
           <li class="pay"><div class="price">$1,000</div><p>per month, for unlimited channels and users</p></li>
         </ol>
-        <p>Nova deployed in your own network, connected to your systems and set up with you by the two of us. <a href="#enterprise">How Enterprise works</a>.</p>
+        <p>Nova deployed in your own network, connected to your systems and set up with you by the two of us. <a href="#enterprise">How it works</a>.</p>
+        <div class="cta-row"><a class="btn ghost" href="https://calendar.app.google/oUFUi6YCjYuzDyt58" target="_blank" rel="noopener" data-loc="pricing">Book a call</a><a class="tlink" href="mailto:founders@mouline.work" data-loc="pricing">founders@mouline.work</a></div>
+      </div>
+      <div class="plan priced">
+        <h3>Enterprise</h3>
+        <ol class="timeline flat" aria-label="Enterprise pricing">
+          <li class="pay"><div class="price">Custom</div><p>priced with you, for your deployment</p></li>
+        </ol>
+        <p>Everything in Business, plus support from our team: we keep Nova running with you and help when something needs fixing.</p>
         <div class="cta-row"><a class="btn ghost" href="https://calendar.app.google/oUFUi6YCjYuzDyt58" target="_blank" rel="noopener" data-loc="pricing">Book a call</a><a class="tlink" href="mailto:founders@mouline.work" data-loc="pricing">founders@mouline.work</a></div>
       </div>
     </div>
@@ -1290,7 +1300,7 @@ h3{font-weight:600;letter-spacing:-0.01em}
 <!-- ENTERPRISE -->
 <section id="enterprise" class="platform">
   <div class="wrap">
-    <h2>On Enterprise, she runs inside your own network</h2>
+    <h2>On Business and Enterprise, she runs inside your own network</h2>
     <p class="lede">We deploy Nova with Mouline Platform, a control plane where every call she makes is logged, scoped to the person who asked, and metered.</p>
     <div class="plat">
       <div class="plat-rail" id="platRail" role="tablist" aria-label="What the platform gives Nova">
