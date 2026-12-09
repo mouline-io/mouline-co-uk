@@ -89,6 +89,9 @@ section{padding-block:96px}
 /* tagline */
 .tagline{padding-block:96px}
 .tagline p{font-size:60px;line-height:60px;font-weight:600;letter-spacing:-0.02em;margin:0;max-width:900px}
+.tagline .wrap{display:flex;flex-direction:column;gap:48px}
+.shot.board{overflow-x:auto}
+.shot.board img{width:2000px;max-width:none}
 .tagline .w{opacity:.3;transition:opacity 500ms var(--ease)}
 .tagline .w.on{opacity:1}
 @media (prefers-reduced-motion:reduce){ .tagline .w{opacity:1;transition:none} .btn,.nav-toggle path,.flow-nav button{transition:none} .flow{scroll-behavior:auto} }
@@ -120,13 +123,19 @@ main{overflow-x:clip}
 .sec-grid .illo{max-width:420px}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 64px}
 
-/* closing band, colours swapped */
-.band{background:var(--ink);color:var(--bg);padding-block:96px}
-.band .illo{--illos-ink:var(--bg);--illos-ground:var(--ink);--illos-dark:1}
-.band .title-1{color:var(--bg);opacity:.8}
-.band .btn:focus-visible{outline-color:var(--bg)}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .band .illo{--illos-dark:0} }
-:root[data-theme="dark"] .band .illo{--illos-dark:0}
+/* every other section takes the opposite palette, so light and dark alternate down the page */
+.inv{background:var(--bg);color:var(--ink);--bg:#131209;--surface:#1f1f1f;--ink:#f1eee6;--soft:#b5b2a8;--line:#313131;--accent:#e2573f;--on-accent:#131209;--illos-dark:1}
+.inv .dark-only{display:block}
+.inv .light-only{display:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .inv{--bg:#f2f1ec;--surface:#fbfaf7;--ink:#121310;--soft:#4a4a44;--line:#d9d7cf;--accent:#bb3a2b;--on-accent:#ffffff;--illos-dark:0}
+  :root:not([data-theme="light"]) .inv .dark-only{display:none}
+  :root:not([data-theme="light"]) .inv .light-only{display:block}
+}
+:root[data-theme="dark"] .inv{--bg:#f2f1ec;--surface:#fbfaf7;--ink:#121310;--soft:#4a4a44;--line:#d9d7cf;--accent:#bb3a2b;--on-accent:#ffffff;--illos-dark:0}
+:root[data-theme="dark"] .inv .dark-only{display:none}
+:root[data-theme="dark"] .inv .light-only{display:block}
+.band{padding-block:96px}
 
 /* footer, same columns as the Mouline sites */
 .sitefoot{border-top:1px solid var(--line);padding-block:64px}
@@ -251,19 +260,19 @@ path,polygon,ellipse,circle{vector-effect:non-scaling-stroke;stroke-linecap:roun
   </div>
 </section>
 
-<section id="speed">
+<section id="speed" class="inv">
   <div class="wrap stack-lg">
     <div class="stack">
       <h2 class="heading-2 measure">14 tasks a day, half of them within 3.5 hours.</h2>
       <p class="title-1 measure">That is our own Forge across six projects since 8 November 2026. Four in five tasks were delivered within a day of being asked for. On 9 December this list was everything waiting for one of us.</p>
     </div>
     <div class="shot wide-only">
-      <img class="light-only" loading="lazy" src="assets/needs-you-light.webp" width="2560" height="1600" alt="Forge with its Needs you list open: six items across the pantheon, forge and gtm repositories, beside a list of pipeline runs that mostly succeeded.">
-      <img class="dark-only" loading="lazy" src="assets/needs-you-dark.webp" width="2560" height="1600" alt="Forge with its Needs you list open: six items across the pantheon, forge and gtm repositories, beside a list of pipeline runs that mostly succeeded.">
+      <img class="light-only" loading="lazy" src="assets/needs-you-light.webp?v=2" width="2560" height="1600" alt="Forge with its Needs you list open: six items across the pantheon, forge and gtm repositories, beside a list of pipeline runs that mostly succeeded.">
+      <img class="dark-only" loading="lazy" src="assets/needs-you-dark.webp?v=2" width="2560" height="1600" alt="Forge with its Needs you list open: six items across the pantheon, forge and gtm repositories, beside a list of pipeline runs that mostly succeeded.">
     </div>
     <div class="shot phone-only">
-      <img class="light-only" loading="lazy" src="assets/needs-you-panel-light.webp" width="1025" height="1260" alt="Forge's Needs you list: six items across the pantheon, forge and gtm repositories.">
-      <img class="dark-only" loading="lazy" src="assets/needs-you-panel-dark.webp" width="1025" height="1260" alt="Forge's Needs you list: six items across the pantheon, forge and gtm repositories.">
+      <img class="light-only" loading="lazy" src="assets/needs-you-panel-light.webp?v=2" width="1025" height="1260" alt="Forge's Needs you list: six items across the pantheon, forge and gtm repositories.">
+      <img class="dark-only" loading="lazy" src="assets/needs-you-panel-dark.webp?v=2" width="1025" height="1260" alt="Forge's Needs you list: six items across the pantheon, forge and gtm repositories.">
     </div>
   </div>
 </section>
@@ -434,9 +443,13 @@ path,polygon,ellipse,circle{vector-effect:non-scaling-stroke;stroke-linecap:roun
   </div>
 </section>
 
-<section class="tagline" aria-label="How Forge works, in one sentence">
+<section class="tagline inv" aria-label="How Forge works, in one sentence">
   <div class="wrap">
     <p id="tagline">Tasks move along by themselves, and wait where a step asks you to.</p>
+    <div class="shot board" tabindex="0" role="group" aria-label="The board of Forge's own project, scrolls sideways">
+      <img class="light-only" loading="lazy" src="assets/board-light.webp?v=2" width="2732" height="900" alt="The board of Forge's own project. Each column is a step of the pipeline, from Develop to Done. One task waits for a person at Apply infrastructure, three have parts merged and ten are done.">
+      <img class="dark-only" loading="lazy" src="assets/board-dark.webp?v=2" width="2733" height="900" alt="The board of Forge's own project. Each column is a step of the pipeline, from Develop to Done. One task waits for a person at Apply infrastructure, three have parts merged and ten are done.">
+    </div>
   </div>
 </section>
 
@@ -449,23 +462,23 @@ path,polygon,ellipse,circle{vector-effect:non-scaling-stroke;stroke-linecap:roun
     <div class="flow" id="flow" tabindex="0" aria-label="The plan review, in five screens">
       <figure>
         <figcaption>Claude writes your idea up as a spec. Your team strikes out a line or comments on it.</figcaption>
-        <div class="shot"><img loading="lazy" src="assets/plan-1.webp" width="2008" height="1437" alt="The spec of a tax document tool, with reviewers' comments and one struck out goal beside it."></div>
+        <div class="shot"><img loading="lazy" src="assets/plan-1.webp?v=2" width="2008" height="1437" alt="The spec of a tax document tool, with reviewers' comments and one struck out goal beside it."></div>
       </figure>
       <figure>
         <figcaption>When the idea changes the interface, there is also a prototype. You click through it like the real thing.</figcaption>
-        <div class="shot"><img loading="lazy" src="assets/plan-2.webp" width="2008" height="1437" alt="The prototype of the tax tool's VAT summary screen, open inside Forge."></div>
+        <div class="shot"><img loading="lazy" src="assets/plan-2.webp?v=2" width="2008" height="1437" alt="The prototype of the tax tool's VAT summary screen, open inside Forge."></div>
       </figure>
       <figure>
         <figcaption>Pin a comment to any element.</figcaption>
-        <div class="shot"><img loading="lazy" src="assets/plan-3.webp" width="2008" height="1437" alt="A comment being written on the Send to accountant button of the prototype."></div>
+        <div class="shot"><img loading="lazy" src="assets/plan-3.webp?v=2" width="2008" height="1437" alt="A comment being written on the Send to accountant button of the prototype."></div>
       </figure>
       <figure>
         <figcaption>Send the feedback, and Claude rewrites the spec and the prototype.</figcaption>
-        <div class="shot"><img loading="lazy" src="assets/plan-4.webp" width="2008" height="1437" alt="Forge showing that Claude is writing version two from nine annotations by three reviewers."></div>
+        <div class="shot"><img loading="lazy" src="assets/plan-4.webp?v=2" width="2008" height="1437" alt="Forge showing that Claude is writing version two from nine annotations by three reviewers."></div>
       </figure>
       <figure>
         <figcaption>Version two comes back with every comment answered. Approve it, or send more.</figcaption>
-        <div class="shot"><img loading="lazy" src="assets/plan-5.webp" width="2008" height="1437" alt="Version two of the prototype, with a note of what changed and Claude's reply under each comment."></div>
+        <div class="shot"><img loading="lazy" src="assets/plan-5.webp?v=2" width="2008" height="1437" alt="Version two of the prototype, with a note of what changed and Claude's reply under each comment."></div>
       </figure>
     </div>
     <div class="flow-nav">
@@ -475,7 +488,7 @@ path,polygon,ellipse,circle{vector-effect:non-scaling-stroke;stroke-linecap:roun
   </div>
 </section>
 
-<section id="pipeline">
+<section id="pipeline" class="inv">
   <div class="wrap split">
     <div class="stack">
       <h2 class="heading-2">You decide the steps.</h2>
@@ -484,8 +497,8 @@ path,polygon,ellipse,circle{vector-effect:non-scaling-stroke;stroke-linecap:roun
       <p class="title-1">Forge never approves a pull request on GitHub. A person approves in Forge or from Slack, for one commit, and a changed commit needs a new approval.</p>
     </div>
     <div class="shot scroll">
-      <img class="light-only" loading="lazy" src="assets/steps-light.webp" width="1721" height="835" alt="The eight steps of Forge's own pipeline: Develop, Open the PR, Greptile review, Plan infrastructure, Terraform review, Approve for merging, Apply infrastructure, Check in prod. Four of them may go back to Develop.">
-      <img class="dark-only" loading="lazy" src="assets/steps-dark.webp" width="1721" height="835" alt="The eight steps of Forge's own pipeline: Develop, Open the PR, Greptile review, Plan infrastructure, Terraform review, Approve for merging, Apply infrastructure, Check in prod. Four of them may go back to Develop.">
+      <img class="light-only" loading="lazy" src="assets/steps-light.webp?v=2" width="1721" height="835" alt="The eight steps of Forge's own pipeline: Develop, Open the PR, Greptile review, Plan infrastructure, Terraform review, Approve for merging, Apply infrastructure, Check in prod. Four of them may go back to Develop.">
+      <img class="dark-only" loading="lazy" src="assets/steps-dark.webp?v=2" width="1721" height="835" alt="The eight steps of Forge's own pipeline: Develop, Open the PR, Greptile review, Plan infrastructure, Terraform review, Approve for merging, Apply infrastructure, Check in prod. Four of them may go back to Develop.">
     </div>
   </div>
 </section>
@@ -571,7 +584,7 @@ path,polygon,ellipse,circle{vector-effect:non-scaling-stroke;stroke-linecap:roun
   </div>
 </section>
 
-<section class="band">
+<section class="band inv">
   <div class="wrap hero-grid">
     <div class="stack">
       <h2 class="heading-1">Bring a tool your business needs.</h2>
@@ -710,6 +723,9 @@ path,polygon,ellipse,circle{vector-effect:non-scaling-stroke;stroke-linecap:roun
   prev.addEventListener('click',function(){go(-1);}); next.addEventListener('click',function(){go(1);});
   flow.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();go(1);} if(e.key==='ArrowLeft'){e.preventDefault();go(-1);} });
   flow.addEventListener('scroll',sync,{passive:true}); sync();
+
+  // the board opens on its right side, where the tasks are
+  document.querySelectorAll('.shot.board').forEach(function(b){ function right(){ b.scrollLeft=b.scrollWidth; } right(); b.querySelectorAll('img').forEach(function(im){ im.addEventListener('load',right); }); });
 
   // menu
   var tg=document.getElementById('nav-toggle'), menu=document.getElementById('site-menu');
