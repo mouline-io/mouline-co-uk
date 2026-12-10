@@ -165,6 +165,19 @@ section{padding-block:96px}
 /* illos animations take the page's colours; their small labels are hidden */
 .illo{--illos-ink:var(--ink);--illos-ground:var(--bg);--illos-accent:var(--accent)}
 main{overflow-x:clip}
+/* stacking: on wide screens each section pins when it has been read, and the next one slides over it like a card.
+   A section taller than the screen pins by its bottom edge, so nothing is hidden before it is seen.
+   The footer waits underneath and the page lifts off it. Off on phones and under reduced motion. */
+@media (min-width:1000px) and (prefers-reduced-motion:no-preference){
+  html.stack-on main{position:relative;z-index:1;background:var(--bg)}
+  html.stack-on main>section{position:sticky;top:var(--stick,64px);background:var(--bg);transform-origin:50% var(--so,0px);will-change:transform}
+  html.stack-on main>section+section{border-radius:32px 32px 0 0}
+  /* the last two scroll as usual: Nova covers security, then the close follows it and lifts off the footer */
+  html.stack-on main>section:nth-last-child(-n+2){position:relative;top:auto}
+  html.stack-on main>section:last-child{border-radius:0 0 32px 32px}
+  html.stack-on .sitefoot{position:fixed;left:0;right:0;bottom:0;z-index:0;background:color-mix(in srgb,var(--ink) 6%,var(--bg));border-top:0}
+}
+
 .illo svg{display:block;width:100%;height:auto;overflow:visible}
 .illo .lab{display:none!important}
 
@@ -204,6 +217,12 @@ main{overflow-x:clip}
 :root[data-theme="dark"] .inv .dark-only{display:none}
 :root[data-theme="dark"] .inv .light-only{display:block}
 .band{padding-block:96px}
+/* the other-palette sections carry a faint isometric grid, the floor the factory drawings stand on */
+.inv{position:relative}
+.inv::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:var(--ink);opacity:calc(.045 + var(--illos-dark) * .02);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 32.332'%3E%3Cpath d='M0 16.166 28 0 56 16.166 28 32.332Z' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 0 0/56px 32.332px repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 32.332'%3E%3Cpath d='M0 16.166 28 0 56 16.166 28 32.332Z' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 0 0/56px 32.332px repeat}
+.inv>.wrap{position:relative;z-index:1}
+@media (max-width:700px){ .inv::before{opacity:.045} }
 
 /* footer, same columns as the Mouline sites */
 .sitefoot{border-top:1px solid var(--line);padding-block:64px}
@@ -921,6 +940,94 @@ path,polygon,ellipse,circle{vector-effect:non-scaling-stroke;stroke-linecap:roun
 
   var HOURS=[0.1,0.1,0.1,0.1,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.2,1.2,1.2,1.2,1.2,1.2,1.3,1.3,1.3,1.3,1.3,1.4,1.4,1.4,1.4,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,2.0,2.0,2.0,2.0,2.0,2.0,2.1,2.1,2.1,2.1,2.1,2.1,2.2,2.2,2.2,2.2,2.2,2.3,2.3,2.3,2.3,2.3,2.3,2.3,2.5,2.5,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.7,2.8,2.8,2.8,2.8,2.8,2.9,2.9,2.9,2.9,3.0,3.0,3.0,3.1,3.1,3.1,3.2,3.2,3.2,3.2,3.3,3.3,3.3,3.4,3.4,3.4,3.5,3.6,3.6,3.6,3.7,3.7,3.7,3.8,3.9,3.9,3.9,3.9,3.9,4.0,4.0,4.0,4.0,4.1,4.2,4.2,4.2,4.3,4.3,4.4,4.4,4.4,4.5,4.5,4.6,4.8,4.8,4.8,4.9,5.0,5.0,5.1,5.1,5.2,5.2,5.2,5.4,5.6,5.7,5.7,5.8,5.8,5.8,5.9,6.0,6.1,6.1,6.4,6.5,6.6,6.7,6.7,6.8,6.9,6.9,7.2,7.2,7.2,7.4,7.5,7.8,7.8,7.8,8.0,8.1,8.2,8.2,8.3,8.3,8.6,8.7,8.7,8.7,8.8,8.9,9.2,9.2,9.2,9.3,9.7,9.7,9.8,9.8,10.0,10.1,10.4,10.7,11.0,11.3,11.4,11.9,11.9,12.1,12.1,12.2,12.2,12.3,12.4,13.0,13.1,13.2,13.3,13.5,13.9,13.9,14.6,14.8,14.8,14.9,14.9,15.1,15.6,16.0,16.0,16.5,16.6,16.7,17.4,17.8,17.8,17.9,18.9,19.1,19.1,19.9,21.7,22.5,22.6,23.1,23.3,23.7,23.8,23.8,23.8,24.1,24.2,24.3,24.6,25.8,25.9,26.0,28.1,29.0,30.6,31.1,31.4,31.8,33.6,33.7,34.0,34.9,34.9,38.4,38.8,42.6,43.1,46.5,47.0,50.3,50.4,50.7,51.5,51.8,52.0,54.7,54.8,59.3,59.8,61.5,62.3,62.7,63.0,64.4,66.4,67.5,67.6,69.0,71.2,74.0,78.9,80.4,81.2,83.1,84.0,84.2,84.6,85.9,86.0,86.3,87.6,93.6,94.2,98.3,104.7,105.8,108.6,108.7,113.7,116.6,118.0,121.2,130.1,131.5,132.7,133.0,133.9,141.1,148.5,160.7,187.7,201.1,208.4,231.0,245.8,286.1];
   var TASKS=[{"p":"shadow-broker","n":50,"t":"The email access can attach files: an agent sends a mail with attachments from its workspace","runs":[[[0,11831,13210,"F"],[0,13325,14065,""],[1,14076,14369,""],[2,14386,14489,""],[5,14506,14590,"B"],[0,15974,16868,""],[1,16883,17027,""],[2,17042,17084,""],[5,17087,17102,""]],[[0,17133,19173,""],[1,19176,19446,""],[2,19459,19469,""],[5,19472,19484,""]],[[0,19493,20950,""],[1,20968,21413,""],[2,21429,21442,"B"],[0,21447,22020,""],[1,22039,22152,""],[2,22168,22209,""],[5,22213,22228,""]],[[0,22248,23952,""],[1,24009,24478,""],[2,24498,24579,""],[5,24598,24712,"B"],[0,26568,28261,""],[1,28265,28531,""],[2,28552,28570,""],[5,28573,29654,""]],[[0,29762,31690,""],[1,31694,31984,""],[2,32001,32045,""],[5,32048,32064,""]]]},{"p":"pantheon","n":203,"t":"A bucket for the broker's email attachments: Terraform for the bucket and its grant, and Atlas hands its name to each tenant broker","runs":[[[0,11941,13211,"F"],[0,13327,15919,""],[1,15932,16613,""],[2,16632,16645,""],[5,16649,16662,""],[7,16672,17155,""]]]},{"p":"forge","n":202,"t":"A step's machine always has what the project's own checks need: a browser for screenshots and `zip` (GTM lacked each in one run)","runs":[[[0,21984,25293,"F"],[0,26838,28232,""],[1,28252,28877,""],[2,28891,29032,""],[3,29035,29035,""],[4,29036,29036,""],[5,29052,29403,""],[6,29422,29468,""],[7,29661,29761,""]],[[0,32851,34548,""],[1,34561,35030,""],[2,35051,35064,""],[3,35069,35135,""],[4,35151,35246,""],[5,35262,35276,""],[6,35285,35351,""],[6,35452,35626,"P"],[7,35633,35789,""]]]},{"p":"pantheon","n":201,"t":"Nova can edit a Forge task she can reach: update its description or title","runs":[[[0,22079,24683,""],[1,24698,25671,""],[2,25688,25709,""],[5,25714,25735,""],[7,26071,26289,""]]]},{"p":"gtm","n":51,"t":"Telegram posts: a failed write of a second post's signal is tried again, not skipped","runs":[[[0,23188,25008,""],[1,25028,25812,""],[2,25828,25845,""],[5,25928,25962,"P"],[5,25966,26537,""]]]},{"p":"shadow-broker","n":51,"t":"DOGMA: every outside image is used from our registry","runs":[[[0,24631,26204,""],[1,26222,26506,""],[2,26510,26526,""],[5,26539,26557,""]]]},{"p":"gtm","n":52,"t":"DOGMA: every outside image is used from our registry","runs":[[[0,29196,29894,""],[1,29911,30743,""],[2,30762,30776,""],[5,30861,30893,"P"],[5,30896,31491,""]]]},{"p":"forge","n":203,"t":"A step that gave up on the model's rate limit is tried again later by Forge itself (three projects stood still for ten hours on 6 Dec)","runs":[[[0,29475,32607,""],[1,32621,32641,"B"],[0,32645,32813,""],[1,32832,32846,"B"],[0,35688,37836,"P"],[1,37850,38373,""],[2,38387,38398,""],[3,38402,38402,""],[4,38403,38403,""],[5,38406,38423,""],[6,38431,38474,""],[7,38641,38754,""]]]},{"p":"forge","n":210,"t":"Hephaestus's API file: NotAStep and StepAPIUnavailable are answers, and sit under components.responses","runs":[[[0,38489,40489,""],[1,40502,40687,""],[2,40702,40812,""],[3,40818,40818,""],[4,40819,40819,""],[5,40832,40953,""],[6,40973,41015,""],[7,41136,41233,""]]]},{"p":"forge","n":201,"t":"A step's page says where its time went: reading, running commands, waiting for the model","runs":[[[0,41021,43483,""],[1,43495,43974,""],[2,43985,43995,""],[3,44000,44000,""],[4,44001,44001,""],[5,44002,44018,""],[6,44024,44061,""],[7,44332,44441,""]]]}];
+
+  // stacking cards, wide screens only: measure where each section pins, and ease the covered one back a little
+  (function(){
+    var mq=window.matchMedia('(min-width:1000px) and (prefers-reduced-motion:no-preference)');
+    var root=document.documentElement, main=document.getElementById('main'), foot=document.querySelector('.sitefoot'), nav=document.querySelector('.sitenav');
+    var secs=[].slice.call(main.children).filter(function(e){ return e.tagName==='SECTION'; });
+    var nat=[], stick=[], pend=false;
+    // where each section sits in the page before any pinning: the sum of everything above it
+    function natural(){
+      var y=main.offsetTop; nat=[];
+      [].forEach.call(main.children,function(c){ if(c.tagName==='SECTION') nat.push(y); y+=c.offsetHeight; });
+    }
+    function measure(){
+      if(!mq.matches){
+        root.classList.remove('stack-on'); document.body.style.paddingBottom=''; foot.style.minHeight='';
+        secs.forEach(function(s){ s.style.transform=''; setCovered(s,false); }); return;
+      }
+      root.classList.add('stack-on');
+      var nh=nav?nav.offsetHeight:0, vh=window.innerHeight;
+      stick=secs.map(function(s){ var t=Math.min(nh,vh-s.offsetHeight); s.style.setProperty('--stick',t+'px'); return t; });
+      // in a very tall window the footer grows, so Nova can still reach the top and cover security fully
+      var n=secs.length, room=vh-nh-secs[n-2].offsetHeight-secs[n-1].offsetHeight;
+      foot.style.minHeight=''; if(foot.offsetHeight<room) foot.style.minHeight=room+'px';
+      document.body.style.paddingBottom=foot.offsetHeight+'px';
+      natural(); frame();
+    }
+    function setCovered(s,on){
+      if(s.classList.contains('covered')===on) return;
+      s.classList.toggle('covered',on); s.dispatchEvent(new CustomEvent('coverchange',{detail:on}));
+    }
+    function frame(){
+      pend=false; if(!mq.matches) return;
+      var vh=window.innerHeight, nh=nav?nav.offsetHeight:0, y=window.scrollY;
+      for(var i=0;i<secs.length;i++){
+        var s=secs[i];
+        if(i>=secs.length-2){ s.style.transform=''; setCovered(s,false); continue; }
+        var top=nat[i]-y, stuck=top<=stick[i]+0.5;
+        var t=Math.max(top,stick[i]), h=s.offsetHeight;
+        var vt=Math.max(t,nh), vb=Math.min(t+h,vh);
+        var nt=Math.max(nat[i+1]-y,stick[i+1]);
+        // only a pinned section moves back, by how much of it the next card already covers
+        var p=stuck?Math.max(0,Math.min(1,(vb-nt)/Math.max(1,vb-vt))):0;
+        s.style.setProperty('--so',(vt-t)+'px');
+        s.style.transform=p>0?'scale('+(1-0.05*p).toFixed(4)+')':'';
+        setCovered(s,stuck&&nt<=vt+1);
+      }
+    }
+    function onScroll(){ if(!pend){ pend=true; requestAnimationFrame(frame); } }
+    // a link to a section goes to where it sits in the page, not to where it is pinned now
+    function jump(id,smooth){
+      if(!root.classList.contains('stack-on')) return false;
+      var el=document.getElementById(id); if(!el) return false;
+      var sec=el.closest('main>section'); if(!sec) return false;
+      natural();
+      var i=secs.indexOf(sec), nh=nav?nav.offsetHeight:0;
+      var y=i===0?0:nat[i]-nh;
+      window.scrollTo({top:y,behavior:smooth?'smooth':'auto'});
+      // Tab continues from the section, as it would after a normal anchor jump
+      if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','-1');
+      el.focus({preventScroll:true});
+      return true;
+    }
+    document.addEventListener('click',function(e){
+      // leave new tab and new window clicks to the browser
+      if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+      var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a||a.target) return;
+      var id=a.getAttribute('href').slice(1); if(!id||id==='main') return;
+      if(jump(id,true)){ e.preventDefault(); history.pushState(null,'','#'+id); }
+    });
+    window.addEventListener('hashchange',function(){ jump(location.hash.slice(1),false); });
+    // footer links are under the page until it lifts off; bring them out when one takes focus
+    foot.addEventListener('focusin',function(){ if(root.classList.contains('stack-on')) window.scrollTo(0,document.documentElement.scrollHeight); });
+    measure();
+    if(location.hash) requestAnimationFrame(function(){ jump(location.hash.slice(1),false); });
+    window.addEventListener('load',function(){ measure(); if(location.hash) jump(location.hash.slice(1),false); });
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',function(){ requestAnimationFrame(measure); });
+    if(mq.addEventListener) mq.addEventListener('change',measure);
+    if(window.ResizeObserver){ var ro=new ResizeObserver(function(){ requestAnimationFrame(measure); }); secs.concat([foot]).forEach(function(e){ ro.observe(e); }); }
+  })();
+
+  // true when the card after this element's section has come up over most of the element
+  function underNextCard(el){
+    var sec=el.closest('main>section'), next=sec&&sec.nextElementSibling; if(!next) return false;
+    var r=el.getBoundingClientRect(), nt=next.getBoundingClientRect().top;
+    return nt<=r.top+r.height/2;
+  }
+
   // the review recording plays while it is on screen
   (function(){
     var v=document.getElementById('film'); if(!v) return;
@@ -930,11 +1037,16 @@ path,polygon,ellipse,circle{vector-effect:non-scaling-stroke;stroke-linecap:roun
     var byPage=false, held=false;
     v.addEventListener('pause',function(){ if(!byPage) held=true; byPage=false; });
     v.addEventListener('play',function(){ held=false; });
-    new IntersectionObserver(function(es){
-      var inView=es[0].intersectionRatio>=0.5;
-      if(inView&&v.paused&&!held){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
-      else if(!inView&&!v.paused){ byPage=true; v.pause(); }
-    },{threshold:[0,0.5]}).observe(v);
+    // it plays only while half of it is on screen and no card covers its section
+    var inView=false, sec=v.closest('section');
+    function sync(){
+      var want=inView&&!underNextCard(v);
+      if(want&&v.paused&&!held){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+      else if(!want&&!v.paused){ byPage=true; v.pause(); }
+    }
+    var sp=false;
+    window.addEventListener('scroll',function(){ if(!sp){ sp=true; requestAnimationFrame(function(){ sp=false; sync(); }); } },{passive:true});
+    new IntersectionObserver(function(es){ inView=es[0].intersectionRatio>=0.5; sync(); },{threshold:[0,0.5]}).observe(v);
   })();
 
   // delivery chart: every task delivered from 15 November to 9 December 2026, filed to delivered, in hours
@@ -1066,7 +1178,7 @@ path,polygon,ellipse,circle{vector-effect:non-scaling-stroke;stroke-linecap:roun
     function tick(now){
       if(last==null) last=now;
       var dt=Math.min(now-last,100)/1000; last=now;
-      if(playing&&visible){
+      if(playing&&visible&&!underNextCard(rowsEl)){
         if(sim<T1){ sim=Math.min(T1,sim+dt*SPEED); clock(sim); }
         else { hold+=dt; if(hold>HOLD){ hold=0; sim=T0; reset(); clock(sim); } }
       }
