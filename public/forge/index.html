@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>[hidden]{display:none!important}</style>
 <title>Forge by Mouline</title>
-<meta name="description" content="Forge takes a task from your backlog to a merged pull request through steps run by agents. People decide what merges.">
+<meta name="description" content="Forge is a software factory for the tools your business runs on. Available now on Mouline Enterprise.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: one left aligned column of large type, real screenshots at full width under it. */
@@ -90,37 +90,58 @@ section{padding-block:96px}
 .tagline{padding-block:96px}
 .tagline p{font-size:60px;line-height:60px;font-weight:600;letter-spacing:-0.02em;margin:0;max-width:900px}
 .tagline .wrap{display:flex;flex-direction:column;gap:48px}
-/* the replayed board: real runs of Forge's own project on 10 December 2026 */
-.fb{max-width:1440px;margin:48px auto 0;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:24px}
-.fb-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.fb-head p,.tagline .fb-head p{margin:0;font-size:18px;line-height:28px;color:var(--soft);max-width:680px;text-wrap:pretty}
-.fb-clock{display:flex;align-items:center;gap:16px}
-.fb-time{font-size:24px;line-height:32px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);min-width:12ch;text-align:right}
-.fb-btn{font:inherit;font-size:16px;line-height:24px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 16px;cursor:pointer;transition:opacity 300ms var(--ease),transform 300ms var(--ease)}
-.fb-btn:hover{opacity:.8}
-.fb-btn:active{transform:scale(.98)}
-.fb-board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
-.fb-col{background:color-mix(in srgb,var(--ink) 6%,var(--bg));border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:8px;min-height:420px;min-width:0}
-.fb-col h3{margin:0;padding:4px 4px 0;font-size:14px;line-height:20px;font-weight:600;color:var(--ink);display:flex;gap:8px;justify-content:space-between}
-.fb-col h3 span{font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums}
-.fb-list{display:flex;flex-direction:column;gap:8px;min-width:0}
-.fb-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:4px;min-width:0;will-change:transform}
-.fb-card .n{font-family:var(--mono);font-size:14px;line-height:20px;color:var(--soft)}
-.fb-card .t{font-size:14px;line-height:20px;font-weight:500;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.fb-card .s{font-size:14px;line-height:20px;color:var(--soft)}
-.fb-card.wait{border-color:var(--accent)}
-.fb-card.wait .s,.fb-card.bad .s{color:var(--accent);font-weight:600}
-.fb-card.run .s::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px;animation:fbp 1200ms var(--ease) infinite alternate}
-@keyframes fbp{from{opacity:1}to{opacity:.25}}
-.fb-more{font-size:14px;line-height:20px;color:var(--soft);padding:0 4px}
-.fb-col.done .fb-card:nth-child(n+4){display:none}
-@media (max-width:1100px){
-  .fb-board{grid-template-columns:minmax(0,1fr)}
-  .fb-col{min-height:0;display:grid;grid-template-columns:132px minmax(0,1fr);align-items:start}
-  .fb-list{flex-direction:row;flex-wrap:wrap}
-  .fb-card{width:200px;max-width:100%}
+/* the replay: one row per task, the steps as columns, real runs of 10 December 2026 */
+.tr{display:flex;flex-direction:column;gap:24px}
+.tr-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.tr-head p,.tagline .tr-head p{margin:0;font-size:18px;line-height:28px;font-weight:400;letter-spacing:0;color:var(--soft);max-width:680px;text-wrap:pretty}
+.tr-clock{display:flex;align-items:center;gap:16px}
+.tr-time{font-size:24px;line-height:32px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);min-width:9ch;text-align:right}
+.tr-btn{font:inherit;font-size:16px;line-height:24px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 16px;cursor:pointer;transition:opacity 300ms var(--ease),transform 300ms var(--ease)}
+.tr-btn:hover{opacity:.8}
+.tr-btn:active{transform:scale(.98)}
+.tr-cols,.tr-lane{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.tr-cols span{font-size:16px;line-height:24px;font-weight:500;color:var(--soft);text-wrap:balance;padding-right:8px}
+.tr-rows{display:flex;flex-direction:column;gap:16px;min-height:var(--tr-min,0px)}
+.tr-row{display:flex;flex-direction:column;gap:8px;transition:opacity 800ms var(--ease)}
+.tr-row.done{opacity:.5}
+.tr-row.enter{animation:trin 600ms var(--ease) both}
+@keyframes trin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.tr-title{font-size:16px;line-height:24px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden}
+.tr-title b{font-weight:500;color:var(--soft);margin-right:8px}
+.tr-track{position:relative;height:32px}
+.tr-lane{position:absolute;inset:0}
+.tr-lane i{border-radius:8px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.tr-trail{position:absolute;left:0;top:15px;height:2px;width:0;background:color-mix(in srgb,var(--ink) 45%,transparent);transition:width 500ms var(--ease)}
+.tr-blk{position:absolute;left:0;top:0;height:32px;border-radius:8px;background:var(--ink);transition:transform 500ms var(--ease),background-color 300ms var(--ease)}
+.tr-row.wait .tr-blk{background:var(--accent)}
+.tr-lbl{position:absolute;top:4px;left:0;padding:0 8px;background:var(--bg);font-size:16px;line-height:24px;font-weight:500;color:var(--ink);white-space:nowrap;transition:transform 500ms var(--ease)}
+.tr-row.wait .tr-lbl{color:var(--accent);font-weight:600}
+@media (min-width:1000px){
+  .tr-row{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:center}
+  .tr-cols{margin-left:304px}
+  .tr-title{white-space:normal;max-height:48px}
 }
-@media (prefers-reduced-motion:reduce){ .fb-card.run .s::before{animation:none} .fb-btn{transition:none} }
+@media (max-width:700px){
+  .tr-cols{display:none}
+  .tr-track{height:60px}
+  .tr-lane,.tr-blk{top:28px}
+  .tr-lane{bottom:auto;height:32px}
+  .tr-trail{top:43px}
+  .tr-lbl{top:0;padding:0}
+}
+@media (prefers-reduced-motion:reduce){ .tr-trail,.tr-blk,.tr-lbl,.tr-row,.tr-btn{transition:none} .tr-row.enter{animation:none} }
+/* the delivery chart: one mark for each task */
+.dc{display:flex;flex-direction:column;gap:12px;margin:0}
+.dc-plot{position:relative}
+.dc-plot svg{display:block;width:100%;height:auto;overflow:visible}
+.dc-plot rect{fill:var(--ink)}
+.dc-plot rect.late{fill:var(--soft)}
+.dc-plot line{stroke:var(--soft);stroke-width:1}
+.dc-plot line.med{stroke:var(--accent);stroke-width:2}
+.dc-labs{position:relative;height:28px}
+.dc-labs span{position:absolute;top:0;font-size:18px;line-height:28px;font-weight:500;color:var(--ink);white-space:nowrap}
+.dc-labs .med{color:var(--accent);font-weight:600}
+.dc-foot{font-size:18px;line-height:28px;font-weight:500;color:var(--ink);text-align:right;margin:0}
 .tagline .w{opacity:.3;transition:opacity 500ms var(--ease)}
 .tagline .w.on{opacity:1}
 @media (prefers-reduced-motion:reduce){ .tagline .w{opacity:1;transition:none} .btn,.nav-toggle path,.flow-nav button{transition:none} .flow{scroll-behavior:auto} }
@@ -141,6 +162,7 @@ main{overflow-x:clip}
 .flow{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .flow::-webkit-scrollbar{display:none}
 .flow figure{flex:0 0 82%;min-width:0;margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:16px}
+.flow figure:last-child{margin-right:18%}
 .flow figcaption{font-size:20px;line-height:28px;font-weight:500;color:var(--ink);max-width:680px;text-wrap:pretty}
 .flow-nav{display:flex;gap:12px}
 .flow-nav button{font:inherit;font-size:16px;line-height:24px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 16px;cursor:pointer;transition:transform 300ms var(--ease),opacity 300ms var(--ease)}
@@ -150,6 +172,8 @@ main{overflow-x:clip}
 
 .sec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
 .sec-grid .illo{max-width:420px}
+.sec-grid>.stack:has(.illo){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:24px;align-items:start}
+.sec-grid:has(.illo){row-gap:0}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 64px}
 
 /* every other section takes the opposite palette, so light and dark alternate down the page */
@@ -186,14 +210,17 @@ main{overflow-x:clip}
   .tagline{padding-block:64px}
   .tagline p{font-size:36px;line-height:40px}
   .split,.pair,.hero-grid,.sec-grid,.facts{grid-template-columns:minmax(0,1fr);gap:32px}
-  .flow figure{flex-basis:560px}
-  .flow figcaption{max-width:calc(100vw - 48px)}
+  .flow figure{flex-basis:88%}
+  .flow figure:last-child{margin-right:12%}
+  .flow figcaption{max-width:none;font-weight:400}
+  /* on phones each frame shows only the part its sentence is about */
+  .flow .shot.crop{aspect-ratio:var(--ar);position:relative}
+  .flow .shot.crop img{width:calc(2008 / var(--cw) * 100%);max-width:none;margin-left:calc(var(--cx) / var(--cw) * -100%);margin-top:calc(var(--cy) / var(--cw) * -100%)}
   .band{padding-block:64px}
   .sheet{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
   .sitefoot .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
   .shot.scroll{overflow-x:auto}
   .shot.scroll img{width:516px;max-width:none}
-  #pipeline .shot.scroll img{width:720px}
   .wide-only{display:none}
   .phone-only{display:block}
   .nav-toggle{display:block}
@@ -292,16 +319,56 @@ path,polygon,ellipse,circle{vector-effect:non-scaling-stroke;stroke-linecap:roun
 <section id="speed" class="inv">
   <div class="wrap stack-lg">
     <div class="stack">
-      <h2 class="heading-2 measure">14 tasks a day, half of them within 3.5 hours.</h2>
-      <p class="title-1 measure">That is our own Forge across six projects since 8 November 2026. Four in five tasks were delivered within a day of being asked for. On 9 December this list was everything waiting for one of us.</p>
+      <h2 class="heading-2 measure">17 tasks a day, half of them within 3.5 hours.</h2>
+      <p class="title-1 measure">Our own Forge delivered 436 tasks across six projects from 15 November to 9 December 2026. Four in five were delivered within a day of being asked for.</p>
     </div>
-    <div class="shot wide-only">
-      <img class="light-only" loading="lazy" src="assets/needs-you-light.webp?v=2" width="2560" height="1600" alt="Forge with its Needs you list open: six items across the pantheon, forge and gtm repositories, beside a list of pipeline runs that mostly succeeded.">
-      <img class="dark-only" loading="lazy" src="assets/needs-you-dark.webp?v=2" width="2560" height="1600" alt="Forge with its Needs you list open: six items across the pantheon, forge and gtm repositories, beside a list of pipeline runs that mostly succeeded.">
+    <figure class="dc" role="img" aria-label="436 delivered tasks, one mark each, by the hours from filing to delivery. Half sit left of 3.5 hours, four in five left of one day, and 57 took two days or more.">
+      <div class="dc-labs" id="dc-labs" aria-hidden="true"></div>
+      <div class="dc-plot" id="dc-plot"></div>
+      <p class="dc-foot" aria-hidden="true">2 days or more</p>
+    </figure>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <h2 class="heading-2 measure">Your team approves a prototype before anything is built.</h2>
     </div>
-    <div class="shot phone-only">
-      <img class="light-only" loading="lazy" src="assets/needs-you-panel-light.webp?v=2" width="1025" height="1260" alt="Forge's Needs you list: six items across the pantheon, forge and gtm repositories.">
-      <img class="dark-only" loading="lazy" src="assets/needs-you-panel-dark.webp?v=2" width="1025" height="1260" alt="Forge's Needs you list: six items across the pantheon, forge and gtm repositories.">
+    <div class="flow" id="flow" tabindex="0" aria-label="The plan review, in three screens">
+      <figure>
+        <figcaption>Claude writes your idea up as a spec, and your team comments on it.</figcaption>
+        <div class="shot crop" style="--cx:1570;--cy:370;--cw:430;--ar:430/530"><img loading="lazy" src="assets/plan-1.webp?v=2" width="2008" height="1437" alt="The spec of a tax document tool, with reviewers' comments and one struck out goal beside it."></div>
+      </figure>
+      <figure>
+        <figcaption>The prototype opens inside Forge. Pin a comment to any part of it.</figcaption>
+        <div class="shot crop" style="--cx:780;--cy:900;--cw:490;--ar:490/400"><img loading="lazy" src="assets/plan-3.webp?v=2" width="2008" height="1437" alt="A comment being written on the Send to accountant button of the prototype."></div>
+      </figure>
+      <figure>
+        <figcaption>Claude rewrites both from the comments. Approve version two, or send more.</figcaption>
+        <div class="shot crop" style="--cx:1592;--cy:590;--cw:408;--ar:408/470"><img loading="lazy" src="assets/plan-5.webp?v=2" width="2008" height="1437" alt="Version two of the prototype, with a note of what changed and Claude's reply under each comment."></div>
+      </figure>
+    </div>
+    <div class="flow-nav">
+      <button type="button" id="flow-prev">Previous</button>
+      <button type="button" id="flow-next">Next</button>
+    </div>
+  </div>
+</section>
+
+<section class="tagline inv" aria-label="How Forge works, in one sentence">
+  <div class="wrap">
+    <p id="tagline">Tasks move along by themselves, and wait where a step asks you to.</p>
+    <div class="tr-head">
+      <p>Ten tasks our Forge delivered on 10 December 2026, across four projects. Every step and wait is a real run, replayed 600 times faster.</p>
+      <div class="tr-clock">
+        <span class="tr-time" id="tr-time" aria-live="off">03:10 UTC</span>
+        <button class="tr-btn" type="button" id="tr-play">Pause</button>
+      </div>
+    </div>
+    <div class="tr" role="img" aria-label="A replay of ten tasks on 10 December 2026. Each row moves left to right through Develop, Open the PR, Code review, the Terraform steps, Approve for merging and Check in prod to Delivered. Several are sent back by code review. Three wait for a person, who approves.">
+      <div class="tr-cols" aria-hidden="true"><span>Develop</span><span>Open the PR</span><span>Code review</span><span>Terraform plan</span><span>Terraform review</span><span>Approve for merging</span><span>Terraform apply</span><span>Check in prod</span><span>Delivered</span></div>
+      <div class="tr-rows" id="tr-rows"></div>
     </div>
   </div>
 </section>
@@ -310,7 +377,7 @@ path,polygon,ellipse,circle{vector-effect:non-scaling-stroke;stroke-linecap:roun
   <div class="wrap stack-lg">
     <div class="stack">
       <h2 class="heading-2 measure">Security comes from Mouline Platform.</h2>
-      <p class="title-1 measure">Every agent Forge starts works inside Mouline Platform. It sits between the agent and everything the agent touches.</p>
+      <p class="title-1 measure">Every agent Forge starts works inside Mouline Platform, between the agent and everything it touches.</p>
     </div>
     <div class="sec-grid">
       <div class="stack">
@@ -462,83 +529,23 @@ path,polygon,ellipse,circle{vector-effect:non-scaling-stroke;stroke-linecap:roun
 <g class="labk"><g class="lab"><circle class="tdot" cx="415.67" cy="315" r="1.75"/><path class="te" d="M415.67 315H598"/><path class="te" d="M606 311.4L606 318.6M610.8 311.4L606 316.2M607.8 315L610.8 318.6M618.48 311.4L613.68 311.4L613.68 318.6L618.48 318.6M613.68 315L617.28 315M621.36 311.4L623.76 315L626.16 311.4M623.76 315L623.76 318.6"/></g></g>
 </svg></div>
         <h3 class="heading-4">Agents never hold your keys.</h3>
-        <p class="title-1">A job has no credentials of its own. The Shadow Broker gives each step only the access its project granted, and the model's key never reaches the job.</p>
+        <p class="title-1">The Shadow Broker gives each step only the access its project granted. Secrets are encrypted with a key that never leaves a key management service.</p>
       </div>
     </div>
-    <div class="facts">
-      <p class="title-1"><strong>Each customer's work is kept apart.</strong> Forge decides whose project, run or credential it is from the caller's sign in, never from the request.</p>
-      <p class="title-1"><strong>Secrets are encrypted in the database.</strong> The key sits in a key management service and never leaves it.</p>
-    </div>
-  </div>
-</section>
-
-<section class="tagline inv" aria-label="How Forge works, in one sentence">
-  <div class="wrap">
-    <p id="tagline">Tasks move along by themselves, and wait where a step asks you to.</p>
-    <div class="fb-head">
-      <p>Our own Forge on 10 December 2026, from 05:10 to 14:10 UTC. Every task, step and wait is a real run, replayed 480 times faster.</p>
-      <div class="fb-clock">
-        <span class="fb-time" id="fb-time" aria-live="off">05:10 UTC</span>
-        <button class="fb-btn" type="button" id="fb-play">Pause</button>
+    <div class="sec-grid">
+      <div class="stack">
+        <h3 class="heading-4">Each customer's work is kept apart.</h3>
+        <p class="title-1">Forge decides whose project, run or credential it is from the caller's sign in, never from the request.</p>
+      </div>
+      <div class="stack">
+        <h3 class="heading-4">Infrastructure changes wait for a person.</h3>
+        <p class="title-1">Forge plans the Terraform change, reviews the plan and applies only what a person approved.</p>
       </div>
     </div>
   </div>
-  <div class="fb" id="fb">
-    <div class="fb-board" id="fb-board" role="img" aria-label="A replay of Forge's board on 10 December 2026. Tasks move from Develop through the review, merge and deploy steps to Done. Two are sent back for another round and two wait for a person."></div>
-  </div>
 </section>
 
-<section id="plan">
-  <div class="wrap stack-lg">
-    <div class="stack">
-      <h2 class="heading-2 measure">Your team approves a prototype before anything is built.</h2>
-      <p class="title-1 measure">A plan starts as an idea. People review the spec and the prototype, and Claude rewrites both from the feedback until someone approves.</p>
-    </div>
-    <div class="flow" id="flow" tabindex="0" aria-label="The plan review, in five screens">
-      <figure>
-        <figcaption>Claude writes your idea up as a spec. Your team strikes out a line or comments on it.</figcaption>
-        <div class="shot"><img loading="lazy" src="assets/plan-1.webp?v=2" width="2008" height="1437" alt="The spec of a tax document tool, with reviewers' comments and one struck out goal beside it."></div>
-      </figure>
-      <figure>
-        <figcaption>When the idea changes the interface, there is also a prototype. You click through it like the real thing.</figcaption>
-        <div class="shot"><img loading="lazy" src="assets/plan-2.webp?v=2" width="2008" height="1437" alt="The prototype of the tax tool's VAT summary screen, open inside Forge."></div>
-      </figure>
-      <figure>
-        <figcaption>Pin a comment to any element.</figcaption>
-        <div class="shot"><img loading="lazy" src="assets/plan-3.webp?v=2" width="2008" height="1437" alt="A comment being written on the Send to accountant button of the prototype."></div>
-      </figure>
-      <figure>
-        <figcaption>Send the feedback, and Claude rewrites the spec and the prototype.</figcaption>
-        <div class="shot"><img loading="lazy" src="assets/plan-4.webp?v=2" width="2008" height="1437" alt="Forge showing that Claude is writing version two from nine annotations by three reviewers."></div>
-      </figure>
-      <figure>
-        <figcaption>Version two comes back with every comment answered. Approve it, or send more.</figcaption>
-        <div class="shot"><img loading="lazy" src="assets/plan-5.webp?v=2" width="2008" height="1437" alt="Version two of the prototype, with a note of what changed and Claude's reply under each comment."></div>
-      </figure>
-    </div>
-    <div class="flow-nav">
-      <button type="button" id="flow-prev">Previous</button>
-      <button type="button" id="flow-next">Next</button>
-    </div>
-  </div>
-</section>
-
-<section id="pipeline" class="inv">
-  <div class="wrap split">
-    <div class="stack">
-      <h2 class="heading-2">You decide the steps.</h2>
-      <p class="title-1">A pipeline is a list of steps you set for each repository. This is the one Forge runs on its own code.</p>
-      <p class="title-1">A review that finds a problem sends the run back to Develop, for as many rounds as you allow. After the deploy, a step runs the checks the pull request listed and files a task if one fails. A step can run on Claude Code or on Codex.</p>
-      <p class="title-1">Forge never approves a pull request on GitHub. A person approves in Forge or from Slack, for one commit, and a changed commit needs a new approval.</p>
-    </div>
-    <div class="shot scroll">
-      <img class="light-only" loading="lazy" src="assets/steps-light.webp?v=3" width="1721" height="835" alt="The eight steps of Forge's own pipeline: Develop, Open the PR, Code review, Plan infrastructure, Terraform review, Approve for merging, Apply infrastructure, Check in prod. Four of them may go back to Develop.">
-      <img class="dark-only" loading="lazy" src="assets/steps-dark.webp?v=3" width="1721" height="835" alt="The eight steps of Forge's own pipeline: Develop, Open the PR, Code review, Plan infrastructure, Terraform review, Approve for merging, Apply infrastructure, Check in prod. Four of them may go back to Develop.">
-    </div>
-  </div>
-</section>
-
-<section id="nova">
+<section id="nova" class="inv">
   <div class="wrap split">
     <div class="illo"><svg class="li-notifications" xmlns="http://www.w3.org/2000/svg" viewBox="60 30 440 380" fill="none" stroke="#2a2a2a" role="img" aria-labelledby="li-notifications-t" aria-describedby="li-notifications-d" data-illos="line-iso/notifications" data-illos-id="269794f09582"><!-- Illos.dev illustration "Notifications" (line-iso/notifications), ID 269794f09582. License: https://illos.dev/license -->
 <title id="li-notifications-t">Notifications</title>
@@ -614,12 +621,12 @@ path,polygon,ellipse,circle{vector-effect:non-scaling-stroke;stroke-linecap:roun
 </svg></div>
     <div class="stack">
       <h2 class="heading-2">Nova runs the factory from Slack.</h2>
-      <p class="title-1">Nova is the agent your team already talks to. Ask her to file a task or to tell you what is waiting. Each run reports in a thread in your channel, and you approve it or send it back from there.</p>
+      <p class="title-1">Nova is the agent your team already talks to. Ask her to file a task or to tell you what is waiting, and each run reports in a thread in your channel.</p>
     </div>
   </div>
 </section>
 
-<section class="band inv">
+<section class="band">
   <div class="wrap hero-grid">
     <div class="stack">
       <h2 class="heading-1">Bring a tool your business needs.</h2>
@@ -717,7 +724,6 @@ path,polygon,ellipse,circle{vector-effect:non-scaling-stroke;stroke-linecap:roun
       <h4>Forge</h4>
       <ul>
         <li><a href="#plan">Plans and prototypes</a></li>
-        <li><a href="#pipeline">The pipeline</a></li>
         <li><a href="#security">Security</a></li>
         <li><a href="https://forge.mouline.co.uk/">Sign in</a></li>
       </ul>
@@ -759,121 +765,147 @@ path,polygon,ellipse,circle{vector-effect:non-scaling-stroke;stroke-linecap:roun
   flow.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();go(1);} if(e.key==='ArrowLeft'){e.preventDefault();go(-1);} });
   flow.addEventListener('scroll',sync,{passive:true}); sync();
 
-const RUNS=[{"n":213,"t":"After the 11Gi daemon plan was refused: Terraform says what runs, and a cheaper fix for slow image unpacking is proposed","s":[["develop","05:18:58","05:54:51","s",""],["pr","05:54:53","06:03:39","s",""],["review","06:03:41","06:05:51","s",""],["plan","06:05:53","06:06:21","s",""],["plan","06:06:23","06:08:08","s","P"],["develop","07:01:39","07:13:42","s",""],["pr","07:13:45","07:20:56","s",""],["review","07:21:00","07:21:31","s",""],["plan","07:21:32","07:22:45","s",""],["tfreview","07:22:48","07:25:03","s",""],["approve","07:25:06","07:25:35","s",""],["apply","07:25:43","07:26:54","s",""],["check","07:26:57","07:29:53","s",""]]},{"n":202,"t":"A step's machine always has what the project's own checks need: a browser for screenshots and `zip` (GTM lacked each in one run)","s":[["develop","06:06:23","07:01:33","f",""],["develop","07:27:03","07:50:32","s",""],["pr","07:50:35","08:01:17","s",""],["review","08:01:20","08:03:52","s",""],["plan","08:03:53","08:03:55","s",""],["tfreview","08:03:55","08:03:56","s",""],["approve","08:03:56","08:10:03","s",""],["apply","08:10:09","08:11:08","s",""],["check","08:11:11","08:16:01","s",""]]},{"n":203,"t":"A step that gave up on the model's rate limit is tried again later by Forge itself (three projects stood still for ten hours on 6 Dec)","s":[["develop","08:11:14","09:03:27","s",""],["pr","09:03:28","09:04:01","s","B"],["develop","09:04:04","09:06:53","s",""],["pr","09:06:55","09:07:26","s","B"],["develop","09:54:02","10:30:36","s","A"],["pr","10:30:36","10:39:33","s",""],["review","10:39:36","10:39:58","s",""],["plan","10:40:00","10:40:02","s",""],["tfreview","10:40:02","10:40:03","s",""],["approve","10:40:03","10:40:23","s",""],["apply","10:40:30","10:41:14","s",""],["check","10:41:15","10:45:54","s",""]]},{"n":202,"t":"A step's machine always has what the project's own checks need: a browser for screenshots and `zip` (GTM lacked each in one run)","s":[["develop","09:07:29","09:35:48","s",""],["pr","09:35:49","09:43:50","s",""],["review","09:43:52","09:44:24","s",""],["plan","09:44:25","09:45:35","s",""],["tfreview","09:45:37","09:47:26","s",""],["approve","09:47:28","09:47:56","s",""],["apply","09:48:03","09:49:11","s",""],["apply","09:50:50","09:53:46","s","A"],["check","09:53:48","09:56:29","s",""]]},{"n":210,"t":"Hephaestus's API file: NotAStep and StepAPIUnavailable are answers, and sit under components.responses","s":[["develop","10:41:18","11:14:49","s",""],["pr","11:14:52","11:18:07","s",""],["review","11:18:10","11:20:12","s",""],["plan","11:20:16","11:20:18","s",""],["tfreview","11:20:18","11:20:19","s",""],["approve","11:20:19","11:22:33","s",""],["apply","11:22:39","11:23:35","s",""],["check","11:23:36","11:27:13","s",""]]},{"n":201,"t":"A step's page says where its time went: reading, running commands, waiting for the model","s":[["develop","11:23:39","12:04:43","s",""],["pr","12:04:45","12:12:54","s",""],["review","12:12:56","12:13:15","s",""],["plan","12:13:17","12:13:20","s",""],["tfreview","12:13:20","12:13:21","s",""],["approve","12:13:21","12:13:38","s",""],["apply","12:13:43","12:14:21","s",""],["check","12:14:23","12:20:41","s",""]]},{"n":181,"t":"A step's pod is sized for what the step does, and Forge records what each step used","s":[["develop","12:14:26","13:07:21","s",""],["pr","13:07:24","13:12:49","s",""],["review","13:12:50","13:17:02","s",""],["plan","13:17:05","13:17:07","s",""],["tfreview","13:17:07","13:17:08","s",""],["approve","13:17:08","13:17:36","s",""],["apply","13:17:43","13:18:23","s",""],["check","13:18:26","13:22:58","s",""]]},{"n":201,"t":"A step's page says where its time went: reading, running commands, waiting for the model","s":[["develop","13:18:29","13:54:36","s",""],["pr","13:54:37","13:57:29","s",""],["review","13:57:31","14:01:36","s",""],["plan","14:01:37","14:01:39","s",""],["tfreview","14:01:39","14:01:40","s",""],["approve","14:01:40","14:02:53","s",""],["apply","14:02:59","14:04:00","s",""],["check","14:04:01","14:07:57","s",""]]},{"n":157,"t":"Cleanup: what Forge keeps for finished migrations, measured before it is removed","s":[["develop","14:04:04","","r",""]]}];
-  // replay of the real board
+  var HOURS=[0.1,0.1,0.1,0.1,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.2,1.2,1.2,1.2,1.2,1.2,1.3,1.3,1.3,1.3,1.3,1.4,1.4,1.4,1.4,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,2.0,2.0,2.0,2.0,2.0,2.0,2.1,2.1,2.1,2.1,2.1,2.1,2.2,2.2,2.2,2.2,2.2,2.3,2.3,2.3,2.3,2.3,2.3,2.3,2.5,2.5,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.7,2.8,2.8,2.8,2.8,2.8,2.9,2.9,2.9,2.9,3.0,3.0,3.0,3.1,3.1,3.1,3.2,3.2,3.2,3.2,3.3,3.3,3.3,3.4,3.4,3.4,3.5,3.6,3.6,3.6,3.7,3.7,3.7,3.8,3.9,3.9,3.9,3.9,3.9,4.0,4.0,4.0,4.0,4.1,4.2,4.2,4.2,4.3,4.3,4.4,4.4,4.4,4.5,4.5,4.6,4.8,4.8,4.8,4.9,5.0,5.0,5.1,5.1,5.2,5.2,5.2,5.4,5.6,5.7,5.7,5.8,5.8,5.8,5.9,6.0,6.1,6.1,6.4,6.5,6.6,6.7,6.7,6.8,6.9,6.9,7.2,7.2,7.2,7.4,7.5,7.8,7.8,7.8,8.0,8.1,8.2,8.2,8.3,8.3,8.6,8.7,8.7,8.7,8.8,8.9,9.2,9.2,9.2,9.3,9.7,9.7,9.8,9.8,10.0,10.1,10.4,10.7,11.0,11.3,11.4,11.9,11.9,12.1,12.1,12.2,12.2,12.3,12.4,13.0,13.1,13.2,13.3,13.5,13.9,13.9,14.6,14.8,14.8,14.9,14.9,15.1,15.6,16.0,16.0,16.5,16.6,16.7,17.4,17.8,17.8,17.9,18.9,19.1,19.1,19.9,21.7,22.5,22.6,23.1,23.3,23.7,23.8,23.8,23.8,24.1,24.2,24.3,24.6,25.8,25.9,26.0,28.1,29.0,30.6,31.1,31.4,31.8,33.6,33.7,34.0,34.9,34.9,38.4,38.8,42.6,43.1,46.5,47.0,50.3,50.4,50.7,51.5,51.8,52.0,54.7,54.8,59.3,59.8,61.5,62.3,62.7,63.0,64.4,66.4,67.5,67.6,69.0,71.2,74.0,78.9,80.4,81.2,83.1,84.0,84.2,84.6,85.9,86.0,86.3,87.6,93.6,94.2,98.3,104.7,105.8,108.6,108.7,113.7,116.6,118.0,121.2,130.1,131.5,132.7,133.0,133.9,141.1,148.5,160.7,187.7,201.1,208.4,231.0,245.8,286.1];
+  var TASKS=[{"p":"shadow-broker","n":50,"t":"The email access can attach files: an agent sends a mail with attachments from its workspace","runs":[[[0,11831,13210,"F"],[0,13325,14065,""],[1,14076,14369,""],[2,14386,14489,""],[5,14506,14590,"B"],[0,15974,16868,""],[1,16883,17027,""],[2,17042,17084,""],[5,17087,17102,""]],[[0,17133,19173,""],[1,19176,19446,""],[2,19459,19469,""],[5,19472,19484,""]],[[0,19493,20950,""],[1,20968,21413,""],[2,21429,21442,"B"],[0,21447,22020,""],[1,22039,22152,""],[2,22168,22209,""],[5,22213,22228,""]],[[0,22248,23952,""],[1,24009,24478,""],[2,24498,24579,""],[5,24598,24712,"B"],[0,26568,28261,""],[1,28265,28531,""],[2,28552,28570,""],[5,28573,29654,""]],[[0,29762,31690,""],[1,31694,31984,""],[2,32001,32045,""],[5,32048,32064,""]]]},{"p":"pantheon","n":203,"t":"A bucket for the broker's email attachments: Terraform for the bucket and its grant, and Atlas hands its name to each tenant broker","runs":[[[0,11941,13211,"F"],[0,13327,15919,""],[1,15932,16613,""],[2,16632,16645,""],[5,16649,16662,""],[7,16672,17155,""]]]},{"p":"forge","n":202,"t":"A step's machine always has what the project's own checks need: a browser for screenshots and `zip` (GTM lacked each in one run)","runs":[[[0,21984,25293,"F"],[0,26838,28232,""],[1,28252,28877,""],[2,28891,29032,""],[3,29035,29035,""],[4,29036,29036,""],[5,29052,29403,""],[6,29422,29468,""],[7,29661,29761,""]],[[0,32851,34548,""],[1,34561,35030,""],[2,35051,35064,""],[3,35069,35135,""],[4,35151,35246,""],[5,35262,35276,""],[6,35285,35351,""],[6,35452,35626,"P"],[7,35633,35789,""]]]},{"p":"pantheon","n":201,"t":"Nova can edit a Forge task she can reach: update its description or title","runs":[[[0,22079,24683,""],[1,24698,25671,""],[2,25688,25709,""],[5,25714,25735,""],[7,26071,26289,""]]]},{"p":"gtm","n":51,"t":"Telegram posts: a failed write of a second post's signal is tried again, not skipped","runs":[[[0,23188,25008,""],[1,25028,25812,""],[2,25828,25845,""],[5,25928,25962,"P"],[5,25966,26537,""]]]},{"p":"shadow-broker","n":51,"t":"DOGMA: every outside image is used from our registry","runs":[[[0,24631,26204,""],[1,26222,26506,""],[2,26510,26526,""],[5,26539,26557,""]]]},{"p":"gtm","n":52,"t":"DOGMA: every outside image is used from our registry","runs":[[[0,29196,29894,""],[1,29911,30743,""],[2,30762,30776,""],[5,30861,30893,"P"],[5,30896,31491,""]]]},{"p":"forge","n":203,"t":"A step that gave up on the model's rate limit is tried again later by Forge itself (three projects stood still for ten hours on 6 Dec)","runs":[[[0,29475,32607,""],[1,32621,32641,"B"],[0,32645,32813,""],[1,32832,32846,"B"],[0,35688,37836,"P"],[1,37850,38373,""],[2,38387,38398,""],[3,38402,38402,""],[4,38403,38403,""],[5,38406,38423,""],[6,38431,38474,""],[7,38641,38754,""]]]},{"p":"forge","n":210,"t":"Hephaestus's API file: NotAStep and StepAPIUnavailable are answers, and sit under components.responses","runs":[[[0,38489,40489,""],[1,40502,40687,""],[2,40702,40812,""],[3,40818,40818,""],[4,40819,40819,""],[5,40832,40953,""],[6,40973,41015,""],[7,41136,41233,""]]]},{"p":"forge","n":201,"t":"A step's page says where its time went: reading, running commands, waiting for the model","runs":[[[0,41021,43483,""],[1,43495,43974,""],[2,43985,43995,""],[3,44000,44000,""],[4,44001,44001,""],[5,44002,44018,""],[6,44024,44061,""],[7,44332,44441,""]]]}];
+  // delivery chart: every task delivered from 15 November to 9 December 2026, filed to delivered, in hours
   (function(){
-    var COLS=[['develop','Develop'],['pr','Open the PR'],['review','Code review'],['plan','Plan infrastructure'],['tfreview','Terraform review'],['approve','Approve for merging'],['apply','Apply infrastructure'],['check','Check in prod'],['done','Done']];
-    var T0=5*3600+10*60, T1=14*3600+10*60, SPEED=480, HOLD=10;
-    function sec(x){ if(!x) return null; var p=x.split(':'); return +p[0]*3600+ +p[1]*60+ +p[2]; }
-    RUNS.forEach(function(r){ r.s.forEach(function(st){ st[1]=sec(st[1]); st[2]=sec(st[2]); }); r.c=r.s[0][1]; });
-    var board=document.getElementById('fb-board'), lists={}, heads={};
-    COLS.forEach(function(c){
-      var col=document.createElement('div'); col.className='fb-col'+(c[0]==='done'?' done':'');
-      var h=document.createElement('h3'); h.innerHTML='<b></b><span>0</span>'; h.firstChild.textContent=c[1];
-      var l=document.createElement('div'); l.className='fb-list';
-      col.appendChild(h); col.appendChild(l);
-      if(c[0]==='done'){ var m=document.createElement('div'); m.className='fb-more'; col.appendChild(m); heads.more=m; }
-      board.appendChild(col); lists[c[0]]=l; heads[c[0]]=h.lastChild;
-    });
-    var tasks={};
-    RUNS.forEach(function(r){ (tasks[r.n]=tasks[r.n]||[]).push(r); });
+    var plot=document.getElementById('dc-plot'), labs=document.getElementById('dc-labs');
+    if(!plot) return;
+    var CAP=48, last=0;
+    function draw(){
+      var W=plot.clientWidth; if(!W||W===last) return; last=W;
+      var hb=W<700?2:1, nb=CAP/hb, bins=[], i, tail=0;
+      for(i=0;i<nb;i++) bins.push(0);
+      HOURS.forEach(function(h){ if(h>=CAP) tail++; else bins[Math.floor(h/hb)]++; });
+      var cols=nb+1, gapTail=hb===1?16:12, best=null;
+      // marks per row in each bin: the most that keeps each mark at least 4 px and the chart near 240 px tall
+      for(var k=1;k<=6;k++){
+        var cell=(W-gapTail)/(cols*k), d=cell-1; if(d<(W<700?3:4)) break;
+        var hmax=Math.ceil(Math.max(Math.max.apply(null,bins),tail)/k)*cell;
+        var score=Math.abs(hmax-240); if(!best||score<best.s) best={k:k,cell:cell,h:hmax,s:score};
+      }
+      var k=best.k, c=best.cell, H=Math.ceil(best.h)+2, out=[];
+      function col(n,x0){ for(var j=0;j<n;j++){ var r=Math.floor(j/k), q=j%k; out.push('<rect x="'+(x0+q*c).toFixed(2)+'" y="'+(H-(r+1)*c).toFixed(2)+'" width="'+(c-1).toFixed(2)+'" height="'+(c-1).toFixed(2)+'" rx="1"/>'); } }
+      for(i=0;i<nb;i++) col(bins[i],i*k*c);
+      var tx=nb*k*c+gapTail; col(tail,tx);
+      out=out.join('');
+      var xm=3.5/CAP*nb*k*c, xd=24/CAP*nb*k*c;
+      plot.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true">'+out+'<line class="med" x1="'+xm+'" x2="'+xm+'" y1="0" y2="'+H+'"/><line x1="'+xd+'" x2="'+xd+'" y1="0" y2="'+H+'"/></svg>';
+      labs.innerHTML='<span class="med" style="left:'+Math.max(0,xm-4)+'px">3.5 h</span><span style="left:'+(xd-4)+'px">1 day</span>';
+    }
+    draw();
+    var pending=false;
+    window.addEventListener('resize',function(){ if(!pending){ pending=true; requestAnimationFrame(function(){ pending=false; draw(); }); } });
+  })();
 
-    var VERB={develop:'Writing the change',pr:'Opening the PR',review:'Reviewing the code',plan:'Planning infrastructure',tfreview:'Reviewing the plan',approve:'Merging',apply:'Applying',check:'Checking prod',done:'Done'};
-    var ORDER=COLS.map(function(c){ return c[0]; }), DWELL=850;
-    // each task's real history as a list of events: when it entered a column and in what state
-    var EV={};
-    for(var tn in tasks){
-      var ev=[], rs=tasks[tn];
-      rs.forEach(function(run,ri){
-        var rounds=0, S=run.s;
-        S.forEach(function(st,i){
-          if(st[0]==='develop' && st[3]==='s') rounds++;
-          if(st[4].indexOf('A')>=0 && i>0 && S[i-1][2]!==null) ev.push([S[i-1][2]+1,st[0],'wait','Waiting for you']);
-          var text=VERB[st[0]];
-          if(rounds>1) text+=', round '+rounds; else if(ri>0 && st[0]==='develop') text+=' part '+(ri+1);
-          ev.push([st[1],st[0],'run',text]);
-          if(st[2]===null) return;
-          var last=i===S.length-1;
-          if(st[3]==='f' && !last) ev.push([st[2],st[0],'bad','Ran out of time, tried again']);
-          else if(st[4].indexOf('P')>=0) ev.push([st[2],'develop','','Sent back by a person']);
-          else if(st[4].indexOf('B')>=0) ev.push([st[2],'develop','','Sent back: check failed']);
-          else if(last && st[3]==='s') ev.push([st[2],'done','','Done']);
+  // replay: one row per task, the steps as columns. Real runs of 10 December 2026, 03:10 to 12:30 UTC
+  (function(){
+    var rowsEl=document.getElementById('tr-rows'); if(!rowsEl) return;
+    var NAMES=['Develop','Open the PR','Code review','Terraform plan','Terraform review','Approve for merging','Terraform apply','Check in prod','Delivered'];
+    var NC=9, DONE=8, T0=3*3600+10*60, T1=12*3600+30*60, SPEED=600, HOLD=8;
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // each task's real history as states in time order: [time, column, label, kind]
+    TASKS.forEach(function(t){
+      var ev=[], np=t.runs.length;
+      t.runs.forEach(function(run,pi){
+        var part=np>1?', part '+(pi+1)+' of '+np:'', round=1, prevEnd=null, why='', retry=false;
+        run.forEach(function(s,i){
+          var c=s[0], st=s[1], f=s[2], fl=s[3], suf=part||(round>1?', round '+round:'');
+          if(fl.indexOf('P')>=0){
+            var from=prevEnd==null?st:prevEnd;
+            ev.push([from,c,'Waiting for a person','wait']);
+            ev.push([st,c,c===0?'A person allowed another round':'A person approved','person']);
+          } else if(why && c===0){
+            ev.push([st,c,why,'back']); why='';
+          } else if(fl.indexOf('F')>=0){
+            ev.push([st,c,NAMES[c]+' failed, trying again','run']); retry=true;
+          } else {
+            ev.push([st,c,retry?NAMES[c]+' failed, trying again':NAMES[c]+suf,'run']); retry=false;
+          }
+          if(fl.indexOf('B')>=0){ round++; why=(c===2?'Sent back by code review':'Sent back: checks failed'); }
+          prevEnd=f;
         });
+        var end=run[run.length-1][2];
+        ev.push([end,DONE,np>1&&pi<np-1?'Part '+(pi+1)+' of '+np+' delivered':'Delivered','done']);
       });
-      ev.sort(function(x,y){ return x[0]-y[0]; });
-      EV[tn]=ev;
+      ev.sort(function(a,b){ return a[0]-b[0]; });
+      t.ev=ev; t.start=ev[0][0];
+    });
+    TASKS.sort(function(a,b){ return a.start-b.start; });
+
+    var els={}, played={};
+    function makeRow(t){
+      var r=document.createElement('div'); r.className='tr-row'+(reduce?'':' enter');
+      r.addEventListener('animationend',function(){ r.classList.remove('enter'); });
+      var ti=document.createElement('div'); ti.className='tr-title';
+      var b=document.createElement('b'); b.textContent=t.p+' #'+t.n;
+      ti.appendChild(b); ti.appendChild(document.createTextNode(t.t));
+      var tr=document.createElement('div'); tr.className='tr-track';
+      var lane=document.createElement('div'); lane.className='tr-lane'; lane.setAttribute('aria-hidden','true');
+      for(var i=0;i<NC;i++) lane.appendChild(document.createElement('i'));
+      var trail=document.createElement('div'); trail.className='tr-trail';
+      var blk=document.createElement('div'); blk.className='tr-blk';
+      var lbl=document.createElement('div'); lbl.className='tr-lbl';
+      tr.appendChild(lane); tr.appendChild(trail); tr.appendChild(blk); tr.appendChild(lbl);
+      r.appendChild(ti); r.appendChild(tr);
+      rowsEl.appendChild(r);
+      var o={r:r,tr:tr,trail:trail,blk:blk,lbl:lbl,ti:ti,t:t,i:-1,changed:0,col:0}; fit(o); return o;
     }
-    var els={}, reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function card(n){
-      var r=tasks[n][0], el=document.createElement('div'); el.className='fb-card';
-      el.innerHTML='<div class="n"></div><div class="t"></div><div class="s"></div>';
-      el.children[0].textContent='FRG-'+n; el.children[1].textContent=r.t; el.title=r.t;
-      return el;
+    // a title longer than its line is cut at the last whole word that fits
+    function fit(o){ var tx=o.ti.lastChild, w=o.t.t.split(' '); tx.textContent=o.t.t; while((o.ti.scrollWidth>o.ti.clientWidth||o.ti.scrollHeight>o.ti.clientHeight+1) && w.length>1){ w.pop(); tx.textContent=w.join(' ').replace(/[,:;]$/,'')+'\u2026'; } }
+    function geom(o){ var W=o.tr.clientWidth, g=4, cw=(W-g*(NC-1))/NC; return {W:W,cw:cw,g:g}; }
+    function paint(o,col,label,kind){
+      var G=geom(o), x=col*(G.cw+G.g);
+      o.blk.style.width=G.cw+'px';
+      o.blk.style.transform='translateX('+x+'px)';
+      o.trail.style.width=(x+G.cw/2)+'px';
+      o.lbl.textContent=label;
+      var lw=o.lbl.offsetWidth, lx;
+      // wide: the name sits beside the block; narrow: on its own line above it, centred on the block
+      if(G.W>=652){ lx=x+G.cw+8; if(lx+lw>G.W) lx=Math.max(0,x-8-lw); }
+      else lx=Math.min(Math.max(0,x+G.cw/2-lw/2),Math.max(0,G.W-lw));
+      o.lbl.style.transform='translateX('+lx+'px)';
+      o.r.classList.toggle('wait',kind==='wait'||kind==='person');
+      o.r.classList.toggle('done',kind==='done'&&label==='Delivered');
+      o.col=col; o.kind=kind; o.label=label;
     }
-    // a card takes the events in order and walks to each column one step at a time
-    var queue={}, seen={};
-    function feed(t){
-      for(var n in EV){
-        var ev=EV[n], k=seen[n]||0;
-        while(k<ev.length && ev[k][0]<=t){ (queue[n]=queue[n]||[]).push(ev[k]); k++; }
-        seen[n]=k;
-      }
+    // a row shows each of its states for a moment, so a step of seconds is still seen
+    function dwell(k){ return k==='wait'?1400:k==='person'?1000:k==='back'?900:450; }
+    function step(sim,now,instant){
+      TASKS.forEach(function(t){
+        if(sim<t.start) return;
+        var o=els[t.n+t.p]; if(!o){ o=els[t.n+t.p]=makeRow(t); }
+        while(o.i+1<t.ev.length && t.ev[o.i+1][0]<=sim && (instant || now-o.changed>=dwell(o.i<0?'run':t.ev[o.i][3]))){
+          o.i++; o.changed=now; var e=t.ev[o.i];
+          paint(o,e[1],e[2],e[3]);
+          if(!instant) break;
+        }
+      });
     }
-    function moveTo(el,col){
-      var a=el.isConnected? el.getBoundingClientRect():null;
-      el._col=col; el._at=performance.now();
-      if(col==='done') lists.done.insertBefore(el,lists.done.firstChild); else lists[col].appendChild(el);
-      if(reduce) return;
-      var b=el.getBoundingClientRect();
-      el.style.transition='none';
-      if(a && b.width){ el.style.transform='translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px)'; el.style.opacity='1'; }
-      else { el.style.transform='translateY(24px)'; el.style.opacity='0'; }
-      el.offsetWidth;
-      el.style.transition='transform 600ms var(--ease),opacity 500ms var(--ease)';
-      el.style.transform=''; el.style.opacity='1';
-    }
-    function show(el,cls,text){ el.className='fb-card'+(cls?' '+cls:''); el.children[2].textContent=text; }
-    function step(now){
-      var changed=false;
-      for(var n in queue){
-        var q=queue[n], el=els[n];
-        if(!q.length) continue;
-        if(!el){ el=els[n]=card(n); el._col=null; el._at=-1e9; }
-        if(!reduce && now-el._at<DWELL) continue;
-        var e=q[0], from=ORDER.indexOf(el._col), to=ORDER.indexOf(e[1]);
-        if(el._col===e[1]){ q.shift(); show(el,e[2],e[3]); el._at=now; continue; }
-        if(el._col===null || from===ORDER.length-1 || to<from || reduce){ moveTo(el,e[1]); q.shift(); show(el,e[2],e[3]); }
-        else { var col=ORDER[from+1]; moveTo(el,col); if(col===e[1]){ q.shift(); show(el,e[2],e[3]); } else show(el,'run',VERB[col]); }
-        changed=true;
-      }
-      if(changed) counts();
-    }
-    function counts(){
-      COLS.forEach(function(c){ heads[c[0]].textContent=lists[c[0]].children.length; });
-      var extra=lists.done.children.length-3; heads.more.textContent= extra>0 ? 'and '+extra+' more' : '';
-    }
-    var timeEl=document.getElementById('fb-time'), btn=document.getElementById('fb-play');
+    function reset(){ Object.keys(els).forEach(function(k){ els[k].r.remove(); }); els={}; }
+    var timeEl=document.getElementById('tr-time'), btn=document.getElementById('tr-play');
     function clock(t){ var h=Math.floor(t/3600), m=Math.floor(t%3600/60); timeEl.textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+' UTC'; }
-    var sim=T0, playing=!reduce, visible=false, last=null, hold=0, lastMin=-1;
-    if(reduce){ sim=9*3600+30*60; }
+    // keep room for every row from the start, so the page below never moves
+    function reserve(){ var w=window.innerWidth; rowsEl.style.setProperty('--tr-min',((w>=1000?64:w<=700?108:80)*TASKS.length-16)+'px'); }
+    reserve();
+    // keep blocks on their lanes when the width changes, also in the still frame
+    var pend=false;
+    window.addEventListener('resize',function(){ if(!pend){ pend=true; requestAnimationFrame(function(){ pend=false; Object.keys(els).forEach(function(k){ var o=els[k]; fit(o); paint(o,o.col,o.label,o.kind); }); }); } });
+    if(reduce){ var at=9*3600+30*60; step(at,0,true); clock(at); btn.hidden=true; return; }
+    var sim=T0, last=null, playing=true, visible=false, hold=0;
     function tick(now){
-      if(last===null) last=now;
-      var dt=Math.min((now-last)/1000,0.25); last=now;
-      if(playing && visible){
-        if(sim>=T1){ hold+=dt; if(hold>HOLD){ hold=0; sim=T0; Object.keys(els).forEach(function(n){ els[n].remove(); }); els={}; queue={}; seen={}; counts(); } }
-        else sim=Math.min(T1, sim+dt*SPEED);
+      if(last==null) last=now;
+      var dt=Math.min(now-last,100)/1000; last=now;
+      if(playing&&visible){
+        if(sim<T1){ sim=Math.min(T1,sim+dt*SPEED); clock(sim); }
+        else { hold+=dt; if(hold>HOLD){ hold=0; sim=T0; reset(); clock(sim); } }
       }
-      var m=Math.floor(sim/60);
-      if(m!==lastMin){ lastMin=m; clock(sim); }
-      feed(sim);
-      if(playing) step(now);
+      if(playing) step(sim,now,false);
       requestAnimationFrame(tick);
     }
-    btn.textContent=playing?'Pause':'Play';
     btn.addEventListener('click',function(){ playing=!playing; btn.textContent=playing?'Pause':'Play'; });
-    new IntersectionObserver(function(es){ visible=es[0].isIntersecting; },{threshold:0.15}).observe(board);
-    if(reduce){ feed(sim); for(var g=0;g<40;g++) step(performance.now()); } else feed(sim);
-    clock(sim); step(performance.now());
+    new IntersectionObserver(function(es){ visible=es[0].isIntersecting; },{threshold:0.15}).observe(rowsEl);
+    clock(sim);
     requestAnimationFrame(tick);
   })();
 
@@ -902,6 +934,5 @@ const RUNS=[{"n":213,"t":"After the 11Gi daemon plan was refused: Terraform says
   update();
 })();
 </script>
-
 </body>
 </html>
