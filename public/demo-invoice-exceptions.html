@@ -11,8 +11,8 @@
   gtag('config', 'G-26MXN99LBQ');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nova demo — invoice.exceptions: the morning run · Mouline</title>
-<meta name="description" content="Watch Nova clear an AP inbox across the real systems: Gmail, NetSuite, the contract store and Slack — one exception caught $2,400 over contract, approved by a person.">
+<title>Nova demo: the AP inbox, start to finish · Mouline</title>
+<meta name="description" content="A replay of Nova checking an AP inbox across Gmail, NetSuite, a contract folder and Slack. She finds one invoice $2,400 over contract, and a person approves her reply.">
 <link rel="canonical" href="https://mouline.co.uk/demo-invoice-exceptions.html">
 
 <!-- Link previews: Open Graph + Twitter card -->
@@ -20,15 +20,15 @@
 <meta property="og:site_name" content="Mouline">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://mouline.co.uk/demo-invoice-exceptions.html">
-<meta property="og:title" content="Nova demo: invoice.exceptions v3, the morning run">
-<meta property="og:description" content="Watch Nova clear an AP inbox across the real systems: Gmail, NetSuite, the contract store and Slack. One exception caught $2,400 over contract, approved by a person.">
+<meta property="og:title" content="Nova demo: the AP inbox, start to finish">
+<meta property="og:description" content="A replay of Nova checking an AP inbox across Gmail, NetSuite, a contract folder and Slack. She finds one invoice $2,400 over contract, and a person approves her reply.">
 <meta property="og:image" content="https://mouline.co.uk/og-demo.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mouline. Watch Nova clear the AP inbox.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nova demo: invoice.exceptions v3, the morning run">
-<meta name="twitter:description" content="Watch Nova clear an AP inbox across the real systems: Gmail, NetSuite, the contract store and Slack. One exception caught $2,400 over contract, approved by a person.">
+<meta name="twitter:title" content="Nova demo: the AP inbox, start to finish">
+<meta name="twitter:description" content="A replay of Nova checking an AP inbox across Gmail, NetSuite, a contract folder and Slack. She finds one invoice $2,400 over contract, and a person approves her reply.">
 <meta name="twitter:image" content="https://mouline.co.uk/og-demo.png">
 <meta name="twitter:image:alt" content="Mouline. Watch Nova clear the AP inbox.">
 
@@ -36,77 +36,109 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23f6f2e9'/%3E%3Ccircle cx='20' cy='20' r='15.5' fill='none' stroke='%231c1a16' stroke-width='2'/%3E%3Cpath d='M8.4 9.6 Q24 16 31.2 31.4' fill='none' stroke='%231c1a16' stroke-width='1.7'/%3E%3Cpath d='M5.2 16.8 Q19 22 28.4 34' fill='none' stroke='%23bb3a2b' stroke-width='1.7'/%3E%3Cpath d='M8.4 30.4 Q24 24 31.2 8.6' fill='none' stroke='%231c1a16' stroke-width='1.7'/%3E%3Cpath d='M5.2 23.2 Q19 18 28.4 6' fill='none' stroke='%23bb3a2b' stroke-width='1.7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@400;500&family=Lato:wght@400;700;900&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#f6f2e9; --paper-2:#efe9da; --card:#fffdf7;
-  --ink:#1c1a16; --ink-soft:#534e44; --ink-faint:#8d877a;
+  --ink:#1c1a16; --ink-soft:#534e44; --ink-faint:#6f695d;
   --rule:#ddd5c2; --rule-strong:#cfc6af;
   --red:#bb3a2b; --red-bg:#f6e3df;
   --amber:#9a6e15; --green:#3c7a45; --green-bg:#e2eee0;
   --blue:#2f6f9e;
-  --serif:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
-  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  /* one family, Libre Franklin, as on the landing. Fraunces is kept for the wordmark only */
+  --serif:'Libre Franklin',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --sans:'Libre Franklin',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --maxw:1300px;
-  --ease-soft:cubic-bezier(.32,.72,0,1);
+  --maxw:1140px;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:63px}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit}
-h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-0.012em;margin:0}
+h1,h2,h3{font-family:var(--serif);margin:0}
+h1{font-weight:800;letter-spacing:-0.02em}
+h2{font-weight:700;letter-spacing:-0.02em;line-height:1.08}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
 .mono{font-family:var(--mono)}
-.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:14.5px;font-weight:500;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:9px 17px;border-radius:2px;text-decoration:none;cursor:pointer;transition:transform .12s ease,background .15s}
-.btn:hover{background:#000;transform:translateY(-1px)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
-.btn.ghost:hover{background:var(--paper-2);border-color:var(--ink);transform:none}
-.btn.big{padding:13px 24px;font-size:16px}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
-/* ---------- Top bar ---------- */
-header.top{position:sticky;top:0;z-index:60;background:rgba(246,242,233,.88);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--rule)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-.brand{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-0.02em;display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand .mark{width:23px;height:23px;flex:none}
-.brand small{font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint);font-weight:600}
-.demo-tag{font-family:var(--mono);font-size:11px;color:var(--ink-faint);display:flex;align-items:center;gap:8px}
-.demo-tag .dt-file{color:var(--red)}
-@media(max-width:700px){.demo-tag{display:none}}
+/* ---------- buttons: the landing's ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:14.5px;font-weight:500;
+  background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:9px 17px;border-radius:2px;text-decoration:none;cursor:pointer;transition:transform .12s var(--ease),background .15s var(--ease)}
+.btn:hover{background:#000;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong);border-radius:7px}
+.btn.ghost:hover{background:var(--paper-2);border-color:var(--ink);transform:none}
+.btn.big{padding:14px 26px;font-size:16px}
+.btn.ghost.big{border-radius:9px;min-height:58px}
+.btn.addslack,.sitenav .nav-cta.addslack{gap:11px;padding:7px 16px 7px 7px;border-radius:7px;font-weight:600;font-size:14.5px;line-height:1.2;white-space:nowrap}
+.btn.addslack .sl{width:28px;height:28px;border-radius:5px;background:#fff;display:grid;place-items:center;flex:none}
+.btn.addslack .sl svg{width:16px;height:16px;display:block}
+.btn.addslack.big{padding:10px 24px 10px 10px;font-size:17px;gap:14px;border-radius:9px}
+.btn.addslack.big .sl{width:36px;height:36px;border-radius:6px}
+.btn.addslack.big .sl svg{width:20px;height:20px}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 
-/* ---------- Intro ---------- */
-.intro{padding:54px 0 30px}
-.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:11px}
-.eyebrow::before{content:"";width:26px;height:1px;background:var(--red)}
-.intro h1{font-size:clamp(30px,4.6vw,48px);line-height:1.06;letter-spacing:-0.024em;font-weight:600;max-width:22ch}
-.intro h1 em{font-style:italic;font-weight:400;color:var(--red)}
-.intro .dek{font-size:18px;line-height:1.55;color:var(--ink-soft);margin:20px 0 0;max-width:62ch}
-.intro .dek b{color:var(--ink);font-weight:600}
-.intro-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-family:var(--mono);font-size:11.5px;color:var(--ink-faint)}
-.intro-meta b{color:var(--ink-soft);font-weight:500}
+/* ---------- site navigation: the landing's ---------- */
+header.sitenav{position:sticky;top:0;z-index:70;background:rgba(246,242,233,.97);-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--rule)}
+.sitenav .wrap{display:flex;align-items:center;gap:22px;height:62px}
+.brand{font-family:'Fraunces','Iowan Old Style',Georgia,serif;font-size:25px;font-weight:600;letter-spacing:-0.02em;display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.brand .mark{width:26px;height:26px;flex:none;display:block}
+.brand small{font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--ink-faint);align-self:center}
+.sitenav .brand{margin-right:auto}
+.sitenav .nav-links{display:none;align-items:center;gap:4px}
+.sitenav .nav-links a{font-family:var(--sans);font-size:14.5px;color:var(--ink-soft);text-decoration:none;padding:8px 11px;border-radius:6px;line-height:1.2;white-space:nowrap}
+.sitenav .nav-links a:hover{color:var(--ink);background:rgba(28,26,22,.05)}
+.sitenav .nav-links .sep{width:1px;height:20px;background:var(--rule-strong);margin:0 8px}
+.sitenav .nav-cta{display:inline-flex;align-items:center;font-family:var(--sans);background:var(--ink);color:var(--paper);border:1px solid var(--ink);text-decoration:none}
+.sitenav .nav-cta:hover{background:#000;color:var(--paper);transform:translateY(-1px)}
+.sitenav .nav-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-6px;border:0;background:transparent;color:var(--ink);border-radius:6px;cursor:pointer}
+.sitenav .nav-toggle:hover{background:rgba(28,26,22,.06)}
+.sitenav .nav-toggle svg{width:22px;height:22px}
+.sitenav .nav-toggle .x{display:none}
+.sitenav.open .nav-toggle .x{display:block}
+.sitenav.open .nav-toggle .bars{display:none}
+@media(max-width:899px){
+  .sitenav.open .nav-links{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:62px;background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:0 18px 30px -18px rgba(28,26,22,.35);padding:8px 16px 16px}
+  .sitenav.open .nav-links a{font-size:17px;padding:13px 6px;border-bottom:1px solid var(--rule);border-radius:0}
+  .sitenav.open .nav-links a:last-child{border-bottom:0}
+  .sitenav .nav-links .sep{display:none}
+}
+@media(max-width:420px){.sitenav .wrap{gap:12px}.sitenav .brand{font-size:22px}}
+@media(min-width:900px){.sitenav .nav-links{display:flex}.sitenav .nav-toggle{display:none}.sitenav .wrap{gap:14px}}
+@media(min-width:900px) and (max-width:959px){.sitenav .nav-links a{padding:8px 7px}.sitenav .nav-links{gap:2px}}
+@media(min-width:900px) and (max-width:1079px){.sitenav .nav-links a.opt{display:none}}
+@media(max-width:760px){.sitenav .nav-cta{display:none}}
 
-/* ---------- Stage ---------- */
-.stage-zone{padding:6px 0 60px}
-.stage-scroll{overflow-x:auto;padding-bottom:8px}
-.stage{min-width:820px;max-width:980px;margin:0 auto}
+/* ---------- intro ---------- */
+.intro{padding:56px 0 30px}
+.intro h1{font-size:clamp(34px,4.6vw,50px);line-height:1.04;max-width:20ch;text-wrap:balance}
+.intro .dek{font-size:19px;line-height:1.55;color:var(--ink-soft);margin:22px 0 0;max-width:60ch;text-wrap:pretty}
+
+/* ---------- stage ---------- */
+.stage-zone{padding:6px 0 40px}
+/* The stage is laid out at one fixed size and scaled to the column, so on a
+   phone the whole window shows, smaller, instead of being cropped. */
+.stage-area{position:relative}
+.stage-fit{position:relative;height:644px}
+.stage{position:absolute;left:0;top:0;width:1084px;transform-origin:top left}
 /* One story, two windows. The big one is where the camera is; the other stays
-   docked live in the corner, like a call you keep an eye on. They swap at the
-   human gate: Slack takes the stage, Nova's window shrinks and goes idle. */
+   docked live in the corner. They swap when the decision goes to a person. */
 .stagebox{position:relative;height:644px}
-.surface{position:absolute;inset:0;transform-origin:top left;transition:transform .85s var(--ease-soft)}
+.surface{position:absolute;inset:0;transform-origin:top left;transition:transform .7s var(--ease)}
 .surface .win{height:100%;display:flex;flex-direction:column}
 .surface .viewport{flex:1;height:auto}
 .surface.main{transform:translate(0,0) scale(1);z-index:10}
 .surface.mini{transform:translate(calc(66% - 14px),calc(66% - 14px)) scale(.34);z-index:45;pointer-events:none}
 .surface.mini .win{box-shadow:0 34px 80px -26px rgba(20,15,5,.6)}
-/* normal-size caption pinned above the docked window — clickable, like the window */
-.mini-badge{position:absolute;right:14px;bottom:calc(34% + 22px);z-index:46;display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);background:var(--card);border:1px solid var(--rule-strong);border-radius:20px;padding:5px 12px;box-shadow:0 10px 26px -14px rgba(40,30,10,.45);transition:opacity .4s,border-color .2s;cursor:pointer}
-.mini-badge .mb-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex:none}
+/* caption pinned above the docked window; clickable, like the window */
+.mini-badge{position:absolute;right:14px;bottom:calc(34% + 22px);z-index:46;display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:16px;font-weight:500;color:var(--ink-soft);background:var(--card);border:1px solid var(--rule-strong);border-radius:7px;padding:6px 13px;box-shadow:0 10px 26px -14px rgba(40,30,10,.45);transition:opacity .4s var(--ease),border-color .2s var(--ease);cursor:pointer}
+.mini-badge .mb-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}
 .mini-badge.nova .mb-dot{background:var(--red)}
-.mini-badge .mb-swap{color:var(--ink-faint);font-size:12px;line-height:1;margin-left:2px}
-@keyframes mbpulse{0%{transform:scale(1)}35%{transform:scale(1.09)}100%{transform:scale(1)}}
-.mini-badge.pulse{animation:mbpulse .5s ease}
+.mini-badge .mb-swap{color:var(--ink-faint);line-height:1;margin-left:2px}
+@keyframes mbpulse{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
+.mini-badge.pulse{animation:mbpulse .5s var(--ease)}
 /* invisible click target over the docked window: click to swap views */
 .mini-hit{position:absolute;right:14px;bottom:14px;width:34%;height:34%;z-index:46;cursor:pointer;background:transparent;border:0;padding:0;border-radius:10px}
 .stagebox.mini-hover .surface.mini .win{box-shadow:0 34px 80px -26px rgba(20,15,5,.7),0 0 0 3px rgba(28,26,22,.22)}
@@ -122,15 +154,15 @@ header.top{position:sticky;top:0;z-index:60;background:rgba(246,242,233,.88);bac
 .url{flex:1;display:flex;justify-content:center;min-width:0}
 .url .pill{display:inline-flex;align-items:center;gap:7px;max-width:100%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:7px;padding:5px 14px;font-family:var(--mono);font-size:11px;color:#cfccc7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .url .pill svg{width:10px;height:10px;flex:none;opacity:.7}
-.nova-pill{flex:none;display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;color:#ffb3a8;background:rgba(187,58,43,.18);border:1px solid rgba(187,58,43,.45);border-radius:20px;padding:4px 11px;transition:all .4s}
+.nova-pill{flex:none;display:flex;align-items:center;gap:7px;font-family:var(--sans);font-size:12px;font-weight:500;color:#ffb3a8;background:rgba(187,58,43,.18);border:1px solid rgba(187,58,43,.45);border-radius:20px;padding:4px 11px;transition:all .4s var(--ease)}
 .nova-pill .np-dot{width:6px;height:6px;border-radius:50%;background:#e86a5b;box-shadow:0 0 0 0 rgba(232,106,91,.7);animation:pulse 1.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,106,91,.55)}70%{box-shadow:0 0 0 7px rgba(232,106,91,0)}100%{box-shadow:0 0 0 0 rgba(232,106,91,0)}}
 .nova-pill.idle{color:#a5a19a;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
 .nova-pill.idle .np-dot{background:#a5a19a;animation:none;box-shadow:none}
-.human-pill{flex:none;display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;color:#a9c8e0;background:rgba(47,111,158,.22);border:1px solid rgba(47,111,158,.5);border-radius:20px;padding:4px 11px}
+.human-pill{flex:none;display:flex;align-items:center;gap:7px;font-family:var(--sans);font-size:12px;font-weight:500;color:#a9c8e0;background:rgba(47,111,158,.22);border:1px solid rgba(47,111,158,.5);border-radius:20px;padding:4px 11px}
 .human-pill .hp-dot{width:6px;height:6px;border-radius:50%;background:#5b9bd0}
 .viewport{position:relative;height:600px;background:#fff;overflow:hidden}
-.scene{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.scene{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .45s var(--ease)}
 .scene.on{opacity:1;pointer-events:auto}
 
 /* Transport lives in one corner control and nowhere else. Nothing is laid over
@@ -139,36 +171,37 @@ header.top{position:sticky;top:0;z-index:60;background:rgba(246,242,233,.88);bac
 
 /* the frames dim while the run is not advancing; never take pointer events */
 .dim{position:absolute;inset:0;z-index:29;background:rgba(20,18,15,.13);
-     opacity:0;pointer-events:none;transition:opacity .5s var(--ease-soft)}
+     opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
 .dim.on{opacity:1}
 
 /* Nova's window steps back while the decision sits with a person */
-.idleshade{position:absolute;inset:0;z-index:28;display:flex;align-items:center;justify-content:center;background:rgba(246,242,233,.62);opacity:0;pointer-events:none;transition:opacity .6s var(--ease-soft)}
+.idleshade{position:absolute;inset:0;z-index:28;display:flex;align-items:center;justify-content:center;background:rgba(246,242,233,.62);opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
 .idleshade.on{opacity:1}
-.idleshade .in-chip{font-family:var(--mono);font-size:11px;color:var(--ink-soft);background:var(--card);border:1px solid var(--rule-strong);border-radius:20px;padding:7px 14px;box-shadow:0 10px 30px -14px rgba(40,30,10,.4)}
+.idleshade .in-chip{font-family:var(--sans);font-size:16px;font-weight:500;color:var(--ink-soft);background:var(--card);border:1px solid var(--rule-strong);border-radius:7px;padding:9px 16px;box-shadow:0 10px 30px -14px rgba(40,30,10,.4)}
 
 /* dark frosted glass: every scene behind it is light */
 .vctl{position:absolute;left:16px;bottom:16px;z-index:47;appearance:none;margin:0;font:inherit;cursor:pointer;
-      height:38px;width:38px;padding:0;gap:0;
+      height:44px;width:44px;padding:0;gap:0;
       display:flex;align-items:center;justify-content:center;border-radius:999px;color:#fff;
-      background:rgba(22,20,17,.74);border:1px solid rgba(255,255,255,.14);
+      background:rgba(22,20,17,.8);border:1px solid rgba(255,255,255,.14);
       -webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
       box-shadow:0 12px 36px -12px rgba(20,16,10,.55),0 1px 2px rgba(20,16,10,.2);
-      transition:transform .5s var(--ease-soft),opacity .4s var(--ease-soft),background .35s var(--ease-soft),border-color .35s}
-.vctl svg{width:13px;height:13px;fill:currentColor;display:block;flex:none}
+      transition:transform .4s var(--ease),opacity .4s var(--ease),background .35s var(--ease),border-color .35s var(--ease)}
+.vctl{scale:var(--inv,1);transform-origin:left bottom}
+.vctl svg{width:14px;height:14px;fill:currentColor;display:block;flex:none}
 .vctl .g-play{margin-left:2px}
 .vctl .g-pause{display:none}
 .vctl.playing .g-play{display:none}
 .vctl.playing .g-pause{display:block;margin-left:0}
 /* it names itself until the first press, then collapses to a disc */
-.vctl .vlbl{display:none;font-family:var(--sans);font-size:13.5px;font-weight:500;letter-spacing:-0.008em;white-space:nowrap}
-.vctl.named{width:auto;padding:0 18px 0 16px;gap:9px}
+.vctl .vlbl{display:none;font-family:var(--sans);font-size:16px;font-weight:600;white-space:nowrap}
+.vctl.named{width:auto;padding:0 20px 0 17px;gap:10px}
 .vctl.named .vlbl{display:block}
 .vctl.named .g-play{margin-left:0}
 /* a run in progress is worth watching, so the control steps back until asked for */
-.vctl.playing{opacity:.55}
-.stagebox:hover .vctl.playing{opacity:1}
-.vctl:hover,.vctl:focus-visible{opacity:1;background:rgba(22,20,17,.9);border-color:rgba(255,255,255,.26);transform:scale(1.05)}
+.vctl.playing{opacity:.55;bottom:72px}
+.stagebox:hover .vctl.playing,.stage-fit:hover .vctl.playing{opacity:1}
+.vctl:hover,.vctl:focus-visible{opacity:1;background:rgba(22,20,17,.92);border-color:rgba(255,255,255,.26);transform:scale(1.04)}
 /* over Slack's dark sidebar corner the same glass inverts */
 .vctl.on-dark{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.44);box-shadow:0 12px 36px -12px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.3)}
 .vctl.on-dark:hover,.vctl.on-dark:focus-visible{background:rgba(255,255,255,.4);border-color:rgba(255,255,255,.66)}
@@ -176,74 +209,96 @@ header.top{position:sticky;top:0;z-index:60;background:rgba(246,242,233,.88);bac
 @media(hover:none){ .vctl.playing{opacity:1} }
 
 /* actor cursors: Nova (red) in the systems window, Dana (blue) in Slack */
-.curs{position:absolute;left:0;top:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .3s}
+.curs{position:absolute;left:0;top:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .3s var(--ease)}
 .curs.show{opacity:1}
-.curs .cur-dot{width:15px;height:15px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(187,58,43,.22),0 2px 6px rgba(0,0,0,.3);transform:translate(-50%,-50%);transition:transform .6s cubic-bezier(.4,.1,.2,1)}
-.curs .cur-tag{position:absolute;left:10px;top:8px;font-family:var(--mono);font-size:9.5px;font-weight:500;color:#fff;background:var(--red);border-radius:4px;padding:2px 6px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .6s cubic-bezier(.4,.1,.2,1)}
+.curs .cur-dot{width:15px;height:15px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(187,58,43,.22),0 2px 6px rgba(0,0,0,.3);transform:translate(-50%,-50%);transition:transform .6s var(--ease)}
+.curs .cur-tag{position:absolute;left:10px;top:8px;font-family:var(--sans);font-size:12px;font-weight:600;color:#fff;background:var(--red);border-radius:4px;padding:2px 7px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .6s var(--ease)}
 .curs.dana .cur-dot{background:var(--blue);box-shadow:0 0 0 4px rgba(47,111,158,.22),0 2px 6px rgba(0,0,0,.3)}
 .curs.dana .cur-tag{background:var(--blue)}
 
 /* callout chips pinned by Nova */
-.callout{position:absolute;z-index:30;font-family:var(--mono);font-size:10.5px;line-height:1.45;color:var(--ink);background:var(--card);border:1px solid var(--rule-strong);border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:8px 11px;box-shadow:0 10px 24px -12px rgba(40,30,10,.4);max-width:300px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.callout{position:absolute;z-index:30;font-family:var(--mono);font-size:10.5px;line-height:1.45;color:var(--ink);background:var(--card);border:1px solid var(--rule-strong);border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:8px 11px;box-shadow:0 10px 24px -12px rgba(40,30,10,.4);max-width:300px;opacity:0;transform:translateY(8px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .callout.in{opacity:1;transform:none}
 .callout b{color:var(--red);font-weight:700}
 
-/* caption + controls */
-.scene-cap{display:flex;justify-content:space-between;gap:18px;margin-top:14px;font-family:var(--serif);font-style:italic;font-size:14.5px;color:var(--ink-soft);min-height:24px}
-.scene-cap .cap-r{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);white-space:nowrap}
-.controls{display:flex;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap}
-.dots{display:flex;gap:6px;flex:1;flex-wrap:wrap}
-.dot-btn{appearance:none;border:1px solid var(--rule-strong);background:var(--card);border-radius:12px;padding:6px 13px 7px;font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);cursor:pointer;display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.3;text-align:left;transition:all .2s;position:relative;overflow:hidden}
-.dot-btn:hover{border-color:var(--ink);color:var(--ink-soft)}
-.dot-btn .d-n{color:var(--ink-faint)}
-.dot-btn.on{border-color:var(--ink);color:var(--ink);background:var(--paper)}
-.dot-btn.on .d-n{color:var(--red)}
-.dot-btn.done{color:var(--ink-soft);border-color:var(--rule-strong)}
-.dot-btn.done .d-n{color:var(--green)}
-/* how the recipe treats this step — the distinction the whole demo is about */
-.dot-btn .d-tag{font-size:9px;color:var(--ink-faint)}
-.dot-btn .d-tag em{font-style:normal;color:var(--amber)}
-.dot-btn .d-tag b{font-weight:500;color:var(--green)}
-.dot-btn .d-tag i{font-style:normal;font-weight:700;color:var(--red)}
-.ctl-btn{appearance:none;border:1px solid var(--rule-strong);background:transparent;border-radius:20px;padding:7px 15px;font-family:var(--sans);font-size:12.5px;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
-.ctl-btn:hover{border-color:var(--ink);background:var(--card)}
+/* caption and progress under the window */
+.scene-cap{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 18px;margin-top:18px;font-size:17px;line-height:1.5;color:var(--ink);min-height:26px}
+.scene-cap .cap-r{font-size:16px;color:var(--ink-faint)}
+.controls{display:flex;align-items:flex-start;gap:14px 24px;margin-top:18px;flex-wrap:wrap}
+/* a plain progress line; each step also jumps the run to it */
+.steps{list-style:none;margin:0;padding:0;flex:1 1 520px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px}
+.step-btn{appearance:none;background:none;border:0;border-top:3px solid var(--rule-strong);border-radius:0;width:100%;padding:9px 0 0;text-align:left;font:inherit;font-size:16px;line-height:1.3;color:var(--ink-faint);cursor:pointer;transition:border-color .3s var(--ease),color .3s var(--ease)}
+.step-btn .n{font-weight:600;margin-right:5px;font-feature-settings:"tnum" 1}
+.step-btn:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.step-btn.done{border-top-color:var(--ink-soft);color:var(--ink-soft)}
+.step-btn.on{border-top-color:var(--red);color:var(--ink);font-weight:600}
+.controls .btn.ghost{font-size:16px;min-height:44px}
+@media(max-width:700px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));flex-basis:100%}}
+@media(max-width:359px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* closing overlay — covers the whole stage, both windows included */
-.closing{position:absolute;inset:0;z-index:50;background:var(--paper);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:30px;opacity:0;pointer-events:none;transition:opacity .6s ease}
+/* closing card: over the stage on wide screens, under it on phones */
+.closing{position:absolute;inset:0;z-index:50;background:var(--paper);border-radius:12px;border:1px solid var(--rule-strong);display:flex;align-items:center;padding:48px 56px;opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
 .closing.on{opacity:1;pointer-events:auto}
-.closing-in{max-width:640px;text-align:center}
-.closing h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;font-weight:600;letter-spacing:-0.02em}
-.closing h2 em{font-style:italic;color:var(--red);font-weight:400}
-.close-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin:22px 0 8px;font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
-.close-stats b{color:var(--red);font-weight:700}
-.closing p{color:var(--ink-soft);font-size:15.5px;margin:14px 0 26px}
-.closing .cta-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.closing-in{max-width:640px}
+.closing h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08}
+.closing p{color:var(--ink-soft);font-size:18px;margin:18px 0 28px;max-width:52ch}
+@media(max-width:760px){
+  .closing{position:static;display:none;opacity:1;padding:28px 0 0;border:0;background:none;border-radius:0}
+  .closing.on{display:block}
+  .closing h2{font-size:28px}
+  .closing p{font-size:17px}
+}
 
-/* fine print + footer */
-.fine-zone{padding:0 0 56px}
-.fine{font-size:13px;color:var(--ink-faint);max-width:72ch;line-height:1.6}
-.fine b{color:var(--ink-soft)}
+/* about this demo */
+.fine-zone{padding:0 0 72px}
+.fine{font-size:16px;color:var(--ink-soft);max-width:68ch;line-height:1.6;margin:0}
+.fine b{color:var(--ink);font-weight:600}
 
-/* closing call to action — mirrors the landing's .final band */
-.final{background:var(--ink);color:var(--paper);text-align:center;padding:88px 0}
-.final h2{color:var(--paper);font-size:clamp(30px,4.6vw,48px);line-height:1.06;max-width:20ch;margin:0 auto 18px}
-.final h2 em{font-style:italic;font-weight:400;color:#e8a598}
-.final p{color:#c8c1b0;font-size:18px;max-width:52ch;margin:0 auto 32px;line-height:1.55}
-.final .cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+/* closing section: the landing's dark, left-aligned band */
+.final{background:var(--ink);color:var(--paper);text-align:left;padding:92px 0}
+.final-grid{display:grid;gap:52px;grid-template-columns:1fr}
+@media(min-width:920px){.final-grid{grid-template-columns:1.15fr 1fr;gap:80px;align-items:start}}
+.final h2{color:var(--paper);font-size:clamp(32px,5vw,52px);line-height:1.05;max-width:16ch;margin:0 0 18px}
+.final p{color:#c8c1b0;font-size:19px;max-width:44ch;margin:0 0 30px}
+.final .cta-row{justify-content:flex-start}
 .final .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .final .btn:hover{background:#fff}
 .final .btn.ghost{background:transparent;color:var(--paper);border-color:rgba(246,242,233,.4)}
-.final .btn.ghost:hover{background:rgba(246,242,233,.08);border-color:var(--paper);transform:none}
-.final .note{color:#9a9284;font-size:12.5px;margin:28px auto 0;max-width:56ch}
-/* the header carries the same ask, always in reach */
-.top-actions{display:flex;align-items:center;gap:10px}
-.top-actions .btn{white-space:nowrap}
-@media(max-width:620px){ .top-actions .btn.ghost{display:none} }
-footer{padding:34px 0;background:var(--paper-2);border-top:1px solid var(--rule)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
-footer .brand{font-size:18px}
-footer .meta{font-size:12.5px;color:var(--ink-faint)}
-footer .meta a{color:var(--ink-soft)}
+.final .btn.ghost:hover{background:rgba(246,242,233,.08);border-color:var(--paper)}
+.final .btn.addslack .sl{box-shadow:inset 0 0 0 1px var(--rule-strong)}
+.final .founders{display:flex;gap:26px}
+.final .founder{display:block;text-decoration:none;color:var(--paper)}
+.final .founder img{width:112px;height:112px;border-radius:6px;object-fit:cover;display:block;margin-bottom:12px;filter:saturate(.9)}
+.final .founder .fn{display:block;font-size:19px;font-weight:700}
+.final .founder .role{display:block;font-size:16px;color:#a39c8d;margin:2px 0 0}
+.final .founder:hover .role{color:var(--paper)}
+.final .team-note{font-size:16px;line-height:1.6;color:#c8c1b0;margin:26px 0 0;max-width:50ch}
+.final .team-note a{color:var(--paper)}
+
+/* ---------- site footer: the landing's ---------- */
+footer.sitefoot{padding:56px 0 40px;background:var(--paper-2);border-top:1px solid var(--rule)}
+.sitefoot .wrap{display:grid;gap:34px;grid-template-columns:1fr 1fr}
+.sitefoot .about{grid-column:1/-1}
+.sitefoot .brand{font-size:21px}
+.sitefoot .brand .mark{width:22px;height:22px}
+.sitefoot .about p{font-size:14px;color:var(--ink-soft);margin:12px 0 0;max-width:34ch;line-height:1.55}
+.sitefoot h4{font-family:var(--sans);font-size:14px;color:var(--ink-faint);font-weight:600;margin:0 0 12px}
+.sitefoot ul{list-style:none;margin:0;padding:0}
+.sitefoot li{margin:0 0 9px;font-size:14.5px}
+.sitefoot li a{color:var(--ink-soft);text-decoration:none}
+.sitefoot li a:hover{color:var(--ink);text-decoration:underline}
+.sitefoot li a[aria-current]{color:var(--ink);font-weight:600}
+.sitefoot .fine{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:18px;font-size:14px;color:var(--ink-faint);max-width:none}
+@media(min-width:860px){.sitefoot .wrap{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr}.sitefoot .about{grid-column:auto}}
+
+@media(max-width:760px){
+  .intro{padding:34px 0 24px}
+  .intro .dek{font-size:17px;margin-top:18px}
+  .final{padding:64px 0 72px}
+  .sitefoot li{margin:0}
+  .sitefoot li a{display:inline-block;padding:11px 0}
+  .btn.ghost{min-height:44px}
+}
 
 /* ================= GMAIL ================= */
 .gmail{--gm-blue:#1a73e8;position:absolute;inset:0;background:#fff;font-family:Roboto,Arial,sans-serif;color:#202124;display:flex;flex-direction:column}
@@ -266,7 +321,7 @@ footer .meta a{color:var(--ink-soft)}
 .gm-tagrow{display:flex;align-items:center;gap:12px;padding:4px 12px 4px 16px;color:#3c4043}
 .gm-tagrow i{width:10px;height:10px;border-radius:2px;background:#d93025;flex:none}
 .gm-list{border-right:1px solid #e0e0e0;overflow:hidden;background:#fff}
-.gm-row{padding:9px 12px;border-bottom:1px solid #f0f0f0;cursor:pointer;position:relative;opacity:0;transform:translateY(-6px);transition:opacity .5s,transform .5s,background .2s}
+.gm-row{padding:9px 12px;border-bottom:1px solid #f0f0f0;cursor:pointer;position:relative;opacity:0;transform:translateY(-6px);transition:opacity .5s var(--ease),transform .5s var(--ease),background .2s var(--ease)}
 .gm-row.in{opacity:1;transform:none}
 .gm-row.unread{background:#f6f9ff}
 .gm-row.sel{background:#feeceb}
@@ -289,17 +344,17 @@ footer .meta a{color:var(--ink-soft)}
 .gm-from .fn span{color:#5f6368}
 .gm-from .ft{margin-left:auto;font-size:11px;color:#5f6368}
 .gm-bodytxt{font-size:12.5px;color:#202124;line-height:1.55;margin-top:14px;white-space:pre-line}
-.gm-att{margin-top:14px;border:1px solid #e0e0e0;border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:10px;width:240px;cursor:pointer;transition:box-shadow .2s,border-color .2s}
+.gm-att{margin-top:14px;border:1px solid #e0e0e0;border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:10px;width:240px;cursor:pointer;transition:box-shadow .2s var(--ease),border-color .2s var(--ease)}
 .gm-att:hover{box-shadow:0 2px 8px rgba(60,64,67,.2);border-color:#d2d2d2}
 .gm-att .pic{width:26px;height:32px;background:#d93025;border-radius:3px;color:#fff;font-size:7.5px;font-weight:700;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;flex:none}
 .gm-att .anm{font-size:12px;color:#202124;font-weight:500}
 .gm-att .asz{font-size:10.5px;color:#5f6368}
 /* left:68px, not 14px — the transport control owns the bottom-left corner */
-.gm-counter{position:absolute;left:68px;bottom:14px;z-index:12;font-family:var(--mono);font-size:10.5px;color:var(--green);background:var(--green-bg);border:1px solid #a9d3bd;border-radius:20px;padding:5px 12px;opacity:0;transition:opacity .4s}
+.gm-counter{position:absolute;left:68px;bottom:14px;z-index:12;font-family:var(--mono);font-size:10.5px;color:var(--green);background:var(--green-bg);border:1px solid #a9d3bd;border-radius:20px;padding:5px 12px;opacity:0;transition:opacity .4s var(--ease)}
 .gm-counter.in{opacity:1}
 
 /* PDF preview overlay (Gmail attachment viewer) */
-.pdfview{position:absolute;inset:0;z-index:10;background:rgba(32,33,36,.55);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.pdfview{position:absolute;inset:0;z-index:10;background:rgba(32,33,36,.55);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
 .pdfview.on{opacity:1;pointer-events:auto}
 .pdf-frame{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);width:430px;max-width:92%}
 .pdf-bar{display:flex;align-items:center;gap:10px;background:#323639;color:#e8e6e3;font-size:11.5px;padding:8px 14px;font-family:Roboto,Arial,sans-serif}
@@ -320,7 +375,7 @@ footer .meta a{color:var(--ink-soft)}
 .inv-total{margin-top:9px;text-align:right;font-size:11px}
 .inv-total b{font-size:13px}
 .inv-terms{margin-top:12px;font-size:8.5px;color:#666;border-top:1px solid #ddd;padding-top:7px}
-.xchip{position:absolute;z-index:11;display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;color:var(--ink);background:#fffdf7;border:1px solid var(--rule-strong);border-radius:5px;padding:3px 8px;box-shadow:0 4px 14px rgba(40,30,10,.28);opacity:0;transform:scale(.85);transition:opacity .35s,transform .35s;white-space:nowrap}
+.xchip{position:absolute;z-index:11;display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;color:var(--ink);background:#fffdf7;border:1px solid var(--rule-strong);border-radius:5px;padding:3px 8px;box-shadow:0 4px 14px rgba(40,30,10,.28);opacity:0;transform:scale(.85);transition:opacity .35s var(--ease),transform .35s var(--ease);white-space:nowrap}
 .xchip.in{opacity:1;transform:none}
 .xchip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);flex:none}
 .xchip b{font-weight:700}
@@ -346,7 +401,7 @@ footer .meta a{color:var(--ink-soft)}
 .ns-nav .nitem.on{background:#1f3049}
 .ns-body{flex:1;overflow:hidden;position:relative;background:#f3f4f6}
 /* home portlets (pre-search) */
-.ns-portlets{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;opacity:1;transition:opacity .3s}
+.ns-portlets{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;opacity:1;transition:opacity .3s var(--ease)}
 .ns-portlets.gone{opacity:0}
 .ns-portlet{background:#fff;border:1px solid #dfe1e4;border-radius:3px;height:190px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .ns-portlet .pl-h{font-size:11.5px;font-weight:700;color:#2f4362;padding:9px 12px;border-bottom:2px solid #e8eaee}
@@ -426,7 +481,7 @@ footer .meta a{color:var(--ink-soft)}
 .gd-row .fm{margin-left:auto;color:#5f6368;font-size:11px}
 .gd-row.old{opacity:.55}
 .gd-row .oldtag{font-size:9px;color:#5f6368;border:1px solid #dadce0;border-radius:3px;padding:0 5px;margin-left:8px}
-.gd-view{position:absolute;inset:0;z-index:10;background:rgba(32,33,36,.55);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.gd-view{position:absolute;inset:0;z-index:10;background:rgba(32,33,36,.55);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
 .gd-view.on{opacity:1;pointer-events:auto}
 .gd-frame{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);width:460px;max-width:94%}
 .gd-doc{background:#fff;padding:26px 30px 20px;font-family:Arial,Georgia,serif;color:#111;position:relative;height:478px;overflow:hidden}
@@ -441,7 +496,7 @@ footer .meta a{color:var(--ink-soft)}
 .doc-table tr.ratehot td{background:#fff3c4;position:relative}
 .doc-sig{display:flex;justify-content:space-between;margin-top:16px;font-size:9px;color:#555}
 .doc-sig .sig{border-top:1px solid #999;padding-top:4px;width:38%}
-.mark-pin{position:absolute;right:22px;font-family:var(--mono);font-size:9px;color:#7a5800;background:#fde9b8;border:1px solid #e8c96a;border-radius:3px;padding:1px 6px;opacity:0;transition:opacity .4s}
+.mark-pin{position:absolute;right:22px;font-family:var(--mono);font-size:9px;color:#7a5800;background:#fde9b8;border:1px solid #e8c96a;border-radius:3px;padding:1px 6px;opacity:0;transition:opacity .4s var(--ease)}
 .mark-pin.in{opacity:1}
 
 /* ================= NOVA MATCH VIEW ================= */
@@ -454,7 +509,7 @@ footer .meta a{color:var(--ink-soft)}
 .match-t{border-collapse:separate;border-spacing:0;width:100%;max-width:760px;background:var(--card);border:1px solid var(--rule-strong);border-radius:10px;overflow:hidden;font-size:13px}
 .match-t th{background:var(--paper-2);font-family:var(--mono);font-size:10px;font-weight:500;color:var(--ink-soft);padding:9px 14px;text-align:left;border-bottom:1px solid var(--rule)}
 .match-t th .sub{display:block;font-size:9px;color:var(--ink-faint);margin-top:1px}
-.match-t td{padding:11px 14px;border-bottom:1px solid var(--rule);color:var(--ink);opacity:0;transform:translateY(4px);transition:opacity .4s,transform .4s,background .4s}
+.match-t td{padding:11px 14px;border-bottom:1px solid var(--rule);color:var(--ink);opacity:0;transform:translateY(4px);transition:opacity .4s var(--ease),transform .4s var(--ease),background .4s var(--ease)}
 .match-t tr:last-child td{border-bottom:none}
 .match-t td.fill{opacity:1;transform:none}
 .match-t td.dimcell{color:var(--ink-faint)}
@@ -462,7 +517,7 @@ footer .meta a{color:var(--ink-soft)}
 .match-t td.ok{background:var(--green-bg)}
 .match-t td.bad{background:var(--red-bg);color:var(--red);font-weight:700}
 .match-t tr:last-child td{transition-delay:0s}
-.nv-verdict{margin-top:16px;text-align:center;font-size:14px;color:var(--ink-soft);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.nv-verdict{margin-top:16px;text-align:center;font-size:14px;color:var(--ink-soft);opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .nv-verdict.in{opacity:1;transform:none}
 .nv-verdict .vchip{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--red);background:var(--red-bg);border:1px solid #e6c4bd;border-radius:6px;padding:5px 12px;margin-left:8px}
 
@@ -516,10 +571,10 @@ footer .meta a{color:var(--ink-soft)}
 .sday{display:flex;align-items:center;gap:14px;padding:4px 20px 12px;font-size:12px;font-weight:700;color:var(--s-2)}
 .sday::before,.sday::after{content:"";flex:1;height:1px;background:var(--s-bd)}
 /* a message takes no space until it is posted — the thread grows like a real one */
-.msg{position:relative;display:none;grid-template-columns:34px 1fr;gap:9px;padding:5px 16px 6px;opacity:0;transform:translateY(8px);transition:opacity .42s ease,transform .42s ease,background .1s ease}
+.msg{position:relative;display:none;grid-template-columns:34px 1fr;gap:9px;padding:5px 16px 6px;opacity:0;transform:translateY(8px);transition:opacity .42s var(--ease),transform .42s var(--ease),background .1s var(--ease)}
 .msg.vis{display:grid}
 .msg:hover{background:var(--s-hover)}
-.mact{position:absolute;top:-13px;right:14px;display:flex;align-items:center;gap:1px;padding:2px 5px;background:#fff;border:1px solid var(--s-bd);border-radius:8px;box-shadow:0 1px 4px rgba(29,28,29,.14);opacity:0;pointer-events:none;transition:opacity .12s ease}
+.mact{position:absolute;top:-13px;right:14px;display:flex;align-items:center;gap:1px;padding:2px 5px;background:#fff;border:1px solid var(--s-bd);border-radius:8px;box-shadow:0 1px 4px rgba(29,28,29,.14);opacity:0;pointer-events:none;transition:opacity .12s var(--ease)}
 .msg:hover .mact{opacity:1}
 .mact .ma-btn{display:flex;align-items:center;gap:2px;padding:4px 6px;border-radius:5px;color:var(--s-2)}
 .mact .ma-btn:hover{background:var(--s-hover)}
@@ -558,7 +613,7 @@ footer .meta a{color:var(--ink-soft)}
 .scope-pill{font-family:var(--mono);font-size:9px;padding:2px 6px;border-radius:4px;margin-left:6px;font-weight:500;white-space:nowrap}
 .scope-pill.r{background:#e8f3ec;color:var(--s-green);border:1px solid #a9d3bd}
 .scope-pill.w{background:#fbeedd;color:#8a5a13;border:1px solid #ecc98f}
-.approve{font-family:inherit;font-size:12.5px;font-weight:900;background:var(--s-green);color:#fff;border:none;padding:7px 14px;border-radius:4px;cursor:pointer;transition:background .2s,transform .1s}
+.approve{font-family:inherit;font-size:12.5px;font-weight:900;background:var(--s-green);color:#fff;border:none;padding:7px 14px;border-radius:4px;cursor:pointer;transition:background .2s var(--ease),transform .1s var(--ease)}
 .approve:hover{background:#148567}
 .approve.press{transform:scale(.96)}
 .approve.done{background:#148567;cursor:default}
@@ -580,49 +635,56 @@ footer .meta a{color:var(--ink-soft)}
 .ci-icons svg{width:15px;height:15px;opacity:.9}
 .ci-send{width:27px;height:27px;border-radius:7px;background:var(--s-green);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
 .ci-send svg{width:14px;height:14px}
-.waity{position:absolute;right:16px;bottom:70px;z-index:12;font-family:var(--mono);font-size:10.5px;color:var(--blue);background:#e9f0f6;border:1px solid #b9d0e2;border-radius:20px;padding:5px 12px;opacity:0;transition:opacity .4s}
+.waity{position:absolute;right:16px;bottom:70px;z-index:12;font-family:var(--mono);font-size:10.5px;color:var(--blue);background:#e9f0f6;border:1px solid #b9d0e2;border-radius:20px;padding:5px 12px;opacity:0;transition:opacity .4s var(--ease)}
 .waity.in{opacity:1}
 
 @media(prefers-reduced-motion:reduce){
-  .scene,.msg,.gm-row,.callout,.xchip,.match-t td,.nv-verdict,.surface{transition:none!important}
-  .nova-pill .np-dot{animation:none!important}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
+</style>
+<script>/* ?embed: only the player, for the landing's demo section */
+if(/[?&]embed\b/.test(location.search)) document.documentElement.classList.add('embed');
+</script>
+<style>
+html.embed .sitenav,html.embed .intro,html.embed .fine-zone,html.embed .final,html.embed .sitefoot,html.embed .stickybar{display:none!important}
+html.embed body{background:transparent}
+html.embed .stage-zone{padding:0!important;margin:0!important}
+html.embed .stage-zone>.wrap{max-width:none;padding:0}
 </style>
 </head>
 <body>
 
-<header class="top">
+<header class="top sitenav">
   <div class="wrap">
-    <a class="brand" href="./"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg>Mouline <small>Nova</small></a>
-    <div class="demo-tag">live demo · <span class="dt-file">invoice.exceptions</span> · recipe v3</div>
-    <div class="top-actions">
-      <a class="btn ghost" href="./">← Back to site</a>
-      <a class="btn" href="https://control.mouline.co.uk/install">Add Nova to Slack</a>
-    </div>
+    <a class="brand" href="./" aria-label="Mouline home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg>Mouline <small>Nova</small></a>
+    <nav class="nav-links" id="site-menu" aria-label="Main">
+      <a href="./#features">What she does</a>
+      <a href="./#security">Security</a>
+      <a href="./#integrations">Integrations</a>
+      <a href="./#engage">Pricing</a>
+      <a href="./#enterprise">Enterprise</a>
+      <a class="opt" href="get-started.html">Setup guide</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="https://control.mouline.co.uk/login">Sign in</a>
+    </nav>
+    <a class="btn addslack nav-cta" href="https://control.mouline.co.uk/install" data-loc="demo-nav"><span class="sl" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52z"/><path fill="#E01E5A" d="M6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834z"/><path fill="#36C5F0" d="M8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834z"/><path fill="#2EB67D" d="M17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52z"/><path fill="#ECB22E" d="M15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></span>Add Nova to Slack</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 </header>
 
 <main>
 <section class="intro">
   <div class="wrap">
-    <div class="eyebrow">One ask · four systems · one human decision</div>
-    <h1>Watch Nova clear the AP inbox — <em>inside your real tools.</em></h1>
-    <p class="dek">This is one real morning run of the pinned recipe <b>invoice.exceptions · v3</b>, and it starts where your team lives: <b>Dana asks in Slack, Nova answers there too.</b> In between, Nova works the systems in the big window (the shared Gmail inbox, NetSuite, the contract store) while <b>the channel stays docked in the corner</b>, filling in as she reports. At the one judgment call the windows swap back: Slack takes the stage, Nova goes idle. Nothing here is a mock-up of Nova — the systems are the mock-up; the workflow is real.</p>
-    <div class="intro-meta">
-      <span>· <b>about 90 seconds</b></span>
-      <span>· <b>4 systems</b></span>
-      <span>· <b>3 invoices</b></span>
-      <span>· <b>1 ask + 1 approval — the only human touches</b></span>
-    </div>
-    <div class="cta-row" style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap">
-      <button class="btn big" id="playBtn">▶ Play the morning run</button>
-    </div>
+    <h1>Watch Nova check the AP inbox, start to finish.</h1>
+    <p class="dek">Dana asks Nova in Slack to check the new invoices, and Nova works through Gmail, NetSuite and the contract folder until she finds the one billed $2,400 over contract. It is a replay with made-up companies and numbers, and it takes about 90 seconds.</p>
   </div>
 </section>
 
 <section class="stage-zone">
   <div class="wrap">
-    <div class="stage-scroll">
+    <div class="stage-area">
+    <div class="stage-fit" id="stageFit">
       <div class="stage" id="stage">
         <div class="stagebox" id="stagebox">
           <!-- Nova's window: the systems it works -->
@@ -641,7 +703,7 @@ footer .meta a{color:var(--ink-soft)}
 
                 <div id="cursor" class="curs"><div class="cur-dot"></div><div class="cur-tag">Nova</div></div>
 
-                <div class="idleshade" id="idleShade" aria-hidden="true"><span class="in-chip">Nova is idle. Nothing writes until a person approves.</span></div>
+                <div class="idleshade" id="idleShade" aria-hidden="true"><span class="in-chip">Nova waits. Nothing is sent until a person approves.</span></div>
                 <div class="dim on" aria-hidden="true"></div>
               </div>
             </div>
@@ -673,60 +735,124 @@ footer .meta a{color:var(--ink-soft)}
             <svg class="g-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7.4" y="4.8" width="3.5" height="14.4" rx="1.75"/><rect x="13.1" y="4.8" width="3.5" height="14.4" rx="1.75"/></svg>
             <span class="vlbl" id="vctlLbl">Play the run</span>
           </button>
-
-          <!-- closing overlay covers the whole stage -->
-          <div class="closing" id="closing">
-            <div class="closing-in">
-              <h2>The AP inbox, cleared <em>before coffee.</em></h2>
-              <div class="close-stats">
-                <span><b>3</b> invoices</span><span><b>4</b> systems</span><span><b>7</b> minutes</span><span><b>$2,400</b> caught</span><span><b>1</b> approval</span>
-              </div>
-              <p>Every clean invoice queued for payment. The one mismatch went to a person — with the exact line, the clause it breaks, and a drafted reply. This is one recipe; the same engine runs reconciliations, policy approvals, access reviews — and incident response.</p>
-              <div class="cta-row">
-                <a class="btn big" href="https://control.mouline.co.uk/install">Add Nova to Slack</a>
-                <button class="btn ghost big" id="readBtn">Read the thread</button>
-                <button class="btn ghost big" id="replayBtn2">↺ Replay the run</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="scene-cap"><span id="capText">7:59 AM — the run starts where the team lives: Dana asks, Nova answers.</span><span class="cap-r" id="capSys">Slack · #accounts-payable</span></div>
-        <div class="controls">
-          <div class="dots" id="dots"></div>
-          <button class="ctl-btn" id="voBtn" aria-pressed="true" title="Mute or unmute the narration">🔊 Narration on</button>
-          <button class="ctl-btn" id="replayBtn">↺ Replay</button>
         </div>
       </div>
+    </div>
+
+    <!-- closing card covers the whole stage on wide screens, sits under it on phones -->
+    <div class="closing" id="closing">
+      <div class="closing-in">
+        <h2>Two invoices queued for payment. One held for $2,400.</h2>
+        <p>Nova checked each invoice against its PO, the goods receipt and the contract. The one that didn't match went to Dana with the line, the contract clause and a drafted reply, and nothing was sent until she approved it.</p>
+        <div class="cta-row">
+          <a class="btn addslack big" href="https://control.mouline.co.uk/install" data-loc="demo-closing-card"><span class="sl" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52z"/><path fill="#E01E5A" d="M6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834z"/><path fill="#36C5F0" d="M8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834z"/><path fill="#2EB67D" d="M17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52z"/><path fill="#ECB22E" d="M15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></span>Add Nova to Slack</a>
+          <button class="btn ghost big" id="readBtn" type="button">Read the thread</button>
+          <button class="btn ghost big" id="replayBtn" type="button">Replay the run</button>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="scene-cap"><span id="capText">7:59 AM. Dana asks in Slack, and Nova answers there.</span><span class="cap-r" id="capSys">Slack · #accounts-payable</span></div>
+    <div class="controls">
+      <ol class="steps" id="dots" aria-label="Steps of the run"></ol>
+      <button class="btn ghost" id="voBtn" type="button" aria-pressed="true">Narration on</button>
     </div>
   </div>
 </section>
 
 <section class="fine-zone">
   <div class="wrap">
-    <p class="fine"><b>About this demo.</b> The Gmail, NetSuite, Google Drive and Slack screens above are faithful recreations of the real products' web UIs, and the companies and numbers are fictional. What is real is the shape of the work: the systems touched, the order, the match, the gate. Each step under the window is tagged the way the pinned recipe treats it: <b>fixed</b> where the route is known, <b>judgment</b> kept where it's needed, and a <b>person</b> on every write that leaves the building.</p>
+    <p class="fine"><b>About this demo.</b> The Gmail, NetSuite, Google Drive and Slack screens are recreations of those products, and the companies and numbers are made up. Nova follows a versioned recipe you can read, and a person approves every message before it is sent.</p>
   </div>
 </section>
 
-<section class="final">
-  <div class="wrap">
-    <h2>That was one recipe. <em>Your team runs dozens.</em></h2>
-    <p>Add Nova to your Slack workspace, bring your own Anthropic key, and enable it in a channel. It starts working on real cases the same day.</p>
-    <div class="cta-row">
-      <a class="btn big" href="https://control.mouline.co.uk/install">Add Nova to Slack</a>
-      <a class="btn ghost big" href="./">See how Nova works</a>
+<section class="final" id="next-steps">
+  <div class="wrap final-grid">
+    <div>
+      <h2>Try Nova on one task your team repeats.</h2>
+      <p>Add her to your Slack workspace, paste your Anthropic API key and invite her to a channel. The 7-day free trial starts with her first answer.</p>
+      <div class="cta-row">
+        <a class="btn addslack big" href="https://control.mouline.co.uk/install" data-loc="demo-closing"><span class="sl" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52z"/><path fill="#E01E5A" d="M6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834z"/><path fill="#36C5F0" d="M8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834z"/><path fill="#2EB67D" d="M17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52z"/><path fill="#ECB22E" d="M15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></span>Add Nova to Slack</a>
+        <a class="btn ghost big" href="./">See how Nova works</a>
+      </div>
     </div>
-    <p class="note">Every write still waits for a person. Nova runs on your own network, on hardware you control.</p>
+    <div class="team">
+      <div class="founders">
+        <a class="founder" href="https://www.linkedin.com/in/artsiommezin/" target="_blank" rel="noopener">
+          <img src="img/founder-artsiom.jpg" width="112" height="112" alt="Artsiom Mezin" loading="lazy">
+          <span class="fn">Artsiom Mezin</span><span class="role">Co-founder · LinkedIn ↗</span>
+        </a>
+        <a class="founder" href="https://www.linkedin.com/in/nikita-beletskii/" target="_blank" rel="noopener">
+          <img src="img/founder-nikita.jpg" width="112" height="112" alt="Nikita Beletskii" loading="lazy">
+          <span class="fn">Nikita Beletskii</span><span class="role">Co-founder · LinkedIn ↗</span>
+        </a>
+      </div>
+      <p class="team-note">We're the two founders, engineers in the UK and Canada. Write to us at <a href="mailto:founders@mouline.work" data-loc="demo-closing">founders@mouline.work</a>.</p>
+    </div>
   </div>
 </section>
 </main>
 
-<footer>
+<footer class="sitefoot">
   <div class="wrap">
-    <a class="brand" href="./"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true" style="width:19px;height:19px"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg>Mouline</a>
-    <div class="meta">Nova — an AI agent that does your team's repetitive work. · <a href="./">mouline.co.uk</a> · <a href="get-started.html">Setup guide</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a> · <a href="privacy.html">Privacy</a></div>
+    <div class="about">
+      <a class="brand" href="./" aria-label="Mouline home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg>Mouline <small>Nova</small></a>
+      <p>Nova, an AI agent that does your team's repeated work from Slack.</p>
+    </div>
+    <div>
+      <h4>Nova</h4>
+      <ul>
+        <li><a href="./#features">What she does</a></li>
+        <li><a href="./#security">Security</a></li>
+        <li><a href="./#ask">What to ask her</a></li>
+        <li><a href="./#integrations">Integrations</a></li>
+        <li><a href="./#engage">Pricing</a></li>
+        <li><a href="./#enterprise">Enterprise</a></li>
+        <li><a href="demo-invoice-exceptions.html" aria-current="page">Invoice demo</a></li>
+        <li><a href="https://platform.mouline.co.uk/">Mouline Platform</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Get started</h4>
+      <ul>
+        <li><a href="get-started.html">Setup guide</a></li>
+        <li><a href="https://control.mouline.co.uk/install" data-loc="demo-footer">Add Nova to Slack</a></li>
+        <li><a href="https://control.mouline.co.uk/login">Sign in</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Talk to us</h4>
+      <ul>
+        <li><a href="mailto:founders@mouline.work" data-loc="demo-footer">founders@mouline.work</a></li>
+        <li><a href="https://calendar.app.google/oUFUi6YCjYuzDyt58" target="_blank" rel="noopener" data-loc="demo-footer">Book a call</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="refund.html">Refunds</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+    <p class="fine">Built by Artsiom Mezin &amp; Nikita Beletskii.</p>
   </div>
 </footer>
+
+<script>
+/* Site menu: the toggle opens the link list below the header on narrow screens. */
+(function(){
+  var h = document.querySelector('header.sitenav'); if (!h) return;
+  var t = h.querySelector('.nav-toggle'), m = h.querySelector('.nav-links');
+  function set(open){ h.classList.toggle('open', open); t.setAttribute('aria-expanded', open ? 'true' : 'false'); t.setAttribute('aria-label', open ? 'Close menu' : 'Menu'); }
+  t.addEventListener('click', function(){ var o = !h.classList.contains('open'); set(o); if (o) { var f = m.querySelector('a'); if (f) f.focus(); } });
+  m.addEventListener('click', function(e){ if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && h.classList.contains('open')) { set(false); t.focus(); } });
+  document.addEventListener('click', function(e){ if (h.classList.contains('open') && !h.contains(e.target)) { e.preventDefault(); e.stopPropagation(); set(false); } }, true);
+  h.addEventListener('focusout', function(e){ if (h.classList.contains('open') && e.relatedTarget && !h.contains(e.relatedTarget)) set(false); });
+})();
+</script>
 
 <script>
 (function(){
@@ -782,7 +908,6 @@ var closing = document.getElementById('closing');
 var dims = $all('.dim');
 var vctl = document.getElementById('vctl');
 var vctlLbl = document.getElementById('vctlLbl');
-var playBtn = document.getElementById('playBtn');
 var voBtn = document.getElementById('voBtn');
 var dotsWrap = document.getElementById('dots');
 
@@ -811,6 +936,21 @@ function setPaused(p){
   transportSet();
 }
 
+/* ---------- fit: the stage is laid out at one size and scaled to the column ---------- */
+var STAGE_W = 1084, STAGE_H = 644, fitScale = 1;
+var stageFit = document.getElementById('stageFit');
+function fitStage(){
+  var w = stageFit.clientWidth;
+  fitScale = Math.min(1, w / STAGE_W);
+  stageEl.style.transform = fitScale < 1 ? 'scale(' + fitScale + ')' : '';
+  stageEl.style.left = Math.max(0, (w - STAGE_W * fitScale) / 2) + 'px';
+  stageFit.style.height = Math.ceil(STAGE_H * fitScale) + 'px';
+  /* the transport keeps a finger-sized target however small the stage gets */
+  stageEl.style.setProperty('--inv', (1 / fitScale).toFixed(3));
+}
+fitStage();
+window.addEventListener('resize', fitStage);
+
 /* ---------- cursors ---------- */
 /* One per window: Nova's red cursor only ever moves in the systems window,
    Dana's blue one only ever moves in Slack — the split the page is about. */
@@ -821,7 +961,7 @@ function makeCursor(rootEl, vp){
     hide: function(){ rootEl.classList.remove('show'); },
     to: function(el, inst){
       var r = el.getBoundingClientRect(), v = vp.getBoundingClientRect();
-      var x = r.left - v.left + r.width/2, y = r.top - v.top + r.height/2;
+      var x = (r.left - v.left + r.width/2) / fitScale, y = (r.top - v.top + r.height/2) / fitScale;
       dot.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
       tag.style.transform = 'translate(' + x + 'px,' + y + 'px)';
       return inst ? true : wait(620);
@@ -868,12 +1008,12 @@ function focusSlack(f){
    recipe rail used to say: whether this step is pinned to a fixed route, left
    to the model's judgment, or held for a person. */
 var SCENE_META = [
-  { id:'ask',      scene:'gmail',    posted:0, url:'mail.google.com/mail/u/0/#inbox',          cap:'7:59 AM — the run starts where the team lives: Dana asks, Nova answers.', sys:'Slack · #accounts-payable', dot:'The ask', tag:'<i>you start it</i>', pill:'Nova is on standby', vo:'audio/scene-00-ask.mp3' },
-  { id:'gmail',    scene:'gmail',    posted:2, url:'mail.google.com/mail/u/0/#inbox',          cap:'Three invoices landed in the AP inbox overnight. Nova reads each one.', sys:'Gmail · shared AP mailbox',      dot:'Gmail',     tag:'<em>◆ judgment</em>',       pill:'Nova is working in this tab', vo:'audio/scene-01-gmail.mp3' },
-  { id:'netsuite', scene:'netsuite', posted:2, url:'3688214.app.netsuite.com/app center/…',    cap:'The PO, by its number from the invoice header. Dana corrected Nova once; the correction is now a fixed step.', sys:'NetSuite · purchase orders',   dot:'NetSuite',  tag:'<b>fixed</b>',              pill:'Nova is working in this tab', vo:'audio/scene-02-netsuite.mp3' },
-  { id:'drive',    scene:'drive',    posted:3, url:'drive.google.com/drive/folders/contracts', cap:'The rate comes from the signed contract — Appendix B, always.', sys:'Google Drive · contract store',      dot:'Contract',  tag:'<b>fixed</b>',              pill:'Nova is working in this tab', vo:'audio/scene-03-contract.mp3' },
-  { id:'match',    scene:'match',    posted:4, url:'nova.internal · run #1,842',               cap:'The three-way match, in Nova’s own working view: quantities tie out — the rate doesn’t.', sys:'Nova · three-way match',  dot:'The match', tag:'<b>fixed</b> + <em>◆ judgment</em>', pill:'Nova internal view',    vo:'audio/scene-04-match.mp3' },
-  { id:'gate',     scene:'match',    posted:6, url:'nova.internal · run #1,842',               cap:'The judgment call goes to Dana — with everything attached. Nova is idle until she decides.', sys:'Slack · #accounts-payable', dot:'The gate', tag:'<i>human gate</i>',   pill:'Nova is waiting on the human gate', vo:'audio/scene-05-gate.mp3' }
+  { id:'ask',      scene:'gmail',    posted:0, url:'mail.google.com/mail/u/0/#inbox',          cap:'7:59 AM. Dana asks in Slack, and Nova answers there.', sys:'Slack · #accounts-payable', dot:'The ask', pill:'Nova is on standby', vo:'audio/scene-00-ask.mp3' },
+  { id:'gmail',    scene:'gmail',    posted:2, url:'mail.google.com/mail/u/0/#inbox',          cap:'Three invoices arrived in the AP inbox overnight. Nova reads each one.', sys:'Gmail · shared AP mailbox',      dot:'Gmail',     pill:'Nova is working in this tab', vo:'audio/scene-01-gmail.mp3' },
+  { id:'netsuite', scene:'netsuite', posted:2, url:'3688214.app.netsuite.com/app center/…',    cap:'Nova finds the PO by the number on the invoice. Dana taught her that once, and it is now a step in the recipe.', sys:'NetSuite · purchase orders',   dot:'NetSuite',  pill:'Nova is working in this tab', vo:'audio/scene-02-netsuite.mp3' },
+  { id:'drive',    scene:'drive',    posted:3, url:'drive.google.com/drive/folders/contracts', cap:'Nova takes the rate from the signed contract, Appendix B.', sys:'Google Drive · contract store',      dot:'Contract',  pill:'Nova is working in this tab', vo:'audio/scene-03-contract.mp3' },
+  { id:'match',    scene:'match',    posted:4, url:'nova.internal · run #1,842',               cap:'Nova compares the invoice, PO, receipt and contract. The quantities match. The rate does not.', sys:'Nova · three-way match',  dot:'The match', pill:'Nova internal view',    vo:'audio/scene-04-match.mp3' },
+  { id:'gate',     scene:'match',    posted:6, url:'nova.internal · run #1,842',               cap:'Dana gets the decision with everything attached. Nova waits until she approves.', sys:'Slack · #accounts-payable', dot:'Approval', pill:'Nova is waiting for Dana', vo:'audio/scene-05-gate.mp3' }
 ];
 var MSG_TOTAL = 8; /* Slack messages in the thread, in reveal order */
 /* ---------- voiceover ---------- */
@@ -926,20 +1066,21 @@ function voRemainingMs(){
 }
 function voSyncBtn(){
   if(!voBtn) return;
-  voBtn.textContent = voWanted ? '🔊 Narration on' : '🔇 Narration off';
+  voBtn.textContent = voWanted ? 'Narration on' : 'Narration off';
   voBtn.setAttribute('aria-pressed', voWanted ? 'true' : 'false');
 }
 voSyncBtn();
 
 var dots = [];
 SCENE_META.forEach(function(m,i){
+  var li = document.createElement('li');
   var b = document.createElement('button');
-  b.className = 'dot-btn'; b.type='button';
-  b.innerHTML = '<span class="d-top"><span class="d-n">0'+(i+1)+'</span> '+m.dot+'</span><span class="d-tag">'+m.tag+'</span>';
+  b.className = 'step-btn'; b.type='button'; b.title = 'Jump to this step';
+  b.innerHTML = '<span class="n">'+(i+1)+'</span>'+m.dot;
   b.addEventListener('click', function(){ track('demo_scene',{scene:m.id,via:'dot'}); startFrom(i); });
-  dotsWrap.appendChild(b); dots.push(b);
+  li.appendChild(b); dotsWrap.appendChild(li); dots.push(b);
 });
-function dotsSet(i){ dots.forEach(function(d,j){ d.classList.toggle('on', j===i); if(j<i) d.classList.add('done'); }); }
+function dotsSet(i){ dots.forEach(function(d,j){ d.classList.toggle('on', j===i); if(j<i) d.classList.add('done'); if(j===i) d.setAttribute('aria-current','step'); else d.removeAttribute('aria-current'); }); }
 function dotsReset(){ dots.forEach(function(d){ d.classList.remove('on','done'); }); }
 
 /* ---------- scene switching (left window only — Slack never swaps out) ---------- */
@@ -1030,7 +1171,7 @@ builders.gmail = function(){
             '<div class="inv-terms">Payment NET-30 to Northwind Traders Ltd. Quote PO number on remittance.</div>' +
             '<span class="xchip" id="xc1" style="left:18px;top:64px">vendor · <b>Northwind Traders Ltd</b></span>' +
             '<span class="xchip" id="xc2" style="right:16px;top:40px">invoice · <b>INV-10422</b></span>' +
-            '<span class="xchip" id="xc3" style="right:24px;top:118px">PO · <b>PO-4471</b> — from the header</span>' +
+            '<span class="xchip" id="xc3" style="right:24px;top:118px">PO · <b>PO-4471</b> from the header</span>' +
             '<span class="xchip" id="xc4" style="left:150px;top:236px">line 2 · <b>800 × $21.00</b></span>' +
             '<span class="xchip" id="xc5" style="right:24px;bottom:64px">total · <b>$16,920.00</b></span>' +
           '</div>' +
@@ -1093,7 +1234,7 @@ builders.netsuite = function(){
           '<div class="ns-btnrow"><span class="ns-btn">Edit</span><span class="ns-btn w">Back</span><span class="ns-btn">Bill</span><span class="ns-btn">Close</span><span class="ns-btn w">Actions ▾</span></div>' +
         '</div>' +
       '</div>' +
-      '<div class="callout" id="nsCallout" style="right:24px;top:148px;max-width:264px">An early run searched by <b>vendor name</b> and opened the wrong Northwind PO.<br><b>Dana corrected Nova</b> in the channel; the correction compiled into this step:<br><b>PO number from the invoice header.</b> Never guessed again.</div>' +
+      '<div class="callout" id="nsCallout" style="right:24px;top:148px;max-width:264px">An early run searched by <b>vendor name</b> and opened the wrong Northwind PO.<br><b>Dana corrected Nova</b> in the channel; that is now a step in the recipe:<br><b>PO number from the invoice header.</b></div>' +
     '</div>' +
   '</div>';
 };
@@ -1132,10 +1273,10 @@ builders.drive = function(){
               '<tr id="rateRow"><td>NX-5 industrial filters</td><td><b>$18.00 / unit</b></td><td>volume tier ≥ 500 units</td></tr>' +
               '<tr><td>Freight &amp; handling</td><td>$120.00 / delivery</td><td>—</td></tr></table>' +
             '<div class="doc-sig"><span class="sig">D. Whitmore — Northwind Traders Ltd</span><span class="sig">R. Aldis — Your Company Ltd</span></div>' +
-            '<span class="mark-pin" id="ratePin" style="top:236px">§4.2 — rate fixed through Dec 2026</span>' +
+            '<span class="mark-pin" id="ratePin" style="top:236px">§4.2: rate fixed through Dec 2026</span>' +
           '</div>' +
         '</div></div>' +
-    '<div class="callout" id="gdCallout" style="right:26px;bottom:24px">Rates live in the <b>signed contract</b> — Appendix B, always.<br>The superseded v2 stays ignored.</div>' +
+    '<div class="callout" id="gdCallout" style="right:26px;bottom:24px">Rates come from the <b>signed contract</b>, Appendix B.<br>The superseded v2 is ignored.</div>' +
   '</div>';
 };
 
@@ -1143,7 +1284,7 @@ builders.drive = function(){
 builders.match = function(){
   return '' +
   '<div class="nv">' +
-    '<div class="nv-head"><span class="t">Three-way match</span><span class="m">invoice.exceptions · v3 · run #1,842</span><span class="ours">Nova’s working view — not a customer system</span></div>' +
+    '<div class="nv-head"><span class="t">Three-way match</span><span class="m">invoice.exceptions · v3 · run #1,842</span><span class="ours">Nova’s working view, not a customer system</span></div>' +
     '<div class="nv-grid"><div style="width:100%;max-width:780px">' +
       '<table class="match-t" id="matchT">' +
         '<tr><th style="width:120px"></th><th>Invoice<span class="sub">INV-10422 · Gmail PDF</span></th><th>Purchase order<span class="sub">PO-4471 · NetSuite</span></th><th>Goods receipt<span class="sub">GRN-990 · NetSuite</span></th><th>Contract<span class="sub">MSA · Appendix B §4.2</span></th></tr>' +
@@ -1220,29 +1361,29 @@ builders.slack = function(){
       novaMsg('8:02 AM','Rate check: the signed MSA, Appendix B, fixes NX-5 at <b>$18.00/unit</b> through Dec 2026.') +
       /* the report */
       novaMsg('8:04 AM','The AP inbox is cleared: <b>3 invoices</b> processed against POs, receipts and contracts.' +
-        '<div class="apcard"><h4>AP inbox cleared — 3 invoices</h4>' +
-          '<div class="ln"><span class="ic">✅</span><b>Acme Office Supply</b> · INV-8831 · $980.00 — matched PO-4388 + receipt</div>' +
-          '<div class="ln"><span class="ic">✅</span><b>Brightline Logistics</b> · INV-5520 · $6,120.00 — matched PO-4402 + receipt</div>' +
-          '<div class="ln" style="margin-top:5px"><span class="ic">⚠️</span><b>Northwind Traders</b> · INV-10422 · $16,920.00 — <b>1 exception</b></div>' +
+        '<div class="apcard"><h4>AP inbox cleared: 3 invoices</h4>' +
+          '<div class="ln"><span class="ic">✅</span><b>Acme Office Supply</b> · INV-8831 · $980.00 · matched PO-4388 + receipt</div>' +
+          '<div class="ln"><span class="ic">✅</span><b>Brightline Logistics</b> · INV-5520 · $6,120.00 · matched PO-4402 + receipt</div>' +
+          '<div class="ln" style="margin-top:5px"><span class="ic">⚠️</span><b>Northwind Traders</b> · INV-10422 · $16,920.00 · <b>1 exception</b></div>' +
           '<div class="meta"><span>recipe: invoice.exceptions · v3</span><span>7 min</span><span>4 systems</span></div>' +
         '</div>') +
       novaMsg('8:04 AM','' +
-        '<div class="apcard"><h4>Exception — INV-10422 · Northwind Traders</h4>' +
+        '<div class="apcard"><h4>Exception: INV-10422 · Northwind Traders</h4>' +
           '<div class="kv"><span class="k">line 2 billed</span><span class="v">800 × <b>$21.00</b> = $16,800.00</span></div>' +
-          '<div class="kv"><span class="k">contract rate</span><span class="v">800 × <b>$18.00</b> — MSA, Appendix B §4.2 (fixed through Dec 2026)</span></div>' +
+          '<div class="kv"><span class="k">contract rate</span><span class="v">800 × <b>$18.00</b> in MSA, Appendix B §4.2 (fixed through Dec 2026)</span></div>' +
           '<div class="kv"><span class="k">difference</span><span class="v"><span class="over">$2,400.00 over contract</span></span></div>' +
           '<div class="verdictline">No approved rate change on file → classified: <b>billing error</b>, not a new rate.</div>' +
         '</div>') +
       /* the gate — the run's one human decision */
-      novaMsg('8:05 AM','Everything is staged. Nothing leaves until you approve.' +
-        '<div class="draftnote"><div class="dn-h"><span>draft — to billing@northwindtraders.example</span><span>clause quoted</span></div>' +
-          '<div class="dn-b">“Hello — invoice INV-10422 (PO-4471) line 2 bills NX-5 filters at $21.00/unit. Our signed agreement, Appendix B §4.2, fixes the rate at $18.00/unit — a difference of $2,400.00 on 800 units. Please reissue at the contracted rate or send the signed rate-change amendment. The bill is on hold in the meantime.”</div></div>' +
+      novaMsg('8:05 AM','Everything is ready. Nothing is sent until you approve.' +
+        '<div class="draftnote"><div class="dn-h"><span>draft to billing@northwindtraders.example</span><span>clause quoted</span></div>' +
+          '<div class="dn-b">“Hello, invoice INV-10422 (PO-4471) line 2 bills NX-5 filters at $21.00/unit. Our signed agreement, Appendix B §4.2, fixes the rate at $18.00/unit. That is a difference of $2,400.00 on 800 units. Please reissue at the contracted rate or send the signed rate-change amendment. The bill is on hold in the meantime.”</div></div>' +
         '<div class="gate" id="slGate">' +
           '<span class="lock"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9a6e15" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>' +
           '<span class="gtxt"><b>2 clean bills → payment queue</b> · <b>exception note → vendor</b><br><span class="scope-pill w">write · queued send</span><span class="scope-pill r">netsuite · hold only</span></span>' +
           '<button class="approve" id="slApprove">Approve all &amp; send</button>' +
         '</div>') +
-      danaMsg('8:05 AM','Approved — send it. Good catch on the rate. <span style="color:var(--s-green)">✓</span>' +
+      danaMsg('8:05 AM','Approved, send it. Good catch on the rate. <span style="color:var(--s-green)">✓</span>' +
         '<div class="resolved">Done <span class="badge">inbox zero</span><span class="badge">7 min</span><span class="badge">$2,400 held</span><span class="badge">recipe v3</span></div>') +
     '</div>' +
     '<div class="slack-compose"><div class="compose-in">' +
@@ -1258,7 +1399,7 @@ builders.slack = function(){
       '<span class="ci-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>' +
     '</div></div>' +
     '</div>' +
-    '<div class="waity" id="slWait">waiting on Dana — the human gate</div>' +
+    '<div class="waity" id="slWait">waiting for Dana to approve</div>' +
   '</div>';
 };
 
@@ -1533,17 +1674,14 @@ function renderStatic(){
     dots.forEach(function(d,k){ d.classList.toggle('on', k===j); d.classList.add('done'); });
   }
   dots.forEach(function(d){ d.replaceWith(d.cloneNode(true)); });
-  $all('.dot-btn').forEach(function(d,j){ d.addEventListener('click', function(){ showFinal(j); }); });
-  dots = $all('.dot-btn');
+  $all('.step-btn').forEach(function(d,j){ d.addEventListener('click', function(){ showFinal(j); }); });
+  dots = $all('.step-btn');
   showFinal(0);
-  playBtn.textContent = '▶ Step through the run';
-  playBtn.addEventListener('click', function(){ showFinal(Math.min(i+1, SCENE_META.length-1)); document.getElementById('stage').scrollIntoView({behavior:'auto',block:'center'}); });
   /* nothing to play or narrate, so the transport and its dims go away */
   vctl.style.display = 'none';
   dims.forEach(function(d){ d.classList.remove('on'); });
   voBtn.style.display = 'none';
   document.getElementById('replayBtn').addEventListener('click', function(){ showFinal(0); });
-  document.getElementById('replayBtn2').addEventListener('click', function(){ showFinal(0); });
 }
 
 /* ---------- controls ---------- */
@@ -1592,12 +1730,6 @@ voBtn.addEventListener('click', function(){
    the step-through instead */
 function onReplay(){ if(reduced) return; startFrom(0); }
 document.getElementById('replayBtn').addEventListener('click', onReplay);
-document.getElementById('replayBtn2').addEventListener('click', onReplay);
-playBtn.addEventListener('click', function(){
-  if(reduced) return; /* handled in renderStatic */
-  document.getElementById('stage').scrollIntoView({behavior:'smooth',block:'center'});
-  startFrom(0);
-});
 
 /* ---------- boot ---------- */
 if(reduced){
@@ -1613,5 +1745,16 @@ if(reduced){
 })();
 </script>
 
+<script>
+  // embedded on the landing: links open in the page around it, and it tells that page how tall it is
+  (function(){
+    if(!document.documentElement.classList.contains('embed')) return;
+    document.querySelectorAll('a[href]').forEach(function(a){ a.target='_top'; });
+    var last=0;
+    var zone=document.querySelector('.stage-zone');
+    function send(){ var h=Math.ceil(zone.getBoundingClientRect().height); if(h!==last){ last=h; parent.postMessage({novaDemoHeight:h},'*'); } }
+    new ResizeObserver(send).observe(zone); window.addEventListener('load',send); send();
+  })();
+</script>
 </body>
 </html>

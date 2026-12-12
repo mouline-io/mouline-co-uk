@@ -455,7 +455,7 @@ section .lede{margin:16px 0 0}
 .fig-cap{font-size:12.5px;color:var(--ink-faint);margin-top:12px;text-align:right}
 .hero{padding-bottom:64px}
 .hero-copy{display:flex;flex-direction:column;align-items:flex-start}
-@media(min-width:980px){.hero-grid{align-items:stretch}.builtby{margin-top:auto}}
+@media(min-width:980px){.hero-grid{align-items:center}}
 .builtby{display:flex;align-items:center;gap:14px;margin-top:44px;padding:18px 0 0;border-top:1px solid var(--rule-strong);max-width:46ch;font-size:15px;line-height:1.45;color:var(--ink-soft);text-decoration:none}
 .builtby b{color:var(--ink);font-weight:600}
 .builtby:hover b{text-decoration:underline}
@@ -927,6 +927,97 @@ h3{font-weight:600;letter-spacing:-0.01em}
   .try-list{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 36px),transparent 100%)}
   .try-slack .thread{min-height:0}
 }
+
+/* features: each one shown as it looks in Slack or in the dashboard */
+.feat{padding:96px 0;border-top:1px solid var(--rule)}
+.feat h2{max-width:20ch}
+.feat .lede{max-width:62ch}
+.ft{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ft h3{font-family:var(--sans);font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.01em;color:var(--ink);margin:0}
+.ft>p,.ft-copy>p{font-size:17px;line-height:1.55;color:var(--ink-soft);margin:0;max-width:46ch;text-wrap:pretty}
+.ft-grid{display:grid;grid-template-columns:1fr;gap:56px 48px;margin-top:64px}
+@media(min-width:860px){.ft-grid{grid-template-columns:1fr 1fr}}
+.ft-wide{display:grid;grid-template-columns:1fr;gap:32px;margin-top:56px;align-items:center}
+@media(min-width:980px){.ft-wide{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}}
+.ft-copy{display:flex;flex-direction:column;gap:16px}
+.ft-pts,.ft-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.ft-pts li,.ft-list li{font-size:16px;line-height:1.5;color:var(--ink);padding-left:22px;position:relative}
+.ft-pts li::before,.ft-list li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:5px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
+.ft-list{margin-top:4px}
+.ft-tools{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.ft-tools li{display:inline-flex;align-items:center;gap:8px;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:7px 12px}
+.ft-tools li img{width:18px;height:18px}
+.ft-tools li.more{background:none;border:0;padding:7px 4px}
+@media(min-width:860px){.ft-span{grid-column:1/-1}.ft-span .ft-list{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}}
+.ft-more{font-size:16px;color:var(--ink-soft);margin:4px 0 0}
+.ft .ft-slack,.ft-show .ft-slack{border-radius:10px;margin-top:6px}
+.ft-slack .thread{padding:8px 0}
+.ft-slack .slack-bar{padding:9px 14px}
+.ft-slack .msg{opacity:1;transform:none}
+.av.muse{background:#f4c542;color:#1c1a16;font-size:18px}
+.av.human.k{background:#e8912d}
+.av.human.p{background:#7b5ea7}
+.av.human.d{background:#2f6f9e}
+.sk-pre{margin-top:8px;padding:9px 11px;border:1px solid var(--s-bd);border-radius:6px;background:#fff;font-size:14px;line-height:1.5;color:var(--s-text)}
+.sk-ctx{margin-top:6px;font-size:12.5px;color:var(--s-2)}
+.sk-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;min-height:32px;align-items:center}
+.sk-btn{display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:6px;border:1px solid rgba(29,28,29,.3);background:#fff;color:var(--s-text);font-size:14px;font-weight:700;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s}
+.sk-btn.primary{background:#007a5a;border-color:#007a5a;color:#fff}
+.sk-btn.danger{color:#e01e5a;border-color:rgba(224,30,90,.5)}
+.sk-btn.pressed{transform:scale(.96);box-shadow:inset 0 0 0 2px rgba(18,100,163,.5)}
+.sk-done{font-size:13.5px;color:var(--s-2)}
+.sk-clip{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--s-bd);border-radius:20px;background:#fff}
+.sk-clip .play{width:26px;height:26px;border-radius:50%;background:#1264a3;color:#fff;display:grid;place-items:center;font-size:11px}
+.sk-clip .wave{display:inline-flex;align-items:center;gap:2px;height:22px}
+.sk-clip .wave i{display:block;width:3px;border-radius:2px;background:#1264a3;opacity:.75}
+.sk-clip .len{font-size:13px;color:var(--s-2);font-variant-numeric:tabular-nums}
+.ft-show{position:relative;min-width:0}
+.ft .shot,.ft-show .shot{margin:0;border:1px solid var(--rule-strong);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(28,26,22,.04)}
+.ft .shot img,.ft-show .shot img{display:block;width:100%;height:auto}
+.ft-muses .ft-float{position:relative;margin:-48px 0 0 auto;width:min(420px,92%);box-shadow:0 18px 40px -18px rgba(28,26,22,.35)}
+.dash{border-top:0;padding-top:24px}
+.dash h2{text-wrap:balance;max-width:24ch}
+.ft-dashboard{gap:24px}
+.ft-strip{margin:0}
+.ft-muses .ft-slack{max-width:460px;margin-left:auto}
+#ft-muses .ft-strip{grid-column:1/-1}
+@media(max-width:700px){.ft-strip{overflow-x:auto}.ft-strip img{min-width:760px}.ft-runs{overflow:hidden}.ft-runs img{min-width:0}}
+.ft-dashboard .ft-copy{max-width:62ch}
+.ft-dash2{display:grid;grid-template-columns:1fr;gap:24px;align-items:start;margin-top:8px}
+
+.ft-models{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:16px;color:var(--ink-soft)}
+.ft-logos{display:inline-flex;gap:8px;align-items:center}
+.ft-logos img{width:22px;height:22px;display:block}
+@media(max-width:600px){.feat{padding:64px 0}.ft h3{font-size:20px}.ft-muses .ft-float{margin-top:-24px;width:100%}}
+@media (prefers-reduced-motion:reduce){.sk-btn{transition:none}}
+
+/* the demo player, embedded from its own page */
+.ent h2{max-width:24ch;text-wrap:balance}
+.demo-embed{margin-top:40px;border-radius:14px;overflow:hidden;background:var(--paper);padding:20px 20px 8px}
+.demo-embed iframe{display:block;width:100%;height:760px;border:0;background:transparent}
+.demo-foot{margin:16px 0 0;font-size:16px;color:#b9b09c}
+@media(max-width:700px){.demo-embed{padding:12px 12px 4px}.demo-embed iframe{height:520px}}
+
+/* the section's heading: one line, the job in it changes */
+.feat h2.jobline{max-width:none;text-wrap:balance}
+.jl-rot{display:grid;color:var(--red)}
+.jl-rot .she{color:var(--ink)}
+.jl-p{grid-area:1/1}
+.jl-p .she{visibility:hidden}
+.jl-p.on .she{visibility:visible}
+.jl-x{position:relative;top:8px;opacity:0;transition:opacity .2s cubic-bezier(.22,1,.36,1),top .2s cubic-bezier(.22,1,.36,1)}
+.jl-p.on .jl-x{top:0;opacity:1;transition:opacity .4s cubic-bezier(.22,1,.36,1) .2s,top .4s cubic-bezier(.22,1,.36,1) .2s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ft-muses2{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+@media(min-width:980px){.ft-muses2{display:contents}#ft-muses .ft-slack{justify-self:end;width:100%;max-width:460px}}
+.ft-muses2 .ft-slack{margin-top:0}
+.ft-also{margin-top:64px}
+.ft-also h3{font-family:var(--sans);font-size:22px;line-height:1.25;font-weight:700;margin:0 0 14px}
+.ft-also ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px 48px}
+@media(min-width:860px){.ft-also ul{grid-template-columns:1fr 1fr}}
+.ft-also li{font-size:17px;line-height:1.5;color:var(--ink-soft)}
+.ft-also p{margin:20px 0 0}
+@media (prefers-reduced-motion:reduce){.jl-x,.jl-p.on .jl-x{transition:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -943,7 +1034,7 @@ h3{font-weight:600;letter-spacing:-0.01em}
         "width": 512,
         "height": 512
       },
-      "description": "Mouline builds Nova, an AI agent that does a team's repetitive operational work inside the tools they already use, learns their workflows from real usage, and hardens them into versioned, inspectable recipes."
+      "description": "Mouline builds Nova, an AI agent that does a team's repetitive operational work inside the tools they already use, works from a Slack thread, asks before she changes anything, and runs scheduled jobs on her own."
     },
     {
       "@type": "WebSite",
@@ -965,6 +1056,7 @@ h3{font-weight:600;letter-spacing:-0.01em}
   <div class="wrap">
     <a class="brand" href="./" aria-label="Mouline home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg>Mouline <small>Nova</small></a>
     <nav class="nav-links" id="site-menu" aria-label="Main">
+      <a href="#features">What she does</a>
       <a href="#security">Security</a>
       <a href="#integrations">Integrations</a>
       <a href="#engage">Pricing</a>
@@ -983,17 +1075,12 @@ h3{font-weight:600;letter-spacing:-0.01em}
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1><span>Your team's</span> <span>weekly busywork,</span> <span>done from a Slack thread.</span></h1>
-      <p class="dek">Mention <b>@Nova</b> and ask. She works in the tools your team already uses, such as Google Sheets, Jira, HubSpot and Stripe.</p>
+      <h1><span>Nova, the AI worker</span> <span>for your operations team.</span></h1>
+      <p class="dek">Give her a recurring job. She does it in your own tools, learns your team's way of working, and reports what each run cost.</p>
       <div class="cta-row" id="heroCta">
         <a class="btn addslack big" href="https://control.mouline.co.uk/install" data-loc="hero"><span class="sl" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52z"/><path fill="#E01E5A" d="M6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834z"/><path fill="#36C5F0" d="M8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834z"/><path fill="#2EB67D" d="M17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52z"/><path fill="#ECB22E" d="M15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></span>Add Nova to Slack</a>
         <span class="cta-terms">Free for 7 days, no card</span>
       </div>
-      <p class="hero-note"><a class="handoff" href="mailto:?subject=Can%20we%20add%20Nova%20to%20our%20Slack%3F&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20try%20Nova%20in%20one%20of%20our%20Slack%20channels.%20It%27s%20an%20AI%20agent%20that%20does%20repeated%20tasks%20from%20a%20Slack%20thread%20and%20can%20work%20in%20our%20Google%20Sheets%2C%20Docs%20and%20Slides.%0A%0AIt%27s%20free%20for%207%20days%20with%20no%20card%2C%20then%20%2410%20per%20channel%20a%20month.%20Installing%20it%20needs%20a%20Slack%20admin%20and%20an%20Anthropic%20API%20key.%0A%0AInstall%3A%20https%3A//control.mouline.co.uk/install%0AWhat%20it%20can%20reach%3A%20https%3A//mouline.co.uk/%23security%0AHow%20setup%20works%3A%20https%3A//mouline.co.uk/get-started.html%0A%0ACould%20you%20add%20it%2C%20or%20tell%20me%20what%20you%27d%20need%20to%20see%20first%3F%0A%0AThanks" data-loc="hero">Not the Slack admin? Send this to yours</a></p>
-      <a class="builtby" href="#team">
-      <span class="faces"><img src="img/founder-artsiom.jpg" width="40" height="40" alt=""><img src="img/founder-nikita.jpg" width="40" height="40" alt=""></span>
-      <span>Built by engineers from <b>Deutsche Bank, Behavox, SAP, Lightspeed</b></span>
-    </a>
     </div>
 
     <figure class="figure" id="demo">
@@ -1061,29 +1148,107 @@ h3{font-weight:600;letter-spacing:-0.01em}
           </div>
         </div>
       </div>
-      <a class="builtby after-fig" href="#team">
-      <span class="faces"><img src="img/founder-artsiom.jpg" width="40" height="40" alt=""><img src="img/founder-nikita.jpg" width="40" height="40" alt=""></span>
-      <span>Built by engineers from <b>Deutsche Bank, Behavox, SAP, Lightspeed</b></span>
-    </a>
     </figure>
   </div>
 
 </section>
 
 
+<!-- FEATURES: what she does, each shown as it looks in Slack or in the dashboard -->
+<section id="features" class="feat" aria-label="What she does">
+  <div class="wrap">
+    <h2 class="jobline" id="jobline"><span class="sr">She does jobs our customers hand her every week: collects next week's crew availability; fills in payroll from the timesheets; prices a job from its blueprints; finds why last night's sync failed.</span><span aria-hidden="true"><span class="jl-rot" id="jlRot"><span class="jl-p on"><span class="she">She </span><span class="jl-x">collects next week's crew availability.</span></span><span class="jl-p"><span class="she">She </span><span class="jl-x">fills in payroll from the timesheets.</span></span><span class="jl-p"><span class="she">She </span><span class="jl-x">prices a job from its blueprints.</span></span><span class="jl-p"><span class="she">She </span><span class="jl-x">finds why last night's sync failed.</span></span></span></span></h2>
+
+    <article class="ft ft-wide" id="ft-muses">
+      <div class="ft-copy">
+        <h3>Muses run the jobs that repeat</h3>
+        <p>Give a muse one job, a channel and a schedule. Each run posts in Slack, stays inside the budget you set, and shows up here with what it cost.</p>
+      </div>
+      <div class="ft-muses2">
+        <div class="slack ft-slack" aria-label="A muse posting Friday payroll in Slack">
+          <div class="slack-bar"><span class="ch"><span class="hash">#</span>crew</span></div>
+          <div class="thread">
+            <div class="msg in"><div class="av muse">💰</div><div><div class="who"><span class="name">Friday payroll</span><span class="tag">APP</span><span class="ts">4:00 PM</span></div>
+              <div class="body-txt"><b>Payroll is filled in for 14 of 16 crew.</b><br>Marco and Dee haven't sent a timesheet, so their rows are empty and marked.<br><span class="file">▦ Payroll › Week 50</span></div></div></div>
+          </div>
+        </div>
+        <figure class="shot ft-strip ft-runs"><picture><source media="(max-width: 700px)" srcset="img/features/muses-runs-phone.jpg?v=1" width="1010" height="918"><img src="img/features/muses-runs.jpg?v=2" width="2296" height="918" loading="lazy" alt="The runs page of Nova's dashboard: Friday payroll, Crew availability, Job pricing and Sync watch, each with who started it, how long it took and what it cost. Sync watch failed because Google Calendar answered 503 twice."></picture></figure>
+      </div>
+    </article>
+
+    <div class="ft-grid">
+      <article class="ft">
+        <h3>Emails she drafts and you send</h3>
+        <p>She writes it in your shared or personal Gmail. Only the person who asked can press Send.</p>
+        <div class="slack ft-slack" aria-label="An email card in Slack waiting for Send">
+          <div class="thread"><div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">10:12 AM</span></div>
+            <div class="body-txt"><b><span class="mention">@Ben</span>, this email waits for you to press Send.</b>
+              <div class="sk-pre">From: ap@acme.com<br>To: billing@northwind.example<br>Subject: INV-10422: price differs from PO 4471</div>
+              <div class="sk-pre">Hi Northwind team, invoice INV-10422 bills 800 filters at $21.00. Our PO 4471 says $18.00. Could you send a corrected invoice?</div>
+              <div class="sk-btns" data-press="0" data-done="✅ Sent by @Ben at 10:13"><span class="sk-btn primary">Send</span><span class="sk-btn danger">Cancel</span></div>
+            </div></div></div></div>
+        </div>
+      </article>
+
+      <article class="ft">
+        <h3>Stop her or steer her mid task</h3>
+        <p>Write "stop" and she stops. Send a message while she works and it reaches the task she is on.</p>
+        <div class="slack ft-slack" aria-label="Steering Nova while she works">
+          <div class="thread">
+            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">11:02 AM</span></div>
+              <div class="body-txt"><div class="steps"><div class="step done"><span class="mark"></span><span class="lbl">Supplier tracker: 412 rows</span><span class="kind">Sheets</span></div><div class="step run"><span class="mark"></span><span class="lbl">Check each supplier's bank details</span></div></div></div></div></div>
+            <div class="msg in"><div class="av human k">K</div><div><div class="who"><span class="name">Kofi</span><span class="ts">11:02 AM</span></div><div class="body-txt">Only the ones paid this month</div></div></div>
+            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">11:03 AM</span></div><div class="body-txt">Narrowed to the 37 paid this month. Two have changed bank details since their last payment.</div></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="ft">
+        <h3>Small fixes to your website and code</h3>
+        <p>She clones the repo, follows its own instructions, makes the change and opens a pull request for your team to review.</p>
+        <div class="slack ft-slack" aria-label="Nova opening a pull request">
+          <div class="thread">
+            <div class="msg in"><div class="av human b">B</div><div><div class="who"><span class="name">Ben</span><span class="ts">3:20 PM</span></div><div class="body-txt"><span class="mention">@Nova</span> the careers page still lists the Lisbon office, we closed it in October</div></div></div>
+            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">3:26 PM</span></div>
+              <div class="body-txt">Removed Lisbon from the careers page and the footer, and opened a pull request.<br><span class="file">⎇ acme/website #214 Remove the Lisbon office</span></div></div></div>
+          </div>
+        </div>
+              </article>
+
+      <article class="ft">
+        <h3>Bigger changes go to Forge</h3>
+        <p>For a new tool, an automation, a service or an infrastructure upgrade, ask her to file it. <a class="tlink" href="forge/">Forge</a> builds it and reports each step in the same thread.</p>
+        <div class="slack ft-slack" aria-label="Nova filing a task in Forge">
+          <div class="thread">
+            <div class="msg in"><div class="av human d">D</div><div><div class="who"><span class="name">Dana</span><span class="ts">11:40 AM</span></div><div class="body-txt"><span class="mention">@Nova</span> we need a portal where suppliers upload their own invoices. File it for Forge?</div></div></div>
+            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">11:41 AM</span></div>
+              <div class="body-txt">Filed as task 57, "Supplier invoice portal", in finance-tools. Forge writes the spec and a prototype for your team to approve before anything is built.<br><span class="file">⚒ Forge › Supplier invoice portal</span></div></div></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="ft-also">
+      <h3>She also</h3>
+      <ul><li>Proposes meetings that you add to your calendar</li><li>Asks with buttons before she changes anything</li><li>Listens to voice clips</li><li>Remembers what you tell her, for the workspace or one channel</li><li>Reads images, PDFs and spreadsheets you share</li><li>Writes canvases and uploads files</li><li>Searches back through a channel's history</li><li>Comes back to a thread to follow up</li></ul>
+      <p><a class="tlink" href="#integrations">Everything she connects to</a></p>
+    </div>
+  </div>
+</section>
+
 <!-- SECURITY -->
 <section id="security" class="sec">
   <div class="wrap sec-grid">
     <div class="sec-copy">
-      <h2>Safe to let into your tools</h2>
-      <p class="lede">Nova never sees a password. A broker holds the keys to your tools, lets through only what you allowed and records every request.</p>
+      <h2>Secure and isolated</h2>
+      <p class="lede">Nova never sees a password. <b>Shadow Broker</b> holds the keys to your tools, lets through only what you allowed and records every request.</p>
       <p class="sec-link"><a class="handoff" href="mailto:?subject=Can%20we%20add%20Nova%20to%20our%20Slack%3F&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20try%20Nova%20in%20one%20of%20our%20Slack%20channels.%20It%27s%20an%20AI%20agent%20that%20does%20repeated%20tasks%20from%20a%20Slack%20thread%20and%20can%20work%20in%20our%20Google%20Sheets%2C%20Docs%20and%20Slides.%0A%0AIt%27s%20free%20for%207%20days%20with%20no%20card%2C%20then%20%2410%20per%20channel%20a%20month.%20Installing%20it%20needs%20a%20Slack%20admin%20and%20an%20Anthropic%20API%20key.%0A%0AInstall%3A%20https%3A//control.mouline.co.uk/install%0AWhat%20it%20can%20reach%3A%20https%3A//mouline.co.uk/%23security%0AHow%20setup%20works%3A%20https%3A//mouline.co.uk/get-started.html%0A%0ACould%20you%20add%20it%2C%20or%20tell%20me%20what%20you%27d%20need%20to%20see%20first%3F%0A%0AThanks" data-loc="admin">Send this to your Slack admin</a></p>
     </div>
     <figure class="bk" id="bk">
       <div class="bk-stage" id="bkStage" role="img" aria-label="Nova sends each request to the broker. The broker holds the keys, passes allowed requests on to Google Sheets and Jira, and refuses a delete in Stripe.">
         <svg class="bk-wires" id="bkWires" aria-hidden="true"></svg>
         <div class="bk-nova" id="bkNova"><span class="bk-face"></span><b>Nova</b><small>holds no keys</small></div>
-        <div class="bk-gate" id="bkGate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5 20 3M16.5 6.5l3 3M14 9l2 2"/></svg><b>Broker</b><small>keeps the keys</small></div>
+        <div class="bk-gate" id="bkGate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5 20 3M16.5 6.5l3 3M14 9l2 2"/></svg><b>Shadow Broker</b><small>keeps the keys</small></div>
         <ul class="bk-tools" aria-hidden="true"><li>Sheets</li><li class="opt">Docs</li><li>Jira</li><li>Stripe</li></ul>
         <span class="bk-pill" id="bkPill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5 20 3M16.5 6.5l3 3M14 9l2 2"/></svg><span></span></span>
       </div>
@@ -1098,7 +1263,7 @@ h3{font-weight:600;letter-spacing:-0.01em}
     <ul class="sec-facts">
       <li><b>Only the people you add</b>She answers people an admin added, in channels an admin enabled.</li>
       <li><b>You can see everything she did</b>The dashboard shows each request, the tool and the cost.</li>
-      <li><b>Your own workspace</b>A separate database on Google Cloud (US), deleted within 30 days of removing her.</li>
+      <li><b>Isolated per workspace</b>Your Nova runs apart from every other customer, with its own database and its own Shadow Broker on Google Cloud (US), deleted within 30 days of removing her.</li>
     </ul>
     <details class="admin-more" id="admin">
       <summary>Slack permissions, hosting and the rest of what an admin checks</summary>
@@ -1120,55 +1285,33 @@ h3{font-weight:600;letter-spacing:-0.01em}
 
 
 <!-- BY HAND AND WITH NOVA -->
+<!-- DASHBOARD -->
+<section id="dashboard" class="feat dash">
+  <div class="wrap">
+    <article class="ft ft-dashboard" id="ft-dash">
+      <div class="ft-copy">
+        <h2>See what she did and what it cost</h2>
+        <p>The dashboard lists every tool call she made, for whom, and which ones failed. Costs split by product and by model, and a thumbs down comes with its reason.</p>
+        <p class="ft-models"><span class="ft-logos"><img src="img/tools/si-anthropic.svg" width="20" height="20" alt="Anthropic"><img src="img/tools/si-openai.svg" width="20" height="20" alt="OpenAI"></span>She runs on frontier models from Anthropic and OpenAI, and hands bulk reading to cheaper ones. <a class="tlink" href="https://platform.mouline.co.uk/">Mouline Platform</a></p>
+      </div>
+      <div class="ft-show ft-dash2">
+        <figure class="shot ft-strip"><img src="img/features/tool-audit-crop.jpg" width="2312" height="1050" loading="lazy" alt="The tool audit page: recent tool calls with the person, how long each took and which failed."></figure>
+        <figure class="shot ft-strip"><img src="img/features/costs-crop.jpg" width="2296" height="1012" loading="lazy" alt="The costs page: a month of spend split by product, with the daily bars."></figure>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section id="how" class="ent">
   <div class="wrap">
-    <h2>The same 39 minutes: one invoice by hand, ten with Nova</h2>
+    <h2>Watch Nova check three invoices</h2>
+    <p class="lede">By hand, one invoice takes 39 minutes and nine switches between tools. Here Nova checks the AP inbox, from Dana's question in Slack to the one approval she gives.</p>
   </div>
-  <div class="wrap ent-stage">
-    <div class="dy" id="dy">
-      <div class="dy-head">
-        <ol class="dy-chaps" aria-label="What the film shows">
-          <li><button class="dy-chap on" data-chap="0">One invoice<i></i></button></li>
-          <li><button class="dy-chap" data-chap="1">39 minutes<i></i></button></li>
-          <li><button class="dy-chap" data-chap="2">Tenth time<i></i></button></li>
-        </ol>
-        <div class="dy-read"><span class="dy-clock" id="dyClock">09:00</span></div>
-      </div>
-      <canvas class="dy-canvas" id="dyCanvas" role="img" aria-label="Two copies of the same four systems. On the left a person carries one invoice between them by hand; on the right Nova clears the same queue and a person approves each one."></canvas>
-      <div class="dy-foot">
-        <div class="dy-main">
-          <p class="dy-narr" id="dyNarr" aria-live="polite">Two people, the same queue, the same morning. <b>One works by hand. One has Nova.</b></p>
-          <div class="dy-scrub" id="dyScrub" role="slider" tabindex="0" aria-label="Seek through the morning"
-               aria-valuemin="0" aria-valuemax="41" aria-valuenow="0" aria-valuetext="09:00">
-            <div class="dy-prog"><i id="dyProg"></i><span class="dy-tick" style="left:40.96%"></span><span class="dy-tick" style="left:62.65%"></span></div>
-            <b class="dy-knob" id="dyKnob"></b>
-            <span class="dy-tip" id="dyTip">09:00</span>
-          </div>
-          <div class="dy-ctl">
-            <button class="dy-replay" id="dyReplay">↺ Replay</button>
-            <button class="dy-replay" id="dyPause" aria-pressed="false">❚❚ Pause</button>
-          </div>
-        </div>
-        <div class="dy-stats">
-          <div class="dy-stat">
-            <span class="k">Invoices done by hand</span>
-            <span class="v" id="dyHandV">0</span>
-            <span class="c" id="dyHandC">0 switches so far</span>
-          </div>
-          <div class="dy-stat nova">
-            <span class="k">Invoices done with Nova</span>
-            <span class="v" id="dyNovaV">0</span>
-            <span class="c" id="dyNovaC">0 approvals by a person</span>
-          </div>
-        </div>
-      </div>
+  <div class="wrap">
+    <div class="demo-embed">
+      <iframe id="demoFrame" src="demo-invoice-exceptions.html?embed" title="Nova checking the AP inbox: a replay with made-up companies and numbers" loading="lazy" scrolling="no"></iframe>
     </div>
-  </div>
-  <div class="wrap ent-after">
-    <p class="ent-claim">What she learns becomes a versioned recipe you can read. The tenth invoice runs the same way as the first.</p>
-    <div class="ent-side">
-      <p><a class="tlink" href="demo-invoice-exceptions.html" data-loc="why">Watch one run from start to finish (1 minute)</a></p>
-    </div>
+    <p class="demo-foot">A replay with made-up companies and numbers, about 90 seconds. <a class="tlink" href="demo-invoice-exceptions.html" data-loc="why">Open it on its own page</a></p>
   </div>
 </section>
 
@@ -1329,7 +1472,7 @@ h3{font-weight:600;letter-spacing:-0.01em}
         </div>
         <p class="plat-cap" data-k="compliant"><b>One console for every agent.</b> What Nova did, for which person, against which system, with which data, and what it cost. Single sign-on, role-based access and a full audit trail come with it, and data residency is agreed per deployment.</p>
         <p class="plat-cap" data-k="secure" hidden><b>The broker's live policy.</b> A credential broker mints a short-lived, least-privilege token for each call, scoped to the person who asked, so Nova can never reach past what they could already see. Egress control allows only known destinations, and prompt guardians read every prompt before a model does. Anything not explicitly allowed is refused.</p>
-        <p class="plat-cap" data-k="cost" hidden><b>Every call priced.</b> Each AI call is metered and charged to a team, and you set the limits. Fixed recipe steps go to a cheap model and the expensive ones are kept for work that needs them.</p>
+        <p class="plat-cap" data-k="cost" hidden><b>Every call priced.</b> Each AI call is metered and charged to a team, and you set the limits. Simple steps go to a cheaper model and the expensive ones are kept for work that needs them.</p>
         <p class="plat-cap" data-k="models" hidden><b>You choose the model provider.</b> Run Nova on OpenAI, Anthropic, or open-source models you host yourself, and keep the most sensitive work on a model that never leaves your environment. Your data is kept separate from other customers' and is not used to train models.</p>
       </div>
     </div>
@@ -1381,6 +1524,7 @@ h3{font-weight:600;letter-spacing:-0.01em}
     <div>
       <h4>Nova</h4>
       <ul>
+        <li><a href="#features">What she does</a></li>
         <li><a href="#security">Security</a></li>
         <li><a href="#ask">What to ask her</a></li>
         <li><a href="#integrations">Integrations</a></li>
@@ -1715,671 +1859,43 @@ window.NOVA_AVATAR = 'img/nova-avatar.jpg';
 </script>
 
 <script>
-/* ---- The day stage: the same morning, run twice side by side ----
-   One continuous film, no tabs. Two copies of the same board share one clock:
-   on the left a person carries invoice 4471 between four systems by hand, on
-   the right Nova clears the same queue, a person approving every one. Plain
-   canvas 2D with a small perspective camera, so the page stays one file. */
-(function(){
-  var cv = document.getElementById('dyCanvas');
-  if(!cv || !cv.getContext) return;
-  var ctx = cv.getContext('2d');
-  function $(id){ return document.getElementById(id); }
-  var narrEl = $('dyNarr'), clockEl = $('dyClock'), progEl = $('dyProg'),
-      scrubEl = $('dyScrub'), knobEl = $('dyKnob'), tipEl = $('dyTip'),
-      replayEl = $('dyReplay'), pauseEl = $('dyPause'),
-      handV = $('dyHandV'), handC = $('dyHandC'), novaV = $('dyNovaV'), novaC = $('dyNovaC'),
-      chaps = [].slice.call(document.querySelectorAll('.dy-chap'));
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  var WARM = '#e8dcc0', RED = '#e0563f', GREEN = '#6bbd74', AMBER = '#d9a441';
-  var MONO = '"Libre Franklin", system-ui, sans-serif';
-
-  /* --- the board, in world units: y is up, the camera looks in from +z --- */
-  var NODES = {
-    inbox: {x:-2.75, z:-0.55, label:'Inbox',   short:'Inbox',      icon:'mail'},
-    a:     {x:-1.15, z:-2.65, label:'Purchase orders',    short:'Orders',   icon:'records'},
-    b:     {x: 1.15, z:-2.65, label:'Contracts',        short:'Contracts', icon:'contract'},
-    c:     {x: 2.75, z:-0.55, label:'The books', short:'Books',       icon:'ledger'},
-    hub:   {x: 0,    z: 0.35},
-    team:  {x:-2.0,  z: 2.35},
-    out:   {x: 2.0,  z: 2.35}
-  };
-  var SYS = ['inbox','a','b','c'];
-  var HW = 0.74, HD = 0.48, SH = 0.78;   /* slab half width, half depth, height */
-  var ORB_Y = 1.45, QUEUE = 12, SHEET = 0.034;
-
-  /* --- one timeline: real seconds -> minutes after 09:00 ---
-     Slow while there is a lot to read, fast through the long middle of the
-     person's morning. */
-  var KF = [[0,0],[3.5,2],[8,3],[12.5,4.5],[17,7],[21.5,14],[26,22],[31,26],[36.5,37],[41.5,41]];
-  var END = 41.5, LOOP = END + 9;
-  function simAt(t){
-    if(t <= 0) return 0;
-    for(var i=1; i<KF.length; i++){
-      if(t <= KF[i][0]){
-        var a = KF[i-1], b = KF[i];
-        return a[1] + (b[1]-a[1]) * (t-a[0]) / (b[0]-a[0]);
-      }
+  // features: each time a card with buttons comes into view, the person presses one after a moment and Slack shows what happened
+  (function(){
+    var cards=[].slice.call(document.querySelectorAll('.sk-btns[data-done]')); if(!cards.length) return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    cards.forEach(function(el){ el._html=el.innerHTML; });
+    function reset(el){ clearTimeout(el._t1); clearTimeout(el._t2); el.innerHTML=el._html; }
+    function press(el){
+      el._t1=setTimeout(function(){
+        var b=el.children[+el.getAttribute('data-press')||0]; if(!b) return;
+        b.classList.add('pressed');
+        el._t2=setTimeout(function(){ var d=document.createElement('span'); d.className='sk-done'; d.textContent=el.getAttribute('data-done'); el.replaceChildren(d); },800);
+      },3200);
     }
-    return 41;
-  }
-
-  var CAPS = [
-    [0,    'Two people, the same queue, the same morning. <b>One works by hand. One has Nova.</b>'],
-    [3.5,  'Invoice 4471 lands in the shared inbox. <b>It does not match the purchase order.</b>'],
-    [8,    'By hand that means three systems, one at a time. <b>Nova reads all three at once.</b>'],
-    [12.5, 'Nova finds the clause and drafts the reply. <b>A person reads it and approves.</b> Nothing leaves before that.'],
-    [17,   'Nova’s first invoice is done in five minutes. <b>On the left, the person is still copying figures from the purchase order.</b>'],
-    [21.5, 'Every trip on the left leaves a track. <b>The systems are not connected, so the person carries the data between them.</b>'],
-    [26,   'By the fifth invoice Nova has written the path down as <b>a recipe you can read</b>: fixed steps around one judgment call.'],
-    [31,   'The reads are fixed now, three minutes a case. <b>The approval stays with a person.</b>'],
-    [36.5, 'The tenth invoice runs exactly like the fifth. <b>Nova wrote the steps down as she worked.</b>'],
-    [41.5, '09:41. <b>By hand: one invoice, nine switches. With Nova: ten</b>, and a person approved every one.']
-  ];
-  var CHAPS = [0, 17, 26, END];
-
-  /* the person's morning: eight trips and one long think, nine switches */
-  var HLEGS = [
-    {t0:2,  t1:3,    from:'inbox', to:'hub'},
-    {t0:4,  t1:5,    from:'hub',   to:'a'},
-    {t0:8,  t1:9,    from:'a',     to:'hub'},
-    {t0:10, t1:11,   from:'hub',   to:'b'},
-    {t0:17, t1:18,   from:'b',     to:'hub'},
-    {t0:27, t1:28.5, from:'hub',   to:'c'},
-    {t0:32, t1:33,   from:'c',     to:'hub'},
-    {t0:39, t1:40.4, from:'hub',   to:'inbox'}
-  ];
-  var HSW = [2, 4, 8, 10, 17, 22, 27, 32, 39];
-
-  /* Nova's morning: four runs while it learns, then six on the written path */
-  var RUNS = [], HARD = 22;
-  (function(){ var s = 2; for(var k=0; k<10; k++){ var d = k < 4 ? 5 : 3; RUNS.push({s:s, e:s+d, hard:s >= HARD}); s += d; } })();
-  var PH = {inn:[0,0.13], fan:[0.13,0.46], think:[0.46,0.6], ok:[0.6,0.8], write:[0.8,0.92], out:[0.92,1]};
-  var STEPS = [
-    ['read the purchase order', 'fixed'],
-    ['read the contract', 'fixed'],
-    ['read the books', 'fixed'],
-    ['judge the variance', 'model'],
-    ['approve', 'human'],
-    ['update the books and reply', 'fixed']
-  ];
-
-  function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
-  function ease(u){ u = clamp(u, 0, 1); return u < 0.5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2) / 2; }
-  function span(u, r){ return clamp((u - r[0]) / (r[1] - r[0]), 0, 1); }
-  function inR(u, r){ return u >= r[0] && u < r[1]; }
-
-  /* --- camera --- */
-  var C = null;
-  function P(x, y, z){
-    var dx = x - C.tx, dy = y - C.ty, dz = z - C.tz;
-    var x1 = dx*C.cy - dz*C.sy, z1 = dx*C.sy + dz*C.cy;
-    var y2 = dy*C.cp - z1*C.sp, z2 = dy*C.sp + z1*C.cp;
-    var d = C.dist - z2, k = C.F / d;
-    return {x: C.vx + x1*k, y: C.vy - y2*k, k: k, d: d};
-  }
-  function camera(vp, side, t, s){
-    var intro = reduce ? 1 : ease(t / 3.4);
-    var yaw = (1 - intro) * (side === 'hand' ? 0.7 : -0.7) + (reduce ? 0 : 0.1 * Math.sin(t * 0.33 + (side === 'hand' ? 0 : 0.6)));
-    var pitch = 0.64 + (1 - intro) * 0.42;
-    var dist = 12 + (1 - intro) * 7;
-    var tx = 0;
-    /* the recipe needs a corner: the right camera eases back and over */
-    if(side === 'nova'){ var r = ease((s - 21.4) / 2); tx = 0.6 * r; dist += 1.4 * r; }
-    var F = Math.min(vp.w * 0.9, vp.h * 1.22) * 12 / 8.1;
-    C = {vx: vp.x + vp.w/2, vy: vp.y + vp.h*0.6, F: F, dist: dist, tx: tx, ty: 0.25, tz: 0.1,
-         cy: Math.cos(yaw), sy: Math.sin(yaw), cp: Math.cos(pitch), sp: Math.sin(pitch), vp: vp,
-         tight: vp.w < 400 || vp.h < 300};
-  }
-
-  /* --- drawing primitives --- */
-  function shade(rgb, f){ return 'rgb(' + Math.round(rgb[0]*f) + ',' + Math.round(rgb[1]*f) + ',' + Math.round(rgb[2]*f) + ')'; }
-  var FACES = [ [[4,5,6,7],1.0], [[7,6,2,3],0.66], [[6,5,1,2],0.5], [[4,7,3,0],0.78], [[5,4,0,1],0.42] ];
-  function box(x0, x1, y0, y1, z0, z1, rgb, edge, glow){
-    var v = [P(x0,y0,z0),P(x1,y0,z0),P(x1,y0,z1),P(x0,y0,z1),P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)];
-    for(var f=0; f<FACES.length; f++){
-      var idx = FACES[f][0], a = 0;
-      for(var i=0; i<4; i++){ var p = v[idx[i]], q = v[idx[(i+1)%4]]; a += p.x*q.y - q.x*p.y; }
-      if(a <= 0) continue;
-      ctx.beginPath(); ctx.moveTo(v[idx[0]].x, v[idx[0]].y);
-      for(var j=1; j<4; j++) ctx.lineTo(v[idx[j]].x, v[idx[j]].y);
-      ctx.closePath(); ctx.fillStyle = shade(rgb, FACES[f][1]); ctx.fill();
-      if(f === 0 && edge){
-        ctx.strokeStyle = edge; ctx.lineWidth = glow ? 1.6 : 1;
-        if(glow){ ctx.save(); ctx.shadowColor = edge; ctx.shadowBlur = 16; ctx.stroke(); ctx.restore(); }
-        ctx.stroke();
-      }
-    }
-  }
-
-  /* icons say what a system is for; they sit on the slab's front face */
-  function frontIcon(kind, x, y, z, size, color){
-    var o = P(x, y, z), ex = P(x + size/24, y, z), ey = P(x, y - size/24, z);
-    ctx.save();
-    ctx.transform(ex.x-o.x, ex.y-o.y, ey.x-o.x, ey.y-o.y, o.x, o.y);
-    ctx.translate(-12, -12);
-    ctx.strokeStyle = color; ctx.fillStyle = color;
-    ctx.lineWidth = 1.9; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    if(kind === 'mail'){
-      ctx.beginPath(); ctx.rect(2, 5, 20, 14); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(2.6, 6); ctx.lineTo(12, 13.4); ctx.lineTo(21.4, 6); ctx.stroke();
-    } else if(kind === 'records'){
-      for(var i=0; i<3; i++){
-        var ry = 4 + i*6.4;
-        ctx.beginPath(); ctx.rect(3, ry, 18, 4.4); ctx.stroke();
-        ctx.beginPath(); ctx.arc(6.4, ry + 2.2, 1.05, 0, 6.284); ctx.fill();
-      }
-    } else if(kind === 'contract'){
-      ctx.beginPath(); ctx.rect(4, 2, 13.5, 20); ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(7, 7); ctx.lineTo(14.5, 7); ctx.moveTo(7, 10.6); ctx.lineTo(14.5, 10.6);
-      ctx.moveTo(7, 14.2); ctx.lineTo(12, 14.2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(17.2, 17.8, 3.4, 0, 6.284); ctx.fill();
-    } else if(kind === 'ledger'){
-      ctx.beginPath(); ctx.rect(3, 4, 18, 16); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(12, 4); ctx.lineTo(12, 20); ctx.stroke();
-      ctx.lineWidth = 1.5;
-      for(var j=0; j<3; j++){
-        var ly = 8.4 + j*3.9;
-        ctx.beginPath(); ctx.moveTo(5.4, ly); ctx.lineTo(9.8, ly); ctx.moveTo(14.2, ly); ctx.lineTo(18.6, ly); ctx.stroke();
-      }
-    }
-    ctx.restore();
-  }
-
-  /* a curve through the air (Nova) or along the floor (a person) */
-  function curve(a, b, lift, bow){
-    var mx = (a.x+b.x)/2, mz = (a.z+b.z)/2, dx = b.x-a.x, dz = b.z-a.z, len = Math.hypot(dx, dz) || 1;
-    var c = {x: mx - dz/len*bow, y: Math.max(a.y, b.y) + lift, z: mz + dx/len*bow};
-    var pts = [];
-    for(var i=0; i<=28; i++){
-      var u = i/28, w = 1-u;
-      pts.push({x: w*w*a.x + 2*w*u*c.x + u*u*b.x, y: w*w*a.y + 2*w*u*c.y + u*u*b.y, z: w*w*a.z + 2*w*u*c.z + u*u*b.z});
-    }
-    return pts;
-  }
-  function along(pts, u){
-    var f = clamp(u, 0, 1) * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(f)), r = f - i;
-    var a = pts[i], b = pts[i+1];
-    return {x: a.x + (b.x-a.x)*r, y: a.y + (b.y-a.y)*r, z: a.z + (b.z-a.z)*r};
-  }
-  function stroke(pts, t0, t1, color, width, glow){
-    if(t1 <= t0) return;
-    var n = pts.length - 1, i0 = Math.floor(t0 * n), i1 = Math.ceil(t1 * n);
-    ctx.beginPath();
-    var s = P.apply(null, xyz(along(pts, t0))); ctx.moveTo(s.x, s.y);
-    for(var i=i0+1; i<i1; i++){ var p = P(pts[i].x, pts[i].y, pts[i].z); ctx.lineTo(p.x, p.y); }
-    var e = P.apply(null, xyz(along(pts, t1))); ctx.lineTo(e.x, e.y);
-    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    if(glow){ ctx.save(); ctx.shadowColor = color; ctx.shadowBlur = glow; ctx.stroke(); ctx.restore(); }
-    else ctx.stroke();
-  }
-  function xyz(p){ return [p.x, p.y, p.z]; }
-  function dot(p, r, color, glow){
-    var s = P(p.x, p.y, p.z);
-    ctx.save(); ctx.fillStyle = color;
-    if(glow){ ctx.shadowColor = color; ctx.shadowBlur = glow; }
-    ctx.beginPath(); ctx.arc(s.x, s.y, Math.max(1.5, r * s.k), 0, 6.284); ctx.fill(); ctx.restore();
-  }
-
-  /* text with a halo in the ground colour, kept inside its viewport */
-  function label(str, x, y, size, color, weight){
-    ctx.font = (weight || '600') + ' ' + size + 'px ' + MONO;
-    ctx.textAlign = 'center';
-    var hw = ctx.measureText(str).width / 2, vp = C.vp;
-    var px = clamp(x, vp.x + hw + 6, vp.x + vp.w - hw - 6);
-    ctx.save(); ctx.lineJoin = 'round'; ctx.miterLimit = 2;
-    ctx.strokeStyle = '#16140f'; ctx.lineWidth = 5; ctx.strokeText(str, px, y); ctx.restore();
-    ctx.fillStyle = color; ctx.fillText(str, px, y);
-  }
-
-  function sheet(p, scale, tilt){
-    var s = P(p.x, p.y, p.z), w = 0.3 * s.k * (scale||1), h = 0.38 * s.k * (scale||1);
-    ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(tilt || 0);
-    ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
-    ctx.fillStyle = '#f1e8d4'; ctx.fillRect(-w/2, -h/2, w, h);
-    ctx.shadowColor = 'transparent';
-    ctx.fillStyle = '#b9ad94';
-    for(var i=0; i<3; i++) ctx.fillRect(-w*0.32, -h*0.28 + i*h*0.2, w*(i === 2 ? 0.4 : 0.64), Math.max(1, h*0.06));
-    ctx.fillStyle = RED; ctx.fillRect(w*0.08, h*0.22, w*0.24, Math.max(1.2, h*0.08));
-    ctx.restore();
-  }
-  function stack(x, y, z, n){
-    for(var i=0; i<n; i++){
-      var j = ((i * 7) % 5 - 2) * 0.018;
-      box(x-0.26+j, x+0.26+j, y + i*SHEET, y + (i+1)*SHEET - 0.006, z-0.19, z+0.19, [226,214,190]);
-    }
-  }
-
-  function person(x, z, color, bob, glow){
-    var f = P(x, 0, z), hd = P(x, 0.66 + (bob||0), z), k = f.k, r = 0.105 * k;
-    ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.35)';
-    ctx.beginPath(); ctx.ellipse(f.x, f.y, 0.24*k, 0.24*k*C.sp*0.6, 0, 0, 6.284); ctx.fill(); ctx.restore();
-    ctx.save();
-    if(glow){ ctx.shadowColor = color; ctx.shadowBlur = glow; }
-    ctx.fillStyle = color;
-    var sh = hd.y + r*1.35, ft = f.y - (bob||0)*k*0.4;
-    ctx.beginPath();
-    ctx.moveTo(hd.x - r*1.45, ft); ctx.lineTo(hd.x - r*1.3, sh + r*0.5);
-    ctx.quadraticCurveTo(hd.x, sh - r*0.5, hd.x + r*1.3, sh + r*0.5);
-    ctx.lineTo(hd.x + r*1.45, ft); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.arc(hd.x, hd.y, r, 0, 6.284); ctx.fill();
-    ctx.restore();
-    return hd;
-  }
-
-  var novaImg = null, novaReady = false;
-  if(window.NOVA_AVATAR){
-    novaImg = new Image();
-    novaImg.onload = function(){ novaReady = true; if(!running) draw(); };
-    novaImg.src = window.NOVA_AVATAR;
-  }
-  function orb(p, pulse, think){
-    var s = P(p.x, p.y, p.z), r = 0.36 * s.k;
-    var fl = P(p.x, 0, p.z);
-    ctx.save(); ctx.fillStyle = 'rgba(224,86,63,0.16)';
-    ctx.beginPath(); ctx.ellipse(fl.x, fl.y, r*1.3, r*1.3*C.sp*0.6, 0, 0, 6.284); ctx.fill(); ctx.restore();
-    ctx.save(); ctx.shadowColor = RED; ctx.shadowBlur = 24 + pulse*18;
-    ctx.fillStyle = '#bb3a2b'; ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, 6.284); ctx.fill(); ctx.restore();
-    if(novaReady){
-      ctx.save(); ctx.beginPath(); ctx.arc(s.x, s.y, r-2.5, 0, 6.284); ctx.clip();
-      ctx.drawImage(novaImg, s.x-(r-2.5), s.y-(r-2.5), (r-2.5)*2, (r-2.5)*2); ctx.restore();
-      ctx.strokeStyle = RED; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(s.x, s.y, r-1.2, 0, 6.284); ctx.stroke();
-    } else {
-      ctx.fillStyle = '#ffece7'; ctx.font = '700 ' + (r*0.8) + 'px ' + MONO;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('N', s.x, s.y); ctx.textBaseline = 'alphabetic';
-    }
-    if(think > 0){
-      var ph = (think * 3) % 1;
-      ctx.strokeStyle = 'rgba(217,164,65,' + (0.7*(1-ph)) + ')'; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.arc(s.x, s.y, r + ph*r*1.4, 0, 6.284); ctx.stroke();
-      var d = r*0.34, dy = s.y - r - d*2.2;
-      ctx.fillStyle = AMBER;
-      ctx.beginPath(); ctx.moveTo(s.x, dy-d); ctx.lineTo(s.x+d, dy); ctx.lineTo(s.x, dy+d); ctx.lineTo(s.x-d, dy); ctx.closePath(); ctx.fill();
-    }
-    return s;
-  }
-
-  /* --- geometry shared by both boards --- */
-  function top(k){ var n = NODES[k]; return {x:n.x, y:SH + 0.02, z:n.z}; }
-  function spot(k){
-    var n = NODES[k], h = NODES.hub;
-    if(k === 'hub') return {x:h.x, y:0.02, z:h.z};
-    var dx = h.x - n.x, dz = h.z - n.z, l = Math.hypot(dx, dz);
-    return {x: n.x + dx/l*0.95, y:0.02, z: n.z + dz/l*0.95};
-  }
-  var HPATH = HLEGS.map(function(L, i){ return curve(spot(L.from), spot(L.to), 0, (i % 2 ? -1 : 1) * (0.55 + 0.3 * (i % 3))); });
-  var ORB = {x:NODES.hub.x, y:ORB_Y, z:NODES.hub.z};
-  var FAN = ['a','b','c'].map(function(k, i){ return curve(ORB, top(k), 0.55, (i - 1) * 0.35); });
-  var NIN = curve(top('inbox'), ORB, 0.6, 0.3);
-  var NOK = curve(ORB, {x:NODES.team.x, y:0.95, z:NODES.team.z}, 0.35, -0.2);
-  var NWR = curve(ORB, top('c'), 0.9, -0.5);
-  var NRE = curve(ORB, top('inbox'), 0.9, 0.5);
-  var OUTP = {x:NODES.out.x, y:0.14, z:NODES.out.z};
-  var NOUT = curve(ORB, OUTP, 0.5, 0.2);
-  var HOUT = curve({x:spot('inbox').x, y:0.9, z:spot('inbox').z}, OUTP, 1.1, -0.4);
-
-  /* --- state of each board at sim minute s --- */
-  function handState(s){
-    var st = {pos: spot('inbox'), walk: -1, u: 0, at: 'inbox', carry: s >= 2 && s < 40.4, done: s >= 40.95 ? 1 : 0, sw: 0, legs: 0};
-    for(var i=0; i<HSW.length; i++) if(s >= HSW[i]) st.sw = i + 1;
-    for(var j=0; j<HLEGS.length; j++){
-      var L = HLEGS[j];
-      if(s >= L.t1){ st.legs = j + 1; st.at = L.to; st.pos = spot(L.to); }
-      else if(s >= L.t0){ st.walk = j; st.u = ease((s - L.t0) / (L.t1 - L.t0)); st.pos = along(HPATH[j], st.u); st.legs = j; st.at = null; break; }
-      else break;
-    }
-    st.fly = s >= 40.4 && s < 40.95 ? (s - 40.4) / 0.55 : -1;
-    st.taken = s >= 2 ? 1 : 0;
-    return st;
-  }
-  function novaState(s){
-    var st = {run: -1, u: 0, done: 0, taken: 0, approvals: 0, rails: clamp((s - HARD) / 1.2, 0, 1), seen: 0};
-    for(var i=0; i<RUNS.length; i++){
-      var R = RUNS[i];
-      if(s >= R.s) st.taken = i + 1;
-      if(s >= R.e) st.done = i + 1;
-      if(s >= R.s + (R.e - R.s) * PH.ok[1]) st.approvals = i + 1;
-      if(s >= R.s && s < R.e){ st.run = i; st.u = (s - R.s) / (R.e - R.s); }
-    }
-    st.seen = st.done;
-    return st;
-  }
-
-  /* --- one board --- */
-  function board(vp, side, t, s){
-    camera(vp, side, t, s);
-    var nova = side === 'nova', accent = nova ? RED : WARM;
-    var H = nova ? null : handState(s), N = nova ? novaState(s) : null;
-    ctx.save();
-    ctx.beginPath(); ctx.rect(vp.x, vp.y, vp.w, vp.h); ctx.clip();
-
-    var bg = ctx.createRadialGradient(C.vx, C.vy, 0, C.vx, C.vy, Math.max(vp.w, vp.h) * 0.75);
-    bg.addColorStop(0, nova ? '#241b15' : '#221e16'); bg.addColorStop(1, '#14120e');
-    ctx.fillStyle = bg; ctx.fillRect(vp.x, vp.y, vp.w, vp.h);
-
-    /* the table the work happens on */
-    var sh = P(0, -1.4, 0);
-    ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.filter = 'blur(14px)';
-    ctx.beginPath(); ctx.ellipse(sh.x, sh.y, 4.4*sh.k, 4.4*sh.k*C.sp*0.55, 0, 0, 6.284); ctx.fill(); ctx.restore();
-    box(-3.7, 3.7, -0.34, 0, -3.5, 3.5, [40,36,28], 'rgba(96,86,66,0.9)');
-    ctx.strokeStyle = 'rgba(70,62,48,0.55)'; ctx.lineWidth = 1;
-    for(var g=-3; g<=3; g++){
-      var a1 = P(g,0.001,-3.5), a2 = P(g,0.001,3.5), b1 = P(-3.7,0.001,g), b2 = P(3.7,0.001,g);
-      ctx.beginPath(); ctx.moveTo(a1.x,a1.y); ctx.lineTo(a2.x,a2.y); ctx.moveTo(b1.x,b1.y); ctx.lineTo(b2.x,b2.y); ctx.stroke();
-    }
-
-    /* the hub pad */
-    var hp = NODES.hub;
-    box(hp.x-0.8, hp.x+0.8, 0, 0.05, hp.z-0.55, hp.z+0.55, [52,45,34], nova ? 'rgba(224,86,63,0.55)' : 'rgba(232,220,192,0.45)');
-
-    /* the person's tracks: every trip stays on the floor */
-    if(!nova){
-      for(var i=0; i<HLEGS.length; i++){
-        if(i < H.legs) stroke(HPATH[i], 0, 1, 'rgba(232,220,192,0.5)', 2.6);
-        else if(i === H.walk) stroke(HPATH[i], 0, H.u, WARM, 2.6, 12);
-      }
-    }
-
-    var active = {};
-    if(!nova){
-      if(H.walk >= 0){ active[HLEGS[H.walk].to] = 1; }
-      else if(H.at && H.at !== 'hub') active[H.at] = 1;
-    } else if(N.run >= 0){
-      var u = N.u;
-      if(inR(u, PH.inn)) active.inbox = 1;
-      if(inR(u, PH.fan)){ active.a = active.b = active.c = 1; }
-      if(inR(u, PH.write)){ active.c = active.inbox = 1; }
-    }
-    var fixedCol = GREEN;
-
-    /* solid things, far to near */
-    var items = [];
-    SYS.forEach(function(k){
-      var n = NODES[k];
-      items.push({d: P(n.x, 0.3, n.z).d, f: function(){
-        var on = active[k], col = nova && N.rails > 0 && on && N.run >= 0 && RUNS[N.run].hard ? fixedCol : accent;
-        box(n.x-HW, n.x+HW, 0, SH, n.z-HD, n.z+HD, on ? [78,66,50] : [60,54,43], on ? col : 'rgba(80,72,56,1)', on);
-        frontIcon(n.icon, n.x, SH/2, n.z+HD+0.001, 0.36, on ? '#f2e9d6' : '#8a8374');
-        if(k === 'inbox') stack(n.x, SH, n.z, QUEUE - (nova ? N.taken : H.taken));
-      }});
-    });
-    var o = NODES.out;
-    items.push({d: P(o.x, 0.1, o.z).d, f: function(){
-      box(o.x-0.48, o.x+0.48, 0, 0.12, o.z-0.36, o.z+0.36, [50,44,33], 'rgba(107,189,116,0.5)');
-      stack(o.x, 0.12, o.z, nova ? N.done : H.done);
-    }});
-    if(nova){
-      var tm = NODES.team;
-      items.push({d: P(tm.x, 0.4, tm.z).d, f: function(){
-        box(tm.x-0.5, tm.x+0.5, 0, 0.05, tm.z-0.4, tm.z+0.4, [52,45,34]);
-        var ok = N.run >= 0 && inR(N.u, PH.ok);
-        person(tm.x, tm.z, ok ? GREEN : '#b8b0a0', 0, ok ? 20 : 0);
-      }});
-    } else {
-      items.push({d: P(H.pos.x, 0.4, H.pos.z).d - 0.01, f: function(){
-        var bob = H.walk >= 0 ? Math.abs(Math.sin(H.u * 18)) * 0.05 : 0;
-        var head = person(H.pos.x, H.pos.z, WARM, bob, 16);
-        if(H.carry) sheet({x:H.pos.x, y:0.66 + bob + 0.34, z:H.pos.z}, 0.8, H.walk >= 0 ? Math.sin(H.u*18)*0.08 : 0);
-        /* working at a system: a slow ring, the minutes going */
-        if(H.walk < 0 && H.carry){
-          var ph = (t * 0.7) % 1, rr = 0.2 * P(H.pos.x, 0.9, H.pos.z).k;
-          ctx.strokeStyle = 'rgba(232,220,192,0.5)'; ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.arc(head.x, head.y - rr*2.6, rr*0.6, -1.57, -1.57 + ph*6.284); ctx.stroke();
-        }
-      }});
-    }
-    items.sort(function(p, q){ return q.d - p.d; });
-    items.forEach(function(it){ it.f(); });
-
-    /* Nova's paths through the air */
-    var orbS = null;
-    if(nova){
-      var R = N.run >= 0 ? RUNS[N.run] : null, uu = N.u;
-      /* ghosts of runs already done: the same path, not a tangle */
-      if(N.done > 0 && N.rails < 1){
-        var ga = 0.2 * (1 - N.rails);
-        FAN.forEach(function(p){ stroke(p, 0, 1, 'rgba(224,86,63,' + ga + ')', 1.6); });
-      }
-      /* the written path: fixed rails that stay */
-      if(N.rails > 0){
-        var ra = 0.55 * N.rails;
-        FAN.concat([NWR, NRE, NIN]).forEach(function(p){ stroke(p, 0, 1, 'rgba(107,189,116,' + ra + ')', 2.4); });
-        stroke(NOK, 0, 1, 'rgba(107,189,116,' + (ra*0.6) + ')', 1.6);
-      }
-      if(R){
-        var col = R.hard ? GREEN : RED;
-        if(inR(uu, PH.inn)){ var v = ease(span(uu, PH.inn)); stroke(NIN, Math.max(0, v - 0.45), v, col, 2.6, 14); }
-        if(inR(uu, PH.fan)){
-          var fu = span(uu, PH.fan), draw = ease(fu / 0.35);
-          FAN.forEach(function(p, i){
-            stroke(p, 0, draw, col, 2.6, 14);
-            if(fu > 0.3){ for(var q=0; q<3; q++){ var pu = 1 - (((fu - 0.3) * 2.2 + q/3 + i*0.11) % 1); dot(along(p, pu), 0.055, '#ffd9cf', 10); } }
-          });
-        }
-        if(inR(uu, PH.ok)){ var ov = ease(span(uu, PH.ok) / 0.4); stroke(NOK, 0, ov, GREEN, 2.4, 14); }
-        if(inR(uu, PH.write)){ var wv = ease(span(uu, PH.write)); stroke(NWR, 0, wv, col, 2.6, 14); stroke(NRE, 0, wv, col, 2.6, 14); }
-      }
-      var think = R && inR(uu, PH.think) ? span(uu, PH.think) : 0;
-      var bobO = reduce ? 0 : Math.sin(t * 1.6) * 0.06;
-      orbS = orb({x:ORB.x, y:ORB.y + bobO, z:ORB.z}, R && inR(uu, PH.fan) ? (span(uu, PH.fan) * 2) % 1 : 0, think);
-      /* the invoice in hand */
-      if(R){
-        if(inR(uu, PH.inn)) sheet(along(NIN, ease(span(uu, PH.inn))), 0.8, 0.1);
-        else if(inR(uu, PH.out)) sheet(along(NOUT, ease(span(uu, PH.out))), 0.8, -0.1);
-        else sheet({x:ORB.x + 0.5, y:ORB.y + 0.25 + bobO, z:ORB.z}, 0.7, 0.14);
-      }
-    } else if(H.fly >= 0){
-      sheet(along(HOUT, ease(H.fly)), 0.8, 0.1);
-    }
-
-    /* every word, drawn last so no line crosses it */
-    var fs = clamp(C.F / 60, 9, 12), fs2 = Math.max(8.5, fs - 1.6);
-    SYS.forEach(function(k){
-      var n = NODES[k], lp = P(n.x, SH, n.z - HD), on = active[k];
-      label(C.tight ? n.short : n.label, lp.x, lp.y - 10, fs, on ? '#f2e9d6' : '#a8a193');
-    });
-    var hl = P(hp.x, 0, hp.z + 0.62);
-    if(nova){
-      label('Nova', hl.x, hl.y + fs + 4, fs, RED);
-      var tl = P(NODES.team.x, 0, NODES.team.z + 0.45), okNow = N.run >= 0 && inR(N.u, PH.ok);
-      label(okNow ? 'Approved' : 'Your team', tl.x, tl.y + fs + 4, fs, okNow ? GREEN : '#a8a193');
-      if(orbS && N.run >= 0 && inR(N.u, PH.think)) label('judgment', orbS.x, orbS.y - orbS.k*0.36 - fs*2.4, fs2, AMBER, '500');
-    } else {
-      label('Your desk', hl.x, hl.y + fs + 4, fs, '#a8a193');
-      if(!C.tight) label('Slack / Teams', hl.x, hl.y + fs*2 + 7, fs2, '#8d877a', '400');
-      if(H.sw > 0 && H.done === 0){
-        var hh = P(H.pos.x, 0.5, H.pos.z);
-        ctx.textAlign = 'left'; ctx.font = '500 ' + fs2 + 'px ' + MONO;
-        var sw = 'switch ' + H.sw + '/9', sx = hh.x + 0.26 * hh.k;
-        ctx.save(); ctx.lineJoin = 'round'; ctx.strokeStyle = '#16140f'; ctx.lineWidth = 5; ctx.strokeText(sw, sx, hh.y); ctx.restore();
-        ctx.fillStyle = WARM; ctx.fillText(sw, sx, hh.y);
-      }
-    }
-    var ol = P(o.x, 0, o.z + 0.45), dn = nova ? N.done : H.done;
-    label('Done: ' + dn, ol.x, ol.y + fs + 4, fs, dn ? GREEN : '#8d877a');
-
-    /* which board is which */
-    ctx.textAlign = 'left';
-    ctx.font = '600 ' + Math.max(10, fs) + 'px ' + MONO;
-    ctx.fillStyle = accent;
-    ctx.fillText(nova ? 'With Nova' : 'By hand', vp.x + 16, vp.y + 24);
-    ctx.font = '400 ' + fs2 + 'px ' + MONO; ctx.fillStyle = '#8d877a';
-    if(!C.tight) ctx.fillText(nova ? 'Nova carries it, a person approves' : 'One person carries it', vp.x + 16, vp.y + 24 + fs2 + 6);
-
-    if(nova) recipeCard(vp, N, s);
-    ctx.restore();
-  }
-
-  /* the path Nova wrote down, legible to anyone */
-  function recipeCard(vp, N, s){
-    var a = ease((s - HARD + 0.3) / 1.4);
-    if(a <= 0) return;
-    var cur = -1, R = N.run >= 0 ? RUNS[N.run] : null;
-    if(R && R.hard){
-      var u = N.u;
-      cur = inR(u, PH.fan) ? Math.min(2, Math.floor(span(u, PH.fan) * 3)) : inR(u, PH.think) ? 3 : inR(u, PH.ok) ? 4 : (inR(u, PH.write) || inR(u, PH.out)) ? 5 : -1;
-    }
-    var tight = vp.w < 440, fs = tight ? 9.5 : 10.5, row = tight ? 14 : 17;
-    var w = tight ? 200 : 290, h = tight ? 44 : 34 + STEPS.length * row;
-    var x = vp.x + vp.w - w - 14, y = vp.y + 14 + (1 - a) * 12;
-    ctx.save(); ctx.globalAlpha = a;
-    ctx.fillStyle = 'rgba(18,16,12,0.92)'; ctx.strokeStyle = 'rgba(107,189,116,0.55)'; ctx.lineWidth = 1;
-    ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x, y, w, h, 7); else ctx.rect(x, y, w, h);
-    ctx.fill(); ctx.stroke();
-    ctx.textAlign = 'left'; ctx.font = '600 ' + fs + 'px ' + MONO; ctx.fillStyle = GREEN;
-    ctx.fillText('Recipe: invoice exceptions', x + 10, y + 17, w - 20);
-    if(tight){
-      ctx.font = '400 ' + fs + 'px ' + MONO; ctx.fillStyle = '#a8a193';
-      ctx.fillText('4 fixed steps, 1 judgment, 1 approval', x + 10, y + 33, w - 20);
-    } else {
-      for(var i=0; i<STEPS.length; i++){
-        var yy = y + 36 + i * row, on = i === cur, kind = STEPS[i][1];
-        var kc = kind === 'model' ? AMBER : kind === 'human' ? RED : GREEN;
-        if(on){ ctx.fillStyle = 'rgba(232,220,192,0.08)'; ctx.fillRect(x + 4, yy - row + 5, w - 8, row); }
-        ctx.font = '400 ' + fs + 'px ' + MONO;
-        ctx.fillStyle = on ? '#f2e9d6' : '#8d877a';
-        ctx.fillText((i+1) + '  ' + STEPS[i][0], x + 10, yy);
-        ctx.textAlign = 'right'; ctx.fillStyle = kc; ctx.fillText(kind === 'model' ? 'judgment' : kind === 'human' ? 'a person' : 'same every time', x + w - 10, yy); ctx.textAlign = 'left';
-      }
-    }
-    ctx.restore();
-  }
-
-  /* --- frame --- */
-  var W = 0, Hh = 0, dpr = 1, stacked = false;
-  function resize(){
-    W = Math.round(cv.clientWidth);
-    stacked = W < 620;
-    cv.style.height = (stacked ? Math.round(clamp(W * 1.3, 450, 640)) : Math.round(clamp(W * 0.42, 380, 470))) + 'px';
-    Hh = Math.round(cv.getBoundingClientRect().height);
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = W * dpr; cv.height = Hh * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  var T = 0, running = false, visible = false, raf = 0, last = 0, userPaused = !!reduce, capI = -1;
-  function draw(){
-    var t = Math.min(T, END), s = simAt(t);
-    var vA, vB;
-    if(stacked){ vA = {x:0, y:0, w:W, h:Hh/2}; vB = {x:0, y:Hh/2, w:W, h:Hh/2}; }
-    else { vA = {x:0, y:0, w:W/2, h:Hh}; vB = {x:W/2, y:0, w:W/2, h:Hh}; }
-    board(vA, 'hand', T, s);
-    board(vB, 'nova', T, s);
-    ctx.fillStyle = '#2b261d';
-    if(stacked) ctx.fillRect(0, Hh/2 - 0.5, W, 1); else ctx.fillRect(W/2 - 0.5, 0, 1, Hh);
-    /* the loop fades through the ground colour */
-    if(T > LOOP - 1.2){ ctx.fillStyle = 'rgba(22,20,15,' + clamp((T - (LOOP - 1.2)) / 1, 0, 1) + ')'; ctx.fillRect(0, 0, W, Hh); }
-    else if(T < 0.8 && !reduce){ ctx.fillStyle = 'rgba(22,20,15,' + (1 - T/0.8) + ')'; ctx.fillRect(0, 0, W, Hh); }
-    ui(t, s);
-  }
-
-  function ui(t, s){
-    var ci = 0;
-    for(var i=0; i<CAPS.length; i++) if(t >= CAPS[i][0]) ci = i;
-    if(ci !== capI){ capI = ci; narrEl.innerHTML = CAPS[ci][1]; }
-    var m = Math.floor(s + 1e-6);
-    clockEl.textContent = '09:' + (m < 10 ? '0' : '') + m;
-    var pc = (clamp(t / END, 0, 1) * 100).toFixed(2) + '%';
-    progEl.style.width = pc; knobEl.style.left = pc;
-    scrubEl.setAttribute('aria-valuenow', m); scrubEl.setAttribute('aria-valuetext', clockEl.textContent);
-    var H = handState(s), N = novaState(s);
-    handV.textContent = H.done;
-    handC.textContent = H.done ? '9 switches, 39 min' : (H.sw ? 'on switch ' + H.sw + ' of 9' : 'just arrived');
-    novaV.textContent = N.done;
-    novaC.textContent = N.approvals + (N.approvals === 1 ? ' approval' : ' approvals') + ' by a person';
-    chaps.forEach(function(c, j){
-      var a = CHAPS[j], b = CHAPS[j+1], f = clamp((t - a) / (b - a), 0, 1);
-      c.classList.toggle('on', t >= a && (t < b || j === chaps.length - 1));
-      c.classList.toggle('done', f >= 1 && j < chaps.length - 1);
-      var bar = c.querySelector('i'); if(bar) bar.style.width = (f * 100).toFixed(1) + '%';
-    });
-  }
-
-  function frame(ts){
-    if(!running) return;
-    var dt = last ? Math.min(0.1, (ts - last) / 1000) : 0; last = ts;
-    if(!dragging) T += dt;
-    if(T >= LOOP) T = 0;
-    draw();
-    raf = requestAnimationFrame(frame);
-  }
-  /* Reduced motion only stops autoplay: it starts paused on the finished
-     board, and Play, Replay or a chapter still run the film on request. */
-  function start(){ if(running || userPaused) return; running = true; last = 0; raf = requestAnimationFrame(frame); }
-  function stop(){ running = false; cancelAnimationFrame(raf); }
-  var poster = true;
-  function syncPause(){ pauseEl.textContent = userPaused ? (poster ? '▶ Watch the morning, 50 s' : '▶ Play') : '❚❚ Pause'; pauseEl.classList.toggle('lead', userPaused && poster); replayEl.hidden = userPaused && poster; pauseEl.setAttribute('aria-pressed', userPaused ? 'true' : 'false'); }
-
-  replayEl.addEventListener('click', function(){ poster = false; T = 0; userPaused = false; syncPause(); stop(); start(); });
-  pauseEl.addEventListener('click', function(){
-    poster = false; userPaused = !userPaused; syncPause();
-    if(userPaused){ stop(); return; }
-    if(T >= END) T = 0;
-    start();
-  });
-  window.addEventListener('resize', function(){ resize(); draw(); });
-
-  /* --- seeking: the bar and the chapters both move the one clock --- */
-  var dragging = false;
-  function hhmm(t){ var m = Math.floor(simAt(t) + 1e-6); return '09:' + (m < 10 ? '0' : '') + m; }
-  function seek(t){
-    T = clamp(t, 0, END);
-    last = 0;
-    draw();
-  }
-  function tAt(e){
-    var r = scrubEl.getBoundingClientRect();
-    return clamp((e.clientX - r.left) / r.width, 0, 1) * END;
-  }
-  function tipAt(t){
-    tipEl.textContent = hhmm(t);
-    var r = scrubEl.getBoundingClientRect(), half = tipEl.offsetWidth / 2, x = t / END * r.width;
-    tipEl.style.left = clamp(x, half, r.width - half) + 'px';
-  }
-  scrubEl.addEventListener('pointerdown', function(e){
-    dragging = true; scrubEl.classList.add('drag');
-    try { scrubEl.setPointerCapture(e.pointerId); } catch(err){}
-    var t = tAt(e); tipAt(t); seek(t);
-    e.preventDefault(); scrubEl.focus({preventScroll: true});
-  });
-  scrubEl.addEventListener('pointermove', function(e){
-    var t = tAt(e); tipAt(t);
-    if(dragging) seek(t);
-  });
-  function endDrag(){ if(!dragging) return; dragging = false; scrubEl.classList.remove('drag'); last = 0; }
-  scrubEl.addEventListener('pointerup', endDrag);
-  scrubEl.addEventListener('pointercancel', endDrag);
-  scrubEl.addEventListener('keydown', function(e){
-    var t = Math.min(T, END), j = 0, k = e.key;
-    for(var i=0; i<CHAPS.length - 1; i++) if(t >= CHAPS[i] - 0.01) j = i;
-    if(k === 'ArrowRight' || k === 'ArrowUp') seek(t + 2.5);
-    else if(k === 'ArrowLeft' || k === 'ArrowDown') seek(t - 2.5);
-    else if(k === 'PageDown') seek(CHAPS[Math.min(j + 1, CHAPS.length - 1)]);
-    else if(k === 'PageUp') seek(t - CHAPS[j] > 1.5 ? CHAPS[j] : CHAPS[Math.max(0, j - 1)]);
-    else if(k === 'Home') seek(0);
-    else if(k === 'End') seek(END);
-    else if(k === ' ' || k === 'k'){ pauseEl.click(); }
-    else return;
-    e.preventDefault();
-  });
-  chaps.forEach(function(c, j){
-    c.addEventListener('click', function(){ poster = false; seek(CHAPS[j]); userPaused = false; syncPause(); start(); });
-  });
-
-  cv.setAttribute('aria-label', CAPS.map(function(c){ return c[1].replace(/<[^>]+>/g, ''); }).join(' '));
-  resize(); T = END; userPaused = true; syncPause();
-  draw();
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        visible = e.isIntersecting;
-        if(visible) start(); else stop();
-      });
-    }, {threshold: 0.3}).observe(cv);
-  } else { visible = true; start(); }
-})();
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) press(e.target); else reset(e.target); }); },{threshold:1});
+    cards.forEach(function(c){ io.observe(c); });
+  })();
+</script>
+<script>
+  // the embedded demo tells us its height, so the frame never scrolls or leaves a gap
+  (function(){
+    var f=document.getElementById('demoFrame'); if(!f) return;
+    window.addEventListener('message',function(e){ if(e.source===f.contentWindow&&e.data&&e.data.novaDemoHeight) f.style.height=e.data.novaDemoHeight+'px'; });
+  })();
+</script>
+<script>
+  // the job in the heading changes every 2.8 s while on screen; hover or focus pauses it; it stops on the first job after three loops
+  (function(){
+    var rot=document.getElementById('jlRot'); if(!rot) return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ps=[].slice.call(rot.querySelectorAll('.jl-p')), i=0, shown=0, t=null, vis=false, held=false, MAX=ps.length*3;
+    function stop(){ clearInterval(t); t=null; }
+    function next(){ ps[i].classList.remove('on'); i=(i+1)%ps.length; ps[i].classList.add('on'); shown++; if(shown>=MAX) stop(); }
+    function sync(){ var run=vis&&!held&&shown<MAX; if(run&&!t) t=setInterval(next,2800); if(!run) stop(); }
+    var h=document.getElementById('jobline');
+    h.addEventListener('mouseenter',function(){ held=true; sync(); }); h.addEventListener('mouseleave',function(){ held=false; sync(); });
+    new IntersectionObserver(function(es){ vis=es[0].isIntersecting; sync(); }).observe(h);
+  })();
 </script>
 </body>
 </html>
