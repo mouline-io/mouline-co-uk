@@ -1021,6 +1021,16 @@ h3{font-weight:600;letter-spacing:-0.01em}
 .ft-muses2{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
 @media(min-width:980px){.ft-muses2{display:contents}#ft-muses .ft-slack{justify-self:end;width:100%;max-width:460px}}
 .ft-muses2 .ft-slack{margin-top:0}
+.ft-how{margin-top:72px}
+.ft-how>p{font-size:17px;line-height:1.55;color:var(--ink-soft);margin:12px 0 0;max-width:62ch;text-wrap:pretty}
+.how-cards{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:860px){.how-cards{grid-template-columns:1fr 1fr}}
+.how-cards>li{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px 22px}
+.how-cards h4{font-size:18px;line-height:1.3;margin:0 0 4px}
+.how-when{font-family:var(--mono);font-size:13px;color:var(--ink-faint);margin:0 0 12px}
+.how-cards dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:16px;line-height:1.5}
+.how-cards dt{font-weight:600;color:var(--ink)}
+.how-cards dd{margin:0;color:var(--ink-soft)}
 .ft-also{margin-top:64px}
 .ft-also h3{font-family:var(--sans);font-size:22px;line-height:1.25;font-weight:700;margin:0 0 14px}
 .ft-also ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px 48px}
@@ -1186,6 +1196,21 @@ h3{font-weight:600;letter-spacing:-0.01em}
         <figure class="shot ft-strip ft-runs"><picture><source media="(max-width: 700px)" srcset="img/features/muses-runs-phone.jpg?v=1" width="1010" height="918"><img src="img/features/muses-runs.jpg?v=2" width="2296" height="918" loading="lazy" alt="The runs page of Nova's dashboard: Friday payroll, Crew availability, Job pricing and Sync watch, each with who started it, how long it took and what it cost. Sync watch failed because Google Calendar answered 503 twice."></picture></figure>
       </div>
     </article>
+
+    <div class="ft-how" id="how-muses">
+      <h3>How a muse does the job</h3>
+      <p>The first time, she works the job out with you in a thread. The steps you settle on become the muse's recipe: a list you can read, change and roll back. After that each run follows the recipe step by step instead of improvising, and the broker that holds the keys to your tools can run in your own network.</p>
+      <ol class="how-cards">
+        <li><h4>💰 Friday payroll</h4><p class="how-when">Fridays at 4 PM · #crew</p>
+          <dl><dt>Reads</dt><dd>This week's timesheets in Google Sheets</dd><dt>Does</dt><dd>Adds up each person's hours and fills in their row of the payroll sheet</dd><dt>Hands back</dt><dd>The filled-in sheet, with anyone who sent no timesheet left empty and named in Slack</dd></dl></li>
+        <li><h4>📐 Job pricing</h4><p class="how-when">When a blueprint lands in the Bids folder</p>
+          <dl><dt>Reads</dt><dd>The blueprint PDF and your rate card</dd><dt>Does</dt><dd>Takes off the quantities, prices each line from the rate card and flags anything the card doesn't cover</dd><dt>Hands back</dt><dd>A draft quote in Google Docs. Nothing goes to the customer until you send it</dd></dl></li>
+        <li><h4>📅 Crew availability</h4><p class="how-when">Thursdays at 10 AM · direct messages</p>
+          <dl><dt>Reads</dt><dd>Next week's jobs and the crew list</dd><dt>Does</dt><dd>Asks each person which days they can work and chases whoever hasn't answered</dd><dt>Hands back</dt><dd>Next week's rota sheet, with the gaps marked</dd></dl></li>
+        <li><h4>🔁 Sync watch</h4><p class="how-when">Every morning · #ops</p>
+          <dl><dt>Reads</dt><dd>Last night's sync log and the calendars it writes to</dd><dt>Does</dt><dd>Finds the step that failed and why, for example Google Calendar answering 503 twice</dd><dt>Hands back</dt><dd>What broke and what to do about it, in the thread</dd></dl></li>
+      </ol>
+    </div>
 
     <div class="ft-grid">
       <article class="ft">
