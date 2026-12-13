@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-26MXN99LBQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-26MXN99LBQ');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools for Nova and Muses | Mouline</title>
+<meta name="description" content="See how Mouline builds tools in Forge for your team, Nova and Muses. Watch GTM run an outreach campaign and try the lead review yourself.">
+<link rel="canonical" href="https://mouline.co.uk/tools/">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Watch a campaign from setup to first reply. Try the app, ask Nova or preview a scheduled Muse briefing.">
+<meta property="og:image:alt" content="A red GTM cartridge made in Forge, above a console with keys for App, Nova and Muses.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Tools for Nova and Muses">
+<meta property="og:url" content="https://mouline.co.uk/tools/">
+<meta property="og:image" content="https://mouline.co.uk/tools/preview.png">
+<link rel="icon" href="../logo-mark-128.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@400;500&family=Lato:wght@400;700;900&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --paper:#f6f2e9;
+  --card:#fffdf7;
+  --ink:#1c1a16;
+  --soft:#534e44;
+  --line:#d9d3c5;
+  --red:#c73922;
+  --heat:#ec4021;
+  --sans:'Libre Franklin',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.04;text-wrap:balance}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{padding:0;cursor:pointer;color:inherit;border:0;background:none}
+:focus-visible{outline:3px solid #c34329;outline-offset:5px}
+.wrap{width:min(88%,1260px);margin:auto}
+.sitenav{background:#f6f2e9f2;backdrop-filter:blur(16px);position:sticky;top:0;z-index:8;border-bottom:1px solid var(--line)}
+.sitenav .wrap,.brand,.nav-links,.primary,.text-link,.actions,.eyeline,.sound,.legend{display:flex;align-items:center}
+.sitenav .wrap{height:74px;gap:40px}
+.brand{font:600 27px/1 'Fraunces',Georgia,serif;gap:10px;letter-spacing:-.04em}
+.brand .mark{width:33px}
+.nav-links{margin-left:auto;gap:34px;font-size:15px;font-weight:500}
+.nav-links a:hover,.text-link:hover,.sitefoot li a:hover{color:var(--red)}
+.nav-links [aria-current]{font-weight:700;position:relative}
+.nav-links [aria-current]:after{content:"";position:absolute;height:2px;bottom:-6px;background:var(--heat);left:0;right:0}
+.nav-links .login{border-left:1px solid var(--line);padding-left:30px}
+.nav-toggle{display:none}
+.nav-cta,.primary{display:inline-flex;align-items:center;gap:12px;font-weight:600;border-radius:9px;background:var(--ink);color:white;transition:transform .2s,background .2s}
+.nav-cta{padding:7px 16px 7px 7px;font-size:14px;gap:10px}
+.nav-cta .sl{width:28px;height:28px;border-radius:5px;background:white;display:grid;place-items:center}
+.sl svg{width:17px}
+.primary{padding:16px 25px;min-height:56px;justify-content:center}
+.primary:hover,.nav-cta:hover{background:#36332c;transform:translateY(-2px)}
+.primary:active{transform:scale(.97)}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#9d958470 .8px,transparent 1px);background-size:20px 20px;mask-image:radial-gradient(ellipse 47% 75% at 79% 41%,black,transparent)}
+.stage{display:grid;grid-template-columns:46% 54%;align-items:center;padding:clamp(36px,4vw,68px) 0 clamp(46px,5vw,88px)}
+.intro{position:relative;z-index:2;padding-bottom:14px;pointer-events:none}
+.intro>*{pointer-events:auto;width:fit-content}
+.eyeline{font:500 12px/1.4 var(--mono);letter-spacing:.105em;text-transform:uppercase;gap:13px}
+.bars{display:inline-block;width:35px;height:17px;transform:skew(-18deg);background:repeating-linear-gradient(90deg,var(--heat) 0 5px,transparent 5px 8px);margin-left:3px}
+h1{font-size:clamp(56px,5.8vw,84px);line-height:.99;font-weight:800;letter-spacing:-.033em;word-spacing:.02em;margin:29px 0 27px}
+h1 span{color:var(--heat)}
+.intro p,.lead{font-size:clamp(18px,1.46vw,21px);letter-spacing:-.013em;line-height:1.53;color:var(--soft);max-width:39ch;text-wrap:pretty}
+.actions{gap:28px;margin-top:36px}
+.text-link{gap:9px;font-size:15px;font-weight:600}
+.text-link span{font:21px/1 var(--sans)}
+.console{position:relative;width:112%;margin-left:-5%;isolation:isolate}
+.device{position:relative;aspect-ratio:1000/820;user-select:none;-webkit-user-select:none}
+.device img,.slot,.screen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flex-cord{position:absolute;top:62.1%;left:99.35%;width:65vw;height:3.31%;transform-origin:0 50%;transform:rotate(-23deg);background:linear-gradient(#ea5a46,#fa7462 14%,#ef5438 30%,#de3406 49%,#c62502 66%,#d24629 90%,#d67a66);border-radius:0}
+.slot{clip-path:polygon(0 -10%,100% -10%,100% 64.85%,0 39.2%)}
+.module,.cartridge{translate:0 -2.1cqw;transition:translate .66s cubic-bezier(.22,1.25,.45,1)}
+.console.loaded :is(.module,.cartridge){translate:0 11.6cqw;transition-timing-function:cubic-bezier(.52,0,.37,1.06);transition-duration:.45s}
+.console{container-type:inline-size}
+.module{transition-property:translate,transform}
+.zone{position:absolute;-webkit-tap-highlight-color:transparent;border-radius:12%;cursor:pointer}
+.cartridge{left:32%;top:6%;width:37%;height:39%;transform:skewY(11.87deg);transform-origin:0 0}
+.key{left:35.7%;top:51.9%;width:10.3%;height:6.6%;transform:matrix(1,.21,-.94,1,0,0);border-radius:13%}
+.key:hover{background:#fff3}
+.key:active{background:#42240d24}
+.muse-key{left:46.45%;top:54.7%}
+.dial{left:58%;top:55.6%;width:10%;height:10%;border-radius:50%}
+.dial:hover{box-shadow:0 0 0 2px #fffa}
+.lamp{fill:none;stroke:transparent;stroke-width:3.6;stroke-linecap:round}
+[data-mode=nova] .nova-led,[data-mode=muse] .muse-led{stroke:#ff4612;filter:drop-shadow(0 0 4px #ff4600)}
+.legend{justify-content:space-between;gap:10px;margin:-4.4% 11% 0 13.8%;font-size:14px;font-weight:500;color:#615d55;position:relative}
+.sound{gap:7px;white-space:nowrap;min-height:38px}
+.sound:hover{color:var(--red)}
+.sound[aria-pressed=false] .on,.sound[aria-pressed=true] .off{display:none}
+#instruction{display:flex;align-items:center;gap:9px}
+#instruction:before{content:"";width:7px;height:7px;flex:none;background:var(--heat);border-radius:50%}
+/* GTM run */
+.example{background:#eee9dd;border-top:1px solid var(--line);overflow:hidden}
+.example-grid,.build-grid{display:grid;grid-template-columns:42% 52%;gap:6%;align-items:center;padding-block:clamp(80px,8vw,140px)}
+h2{font-size:clamp(40px,4.28vw,62px);letter-spacing:-.035em;font-weight:800;line-height:1.02}
+.eyeline+h2{margin:23px 0}
+.lead{font-size:clamp(17px,1.42vw,20px)}
+.choices{margin-top:34px;border-top:1px solid #cbc4b5;max-width:440px}
+.choices button{display:flex;align-items:center;gap:18px;text-align:left;padding:18px 4px;width:100%;border-bottom:1px solid #cbc4b5}
+.choices button:hover,.choices button[aria-pressed=true]{color:var(--red)}
+.choices svg{width:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.choices b{font-size:19px;letter-spacing:-.02em}
+.choices small{display:block;color:var(--soft);font-size:15px}
+.choices i{width:20px;height:20px;border-radius:50%;border:1px solid #aaa499;margin-left:auto}
+.choices [aria-pressed=true] i{background:var(--heat);box-shadow:inset 0 0 0 4px #eee9dd;border-color:var(--red)}
+.example-view{position:relative;isolation:isolate}
+/* Exploded model */
+.forge{color:var(--paper);background:radial-gradient(ellipse at 25% 50%,#352d27,transparent 53%),#171615;overflow:hidden}
+.build-grid{grid-template-columns:54% 40%}
+.build-copy{grid-column:2;grid-row:1}
+.forge .lead{color:#d3cec3;margin-bottom:16px}
+.forge .text-link{display:inline-flex;margin-top:15px;border-bottom:1px solid #ff6c4c;padding-bottom:5px}
+.forge .text-link:hover{color:#ff9479}
+.explorer{--apart:1}
+.model{aspect-ratio:1000/820;position:relative;width:118%;margin:-7% -8% -4%;pointer-events:none}
+.model img{width:100%;position:absolute;inset:0;will-change:transform}
+.rear{transform:translate(calc((var(--apart) - 1)*20.3%),calc((1 - var(--apart))*6.05%))}
+.front{transform:translate(calc((1 - var(--apart))*19.2%),calc((var(--apart) - 1)*5.5%))}
+.screws{transform:translate(calc((1 - var(--apart))*24.2%),calc((var(--apart) - 1)*7.7%));opacity:clamp(0,calc(var(--apart)*4),1)}
+.slider{display:flex;gap:18px;font:12px var(--mono);align-items:center;width:min(100%,400px);margin:auto;color:#ede6d6}
+.slider input{width:100%;min-width:0;appearance:none;background:transparent;height:42px;cursor:ew-resize;margin:0}
+.slider input::-webkit-slider-runnable-track{height:2px;background:#908778}
+.slider input::-webkit-slider-thumb{appearance:none;width:22px;height:22px;background:var(--heat);border:4px solid #ffdcca;border-radius:50%;margin-top:-10px}
+.slider input::-moz-range-track{height:2px;background:#908778}
+.slider input::-moz-range-thumb{width:16px;height:16px;background:var(--heat);border:4px solid #ffdcca;border-radius:50%}
+.sitefoot{padding:56px 0 46px}
+.sitefoot .wrap{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:32px}
+.sitefoot .brand{font-size:22px}
+.sitefoot .brand small{font:600 13px var(--sans);color:#655e50}
+.sitefoot p,.sitefoot li{color:var(--soft);font-size:14px;margin:8px 0}
+.sitefoot h4{font-size:14px;margin:0 0 14px}
+.sitefoot ul{margin:0;padding:0;list-style:none}
+/* Responsive layout */
+@media(max-width:1120px){
+  .wrap{width:91%}
+  .stage{grid-template-columns:48% 52%}
+  .console{width:119%;margin-left:-9%}
+  .intro p{max-width:35ch}
+  .legend{font-size:12px}
+  .sitenav .wrap,.nav-links{gap:24px}
+  .example-grid{grid-template-columns:41% 54%;gap:5%}
+  .queue{gap:5px}
+  .queue div{padding:10px 6px;font-size:11px}
+  .gtm-home{width:97%}
+  .sitefoot .wrap{grid-template-columns:repeat(4,1fr)}
+  .sitefoot .about{grid-column:1/-1}
+}
+@media(max-width:920px){
+  .intro p{font-size:17px;max-width:32ch}
+  h1{font-size:5.9vw}
+  .intro .actions{gap:18px}
+  .primary{font-size:15px;padding:13px 18px}
+  .legend{margin-inline:10% 13%;font-size:11px}
+  .nav-links{display:none}
+  .nav-cta{margin-left:auto}
+  .nav-toggle{display:grid;place-items:center;width:40px;height:44px}
+  .nav-toggle svg{width:24px}
+  .nav-toggle .x,.open .nav-toggle .hamburger{display:none}
+  .open .nav-toggle .x{display:block}
+  .open .nav-links{display:grid;gap:0;position:absolute;top:100%;background:var(--paper);left:0;right:0;padding:12px 5%;border-bottom:1px solid var(--line)}
+  .nav-links a{padding:12px 0}
+  .nav-links .login{padding-left:0;border:0}
+  .nav-links [aria-current]:after{display:none}
+  .gtm-home{width:100%;transform:rotate(-1deg)}
+  .gtm-home figcaption{font-size:12px;gap:9px}
+  .slack{width:95%}
+  .queue{grid-template-columns:repeat(2,1fr)}
+  .queue div{padding:7px 10px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
+  .queue b{font-size:19px;margin:0}
+  .build-grid{grid-template-columns:50% 46%;gap:4%}
+}
+@media(max-width:760px){
+  .wrap{width:min(89%,550px)}
+  .sitenav .wrap{height:62px;gap:9px}
+  .brand{font-size:23px;gap:7px}
+  .brand .mark{width:28px}
+  .nav-cta{font-size:12px;padding:5px 10px 5px 5px;gap:6px}
+  .nav-cta .sl{width:24px;height:24px}
+  .nav-toggle{margin-right:-8px}
+  .stage,.example-grid,.build-grid{grid-template-columns:100%}
+  .stage{padding:42px 0 30px;gap:18px}
+  .eyeline{font-size:11px}
+  h1{font-size:clamp(40px,12vw,70px);margin:18px 0}
+  .intro p{max-width:41ch;font-size:clamp(16px,4vw,19px)}
+  .intro .actions{margin-top:24px;gap:22px}
+  .intro{padding:0}
+  .primary{min-height:50px}
+  .text-link{font-size:14px}
+  .hero:before{mask-image:radial-gradient(ellipse 65% 38% at 60% 75%,black,transparent)}
+  .console{width:122%;margin-left:-10.4%}
+  .legend{margin:-2% 13% 0 9%;font-size:12px}
+  .key::after{content:"";position:absolute;inset:-23% -7%}
+  .dial::after{content:"";position:absolute;inset:-7%}
+  .flex-cord{width:40vw}
+  .example-grid,.build-grid{gap:30px;padding-block:64px}
+  .build-copy{grid-column:auto;grid-row:auto}
+  .example-view{padding-top:5px}
+  .gtm-home{width:96%}
+  .choices{max-width:none}
+  .choices button{padding:12px 0}
+  .example .lead,.build-copy .lead{font-size:16px}
+  .example h2,.forge h2{font-size:clamp(32px,9.4vw,48px)}
+  .slack{width:94%;min-width:0;font-size:15px}
+  .message{grid-template-columns:30px 1fr;gap:9px;padding-inline:12px}
+  .avatar{width:30px;height:30px}
+  .channel{padding:11px 14px}
+  .gtm-home figcaption{font-size:0;gap:0}
+  .gtm-home figcaption span{font-size:12px}
+  .sitefoot .wrap{grid-template-columns:1fr 1fr;gap:22px 10px}
+  .sitefoot li{overflow-wrap:anywhere}
+}
+@media(max-width:390px){
+  .nav-cta{display:none}
+  .nav-toggle{margin-left:auto}
+  .intro .actions{gap:14px}
+  .primary{font-size:14px;padding:11px 13px;gap:7px}
+  .text-link{font-size:13px;gap:4px}
+  .legend{font-size:11px}
+  .queue div{font-size:11px}
+  .gtm-title{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+#matrix{fill:#ff8a45;filter:drop-shadow(0 0 4px #ff4a0a90)}
+.bar{transform-box:fill-box;transform-origin:center;animation:pulse 1s ease-in-out alternate infinite}
+@keyframes pulse{0%,100%{transform:scaleY(.86)}35%{transform:scaleY(.38)}70%{transform:scaleY(1.03)}}
+@media(prefers-reduced-motion:no-preference){
+  .console:not(.loaded) .module{animation:float 4.5s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-1.1%)}}
+}
+@media(prefers-reduced-motion:reduce){.bar{animation:none}}
+.volume path{transition:transform .35s ease}
+.audible .volume path{transform:rotate(112deg)}
+.choices{scroll-margin-top:16px}
+.key:hover{box-shadow:0 0 15px 4px #ff773b4d;outline:1px solid #ff683963}
+.key:active{background:#4c230926}
+.console:not(.loaded):has(.cartridge:hover) .module{translate:0 -3cqw}
+@media(min-width:761px) and (max-height:790px){
+  .stage{padding-block:25px}
+  .legend{margin-top:-6%}
+}
+@media(min-width:761px) and (max-width:980px){
+  .example h2{font-size:3.88vw}
+}
+@media(max-width:760px){
+  .choices{scroll-margin-top:8px}
+  .legend{font-size:12px}
+}
+@media(max-width:365px){
+  .legend{font-size:11px}
+  .intro .actions{gap:11px}
+  .primary{padding-inline:10px}
+}
+.app-key{left:24.95%;top:49.15%}
+[data-mode=app] .app-led{stroke:#fff4aa;filter:drop-shadow(0 0 3px orange)}
+.desk{min-width:0}
+.num,.demo-label,.chrome small{font:500 12px var(--mono)}
+.demo-label,.chrome,.batch,.candidate{display:flex;align-items:center;gap:15px}
+.demo-label,.batch{justify-content:space-between}
+.demo-label{margin-bottom:14px;color:var(--soft)}
+.demo-label button{white-space:nowrap}
+#output{background:#fffdf8;box-shadow:0 15px 38px #36281016;border:1px solid #18140d24;overflow:hidden;border-radius:15px}
+.chrome{padding:14px 6%;color:#bcb2aa;background:#161511;font-size:13px}
+.chrome b{color:white;margin-right:auto;font-size:16px}
+.chrome span:first-of-type{border-bottom:2px solid var(--heat);color:white}
+.batch{padding:5% 6% 2%;font-size:21px}
+.batch span{font-size:13px;color:var(--red);font-weight:600}
+.source,.candidate{margin:0 6%}
+.source{font-size:14px;border-radius:8px;padding:14px 18px;background:#f4efe3}
+.source b{font-size:12px;color:#655747}
+.candidate{padding:19px 0;border-bottom:1px solid var(--line);font-size:15px}
+.candidate div{display:grid}
+.initial{background:#eadbcc;width:42px;height:42px;border-radius:100%;display:grid;place-items:center;font-weight:700}
+.candidate:nth-child(2) .initial{background:#d2dfdd}
+.candidate small,.note{color:#686256;font-size:13px}
+.candidate button,#back{border-radius:6px;padding:8px 15px;color:white;background:var(--ink);margin-left:auto;font-size:14px}
+.candidate button[aria-pressed=true]{background:#d5e6ce;color:#284029}
+.note{margin:18px 6% 24px}
+#chat{padding:5% 6%;font-family:Lato,sans-serif;background:white}
+.channel{display:flex;align-items:center;gap:10px;font-weight:900;border-bottom:1px solid #ddd;padding-bottom:14px}
+.msg{padding:20px 0 12px 48px;position:relative}
+.msg:before{position:absolute;left:0;top:20px;content:'D';width:36px;height:36px;border-radius:8px;background:#38619c;color:white;font-weight:700;display:grid;place-items:center}
+.answer:before{content:'N';background:var(--red)}
+#question[hidden]+.answer:before{content:'M';background:#f8cf69;color:var(--ink)}
+mark{background:#e3edf8;color:#175886}
+#tally{white-space:pre-line;margin-top:16px;padding-left:12px;border-left:4px solid #e0d7ca;font-weight:700}
+#back{margin-top:18px}
+details p{color:var(--soft);margin-top:14px;max-width:68ch}
+details{border-top:1px solid var(--line);padding:19px 0}
+summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:'+';color:var(--red)}
+details[open] summary::after{content:'−'}
+@media(max-width:980px){.initial{display:none}}
+@media(max-width:760px){.candidate,.chrome,.msg{font-size:14px}.candidate button{padding:8px}.demo-label,.chrome small{font-size:10px}.chrome span:nth-last-child(1){display:none}.source{padding:10px;font-size:13px}}
+
+#ask{margin:0 6% 24px;color:var(--red);font-weight:600;font-size:14px}
+.note div{padding:12px 14px;background:#f4efe3;border-radius:8px;color:var(--ink);margin:6px 0}
+.note div p{font-size:15px;margin-top:6px}
+/* The Scout receiver */
+.rail{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#discovery{background:radial-gradient(ellipse at 25% 30%,#e4ebe0,#c6d4c6);overflow:hidden;outline:none}
+#discovery .wrap,#reel .wrap{display:grid;align-items:center;grid-template-columns:51% 41%;column-gap:8%;padding-block:clamp(54px,6vw,96px)}
+.scope{position:relative;width:110%;margin:-9% -5% -4%;filter:drop-shadow(4px 14px 11px #172f2736)}
+.scope img{width:100%;height:auto;display:block}
+.scope canvas{position:absolute;left:15.95%;top:22.15%;width:47.9%;height:58.4%;border-radius:50%;box-shadow:inset 0 0 30px #0009}
+.scope button{position:absolute;left:71.8%;width:17.5%;height:7%;border-radius:9px}
+.scope button:hover{background:#ffffff32}
+.scope button:active{box-shadow:inset 0 4px 10px #47331560}
+[data-stage="0"]{top:41%}
+[data-stage="1"]{top:49.1%}
+[data-stage="2"]{top:57.4%}
+[data-stage][aria-pressed=true]:after{content:"";position:absolute;left:8.5%;top:46%;width:12%;height:11%;background:#ff4012;box-shadow:0 0 6px 2px #ff4006aa;border-radius:10px}
+#dial{width:14.8%;height:18%;top:67.1%;left:73.1%;border-radius:50%}
+#dial:hover{box-shadow:0 0 0 3px #ffefe4}
+.metrics{display:flex;justify-content:space-between;gap:10px;margin:32px 0 20px;border-block:1px solid #263a303b}
+.metrics button{padding:18px 0;color:#384d43;font-size:clamp(12px,1vw,15px);font-weight:600;text-align:left;border-bottom:3px solid transparent}
+.metrics button span{display:block;font-size:clamp(42px,4vw,60px);font-weight:800;letter-spacing:-.06em;line-height:1.12;margin-bottom:4px}
+.metrics button:is(:hover,[aria-pressed=true]){color:#ae2e13;border-color:#cc3616}
+#caption{min-height:4.7em;font-size:clamp(16px,1.25vw,19px)}
+.signal-copy .rail,.credit,.projector figcaption{font:12px var(--mono);margin-top:14px;color:#3f5148}
+#pause{text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+/* GTM recording */
+#reel{color:var(--paper);background:radial-gradient(ellipse at 75% 70%,#493b32,#1d1c19 73%)}
+#reel .wrap{grid-template-columns:34% 60%;gap:6%}
+#reel .lead,.credit{color:#ded9ce}
+.credit{margin-block:22px}
+.shots{display:flex;gap:6px}
+.shots button{border-radius:6px;background:linear-gradient(#fffdf6,#e7dece);color:var(--ink);font-weight:600;padding:10px 13px;box-shadow:0 4px #a59b89;font-size:15px}
+.shots [aria-pressed=true]{background:#bc321a;box-shadow:0 2px #852615;color:white;translate:0 2px}
+#reel .text-link{display:inline-flex;margin-top:24px;color:#ffb699}
+.projector{padding:3.4% 3.4% 2%;border-radius:23px;background:linear-gradient(125deg,#f9f6ed,#c6c0b0);box-shadow:inset 0 3px 2px #ffffffad,0 3px #9a9387,0 6px #282723,0 10px #aca492,0 28px 32px #0005}
+.display{position:relative;aspect-ratio:1280/892;display:flex;justify-content:center;background:#11110e;border-radius:9px;overflow:hidden;box-shadow:0 0 0 5px #242320,0 2px 1px 5px #fffcf1}
+.display video,#enlarge,#enlarge img{min-width:0;min-height:0;width:100%;height:100%;display:block;object-fit:contain}
+#play,#enlarge span,dialog button{background:#e13918;color:white;padding:12px 18px;border-radius:8px;position:absolute;font-weight:600;box-shadow:0 2px 6px #0004}
+#play{top:50%;left:50%;translate:-50% -50%;white-space:nowrap}
+#enlarge span{right:10px;bottom:10px;font:12px var(--mono);padding:8px}
+.projector figcaption{color:#35302b;text-transform:uppercase;letter-spacing:.06em}
+.projector i{background:repeating-linear-gradient(90deg,#4c493f 0 3px,#f4efe4 3px 4px,transparent 4px 8px);height:17px;width:22%}
+#viewer{padding:0;width:min(96vw,1450px);max-width:none;border:0;border-radius:10px;background:#1e1e1a}
+#viewer::backdrop{background:#000c}
+#viewer form{text-align:right}
+#viewer button{position:static;font-size:14px;padding:6px 14px;margin:6px}
+#viewer div{overflow:auto;max-height:78dvh}
+#viewer img{width:100%;min-width:940px;display:block}
+body:has(#viewer[open]){overflow:hidden}
+.intro p a,.lead a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#df593a}
+.intro p a:hover,.lead a:hover{color:var(--heat)}
+.channels{grid-column:1/-1}
+.channels details{border-color:#203b302d;padding-bottom:0}
+.channels p{font-size:16px}
+.channels #network{min-height:0;max-width:none;font-size:16px;margin:24px 0 18px}
+.build-copy .text-link{margin:6px 18px 0 0}
+.build-copy .primary{margin-top:30px;background:var(--heat);color:white}
+.build-copy .primary:hover{background:#c43214}
+.shots{flex-wrap:wrap}
+.shots button{flex:auto}
+@media(max-width:850px){.shots button{font-size:12px!important;padding-inline:6px!important}}
+.networks{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:32px 0 0}
+.networks button{padding:18px 12px;background:linear-gradient(#fffcf6,#e7e1d5);border:1px solid #cfc9bd;border-radius:12px;box-shadow:0 5px #bbb4a5,0 7px #454139,0 9px 12px #241a0e26}
+.networks button:is(:hover,[aria-pressed=true]){color:var(--red);translate:0 3px;box-shadow:0 2px #bdb29f,0 4px #34312c}
+.networks svg{display:inline-block;width:26px;vertical-align:middle;margin-right:10px}
+.networks small{font:12px var(--mono);margin-left:12px}
+#network{max-width:74ch;margin:32px 0;min-height:3.2em;font-size:18px}
+@media(max-width:1050px){
+ .networks small{display:block;margin:8px 0 0}
+ .signal-copy .rail,.projector figcaption{font-size:10px}
+ #reel .wrap{grid-template-columns:37% 59%;gap:4%}
+ .shots button{font-size:13px;padding:10px 8px}
+}
+@media(max-width:760px){
+ #discovery .wrap,#reel .wrap{grid-template-columns:100%;gap:24px;padding-block:52px}
+ .scope{width:110%;margin:-9% -5% -3%}
+ .metrics{margin:20px 0 16px}
+ .metrics button{font-size:clamp(10px,3vw,14px);padding:11px 0}
+ .signal-copy .rail{margin-top:2px}
+ .networks{grid-template-columns:1fr 1fr;margin-top:22px}
+ .networks svg{width:20px;margin-right:6px}
+ .networks button{font-size:14px}
+ #network{font-size:16px;min-height:6.3em}
+ .projector{border-radius:13px;padding:4%}
+ .display{border-radius:6px;box-shadow:0 0 0 3px #181816}
+ #play{font-size:13px;padding:8px 14px}
+ .projector i{height:10px}
+}
+/* The outbox */
+.outreach{background:linear-gradient(118deg,#eb3c19,#c62911);color:white;overflow:hidden}
+.outreach .wrap,.analytics .wrap{display:grid;grid-template-columns:44% 49%;gap:7%;align-items:center;padding-block:clamp(70px,7vw,110px)}
+.outreach .bars{background:repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px 8px)}
+.outreach .lead{color:#fff7ed;margin:14px 0}
+#advance{margin-top:18px}
+.contacts{display:flex;gap:20px;margin-top:22px}
+.contacts button{font-weight:600;border-bottom:2px solid transparent;padding-block:6px}
+.contacts button[aria-pressed=true]{border-color:currentColor}
+#outbox-link{display:inline-block;color:var(--red);margin-top:10px;font-size:14px;font-weight:600}
+.printer{transform:rotate(3deg);max-width:520px;width:96%;margin:auto;color:var(--ink);font-family:var(--mono);font-size:clamp(13px,1.11vw,17px)}
+.housing{position:relative;display:flex;gap:4%;padding:5% 7% 10%;border-radius:20px;background:linear-gradient(#fffef2,#e1dbca 52%,#cac2b0 84%,#a19d8f 87%);box-shadow:inset 0 3px 3px #ffffffad,inset 0 -4px 4px #60594f,0 6px #33312e,0 14px #958971,0 20px 18px #570f0080;align-items:center}
+.housing span{margin-left:auto;color:#ff4813;text-shadow:0 0 9px #ff5b1b}
+.housing i{background:repeating-linear-gradient(90deg,#443f38 0 4px,#fdf9ef 4px 5px,transparent 5px 9px);width:15%;height:1.3em}
+.housing:after{content:"";position:absolute;bottom:12%;inset-inline:5%;height:16%;background:#141310;border-radius:40px;box-shadow:inset 0 4px 4px #000,0 2px 2px #fffaec}
+.tray{position:relative;margin:-4.6% auto 0;width:86%;filter:drop-shadow(6px 17px 12px #63110261);overflow:hidden;padding-bottom:3px}
+#ticket{background:linear-gradient(#706451,#e2dacc 7%,#fffdf2 19%,#fff9ec 82%,#f4efdc 96%,#fffbf1);padding:14% 8% 9%;mask:linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat,conic-gradient(from -45deg at bottom,#000 90deg,transparent 0) bottom/14px 8px repeat-x}
+#ticket .rail{padding:12px 0;border-bottom:1px dashed #675948}
+#ticket .rail:last-child{border-bottom:none;border-top:1px dashed #675948}
+#ticket i{height:25px;width:30%;background:repeating-linear-gradient(90deg,#333 0 1px,transparent 1px 3px,#333 3px 7px,transparent 7px 8px,#333 8px 10px,transparent 10px 14px)}
+#message{margin:20px 0;min-height:6.2em}
+#response{padding-left:12px;border-left:3px solid var(--heat)}
+#stamp{display:inline-block;border:2px solid currentColor;padding:4px 8px;margin:6px 0 24px;transform:rotate(-6deg);color:#bf3517;text-transform:uppercase;font-size:.85em}
+/* Session counter */
+.analytics{background:radial-gradient(ellipse at 24% 40%,#fffdfa,#e9e2d3);overflow:hidden}
+.analytics .wrap{grid-template-columns:52% 42%;gap:6%}
+.meter img{display:block;width:122%;height:auto;margin:-11% -11% -7%;mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent)}
+.keymap{display:flex;justify-content:center;gap:6%;font:clamp(11px,1vw,14px) var(--mono)}
+.keymap span:before{content:"";display:inline-block;margin-right:6px;width:.75em;height:.75em;border-radius:100%;background:#fffdf6;box-shadow:0 1px 3px #0005}
+.keymap span:nth-child(2):before{background:#efa633}
+.keymap span:last-child:before{background:#ef3515}
+.filters{display:flex;gap:6px;margin:28px 0 12px}
+.filters button{padding:11px 13px;font-size:clamp(13px,1vw,16px);background:#fffcf3;box-shadow:0 3px #b0a894;border-radius:6px;font-weight:600}
+.filters button[aria-pressed=true]{background:#292722;color:white;box-shadow:0 1px #151412;translate:0 2px}
+#reading{display:flex;align-items:center;gap:20px;min-height:108px}
+#reading b{font-size:62px;letter-spacing:-.05em;color:var(--red);font-variant-numeric:tabular-nums}
+#reading p{max-width:35ch;font-size:15px}
+@media(max-width:960px){
+ .filters button{padding:9px;font-size:12px}
+ .printer{font-size:12px}
+}
+@media(max-width:760px){
+ .outreach .wrap,.analytics .wrap{grid-template-columns:100%;gap:42px;padding-block:60px}
+ .meter{grid-row:2}
+ .printer{width:98%}
+ .keymap{gap:4%;font-size:10px}
+ .filters button{flex:auto;padding:10px 5px}
+ #ticket small{font-size:9px}
+ .tray{margin-top:-5%}
+ #reading p{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header class="top sitenav">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Mouline home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg>Mouline</a>
+    <nav class="nav-links" id="site-menu" aria-label="Main">
+      <a href="../index.html">Nova</a>
+      <a href="../index.html#ft-muses">Muses</a>
+      <a href="../forge/index.html">Forge</a>
+      <a href="#top" aria-current="page">Tools</a>
+      <a class="login" href="https://control.mouline.co.uk/login">Sign in</a>
+    </nav>
+    <a class="btn addslack nav-cta" href="https://control.mouline.co.uk/install" data-loc="nav"><span class="sl" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52z"/><path fill="#E01E5A" d="M6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834z"/><path fill="#36C5F0" d="M8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834z"/><path fill="#2EB67D" d="M17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52z"/><path fill="#ECB22E" d="M15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></span>Add Nova to Slack</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><svg class="hamburger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="title">
+  <div class="wrap stage">
+    <div class="intro">
+      <div class="eyeline"><i class="bars" aria-hidden="true"></i>Mouline Tools</div>
+      <h1 id="title">One tool,<br>three ways<span>.</span></h1>
+      <p>We built GTM, our outreach tool, in <a href="../forge/index.html">Forge</a>. Use the app, ask <a href="../index.html">Nova</a> in Slack or preview a daily briefing from a <a href="../index.html#ft-muses">Muse</a>.</p>
+      <div class="actions">
+        <a class="primary" href="#reel" id="demo"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2Q3 .4 4.5 1.3L14 7Q15.5 8 14 9L4.5 14.7Q3 15.6 3 14Z"/></svg>Watch the demo</a>
+        <a class="text-link" href="#gtm">Try it <span>↓</span></a>
+      </div>
+    </div>
+    <div class="console" role="group" aria-label="Interactive 3D illustration of the GTM tool built in Forge">
+      <div class="device">
+        <div class="flex-cord" aria-hidden="true"></div>
+        <img class="body" src="three.webp" alt="" width="1850" height="1517" fetchpriority="high">
+        <div class="slot">
+          <img class="module" src="gtm.webp" alt="A red GTM cartridge marked Made in Forge" width="1850" height="1517" fetchpriority="high">
+        </div>
+        <svg class="screen" viewBox="0 0 1000 820" aria-hidden="true">
+          <g transform="matrix(1 .21018 0 1 158 496.5)">
+            <g id="matrix"></g>
+          </g>
+          <g class="volume" transform="translate(631.2 490) scale(1 .45)">
+            <circle r="36" fill="#e8e1db"/>
+            <path d="M0 -31V-11" stroke="#ef3715" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <path class="lamp app-led" d="M299 414.5L326 420.2"/>
+          <path class="lamp nova-led" d="M406 437L433 442.7"/>
+          <path class="lamp muse-led" d="M513 459L540 464.7"/>
+        </svg>
+        <button type="button" class="zone cartridge" aria-label="Load GTM cartridge" aria-pressed="false"></button>
+        <button type="button" class="zone key app-key" aria-label="Open the GTM app demo" aria-controls="output"></button>
+        <button type="button" class="zone key nova-key" aria-label="Run GTM with Nova" aria-controls="output"></button>
+        <button type="button" class="zone key muse-key" aria-label="Run GTM with a Muse" aria-controls="output"></button>
+        <button type="button" title="Toggle sound" class="zone dial" aria-label="Toggle sound" aria-pressed="false"></button>
+      </div>
+      <div class="legend">
+        <span id="instruction" role="status">Press a key to try GTM</span>
+        <button type="button" class="sound" aria-pressed="false" aria-label="Sound">
+          <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="M16 10l5 5m-5 0 5-5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
+          <span>Sound off</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="reel" aria-label="Product demonstration">
+ <div class="wrap">
+  <div>
+   <div class="eyeline"><i class="bars"></i>GTM &nbsp;/&nbsp; 35-second demo</div>
+   <h2>From setup<br>to first reply.</h2>
+   <p class="lead">Northline is hiring a growth analyst. Watch us choose who to contact, launch a LinkedIn campaign and review the reply.</p>
+   <p class="credit">GTM app · Simulated campaign</p>
+   <p hidden id="transcript">In the demo, we offer reporting help to mobile teams hiring a growth analyst. We select Lea Park, Northline’s Head of Growth, from four leads. We review the invitation and two follow-ups, then start the campaign. Lea accepts and asks for an example. The results show one reply and GTM ends the sequence.</p>
+   <div class="shots" role="group" aria-label="Choose a view">
+    <button aria-pressed="true">Video</button>
+    <button aria-pressed="false">Leads</button>
+    <button aria-pressed="false">Drafts</button>
+    <button aria-pressed="false">Results</button>
+   </div>
+   <a href="#discovery" class="text-link">How we found the buyer ↓</a>
+  </div>
+  <figure class="projector">
+   <div class="display">
+    <video playsinline preload="none" poster="gtm-leads.png" src="campaign.mp4" aria-describedby="transcript" aria-label="GTM campaign from setup to results with simulated LinkedIn activity"></video>
+    <button id="play" aria-label="Play GTM screen recording">▶ &nbsp; Play 35s demo</button>
+    <button hidden id="enlarge" aria-label="Enlarge screenshot"><img src="gtm-leads.png" loading="lazy" alt="GTM lead review"><span>Enlarge ↗</span></button>
+   </div>
+   <figcaption class="rail"><span id="projection">Campaign walkthrough</span><i></i></figcaption>
+  </figure>
+ </div>
+ <dialog id="viewer" aria-label="GTM screenshot"><form method="dialog"><button>Close ×</button></form><div><img alt=""></div></dialog>
+</section>
+<section id="discovery" tabindex="-1" aria-labelledby="signal">
+ <div class="wrap">
+  <div class="scope">
+   <img src="scout.webp" width="1450" height="1189" loading="lazy" alt="A Scout radar with three keys and a red dial">
+   <canvas width="700" height="700" aria-hidden="true"></canvas>
+   <button data-stage="0" aria-label="Scan Telegram posts" aria-pressed="true"></button>
+   <button data-stage="1" aria-label="Filter vacancies" aria-pressed="false"></button>
+   <button data-stage="2" aria-label="Match LinkedIn profiles" aria-pressed="false"></button>
+   <button id="dial" aria-label="Next discovery stage"></button>
+  </div>
+  <div class="signal-copy">
+   <div class="eyeline"><i class="bars"></i>01 &nbsp;/&nbsp; Discovery</div>
+   <h2 id="signal">Who’s hiring?</h2>
+   <p class="lead">Scout uses your browser to find leads. Here’s how one campaign went from Telegram job posts to a LinkedIn shortlist.</p>
+   <div class="metrics" role="group" aria-label="Campaign stages">
+    <button data-stop="0" aria-pressed="true"><span>250</span>Telegram posts</button>
+    <button data-stop="1" aria-pressed="false"><span>98</span>Matching posts</button>
+    <button data-stop="2" aria-pressed="false"><span>19</span>LinkedIn leads</button>
+   </div>
+   <p id="caption" aria-live="polite">We chose the job boards. Scout read 250 posts in Telegram Web.</p>
+   <div class="rail"><small>Select a stage to explore</small><button id="pause">Pause radar</button></div>
+  </div>
+  <div class="channels">
+ <!-- Brand marks from Simple Icons 11.15 (CC0). -->
+ <div class="networks" role="group" aria-label="Explore Scout’s channels">
+   <button data-channel="0" aria-pressed="true" aria-controls="network"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Telegram</title><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><b>Telegram</b><small>Discovery</small></button>
+   <button data-channel="1" aria-pressed="false" aria-controls="network"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>LinkedIn</title><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><b>LinkedIn</b><small>Outreach</small></button>
+   <button data-channel="2" aria-pressed="false" aria-controls="network"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>X</title><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><b>X</b><small>Research</small></button>
+   <button data-channel="3" aria-pressed="false" aria-controls="network"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Reddit</title><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg><b>Reddit</b><small>Research</small></button>
+ </div>
+ <p id="network" aria-live="polite">Scout reads the Telegram chats you choose. You handle any replies yourself.</p>
+   <details><summary>How does Scout use my account?</summary><p>Scout works through the official web clients in your signed-in browser. Set daily limits and working hours, or pause it. A LinkedIn warning or CAPTCHA pauses Scout. These controls reduce risk but can’t guarantee account safety.</p></details>
+  </div>
+ </div>
+</section>
+<section class="example" id="gtm" aria-labelledby="gtm-title">
+ <div class="wrap example-grid">
+  <div class="demo-copy">
+   <div class="eyeline"><i class="bars"></i>02 &nbsp;/&nbsp; Lead review</div>
+   <h2 id="gtm-title">Who should<br>you contact?</h2>
+   <p class="lead">Northline’s vacancy led to two profiles. Choose a contact in the app, then ask Nova about the match or preview the morning briefing.</p>
+   <div class="choices" role="group" aria-label="Choose how to use GTM">
+    <button data-run="app" aria-controls="output" aria-pressed="true"><span class="num">01</span><span><b>Open the app</b><small>Review the two profiles.</small></span><i></i></button>
+    <button data-run="nova" aria-controls="output" aria-pressed="false"><span class="num">02</span><span><b>Ask Nova</b><small>Find out why someone matched.</small></span><i></i></button>
+    <button data-run="muse" aria-controls="output" aria-pressed="false"><span class="num">03</span><span><b>Preview a Muse</b><small>Check the morning shortlist.</small></span><i></i></button>
+   </div>
+  </div>
+  <div class="desk">
+   <div class="demo-label">Sample · Nothing sends <button id="clear">↺ Reset</button></div>
+   <div id="output" aria-live="polite">
+    <div id="app">
+     <div class="chrome"><b>Mouline <small>GTM</small></b> <span>People</span> <span>Drafts</span><span>Sales</span></div>
+     <div class="batch"><b>Northline</b><span id="count">2 to review</span></div>
+     <div class="source"><b>Telegram · Hiring in mobile</b><p>“We’re looking for a growth analyst to fix paid acquisition reporting across our apps.”</p></div>
+     <div id="rows"></div>
+     <div class="note" id="drafts"></div>
+     <button id="ask" hidden>Ask Nova about this match →</button>
+    </div>
+    <div id="chat" hidden>
+     <div class="channel"><img src="../img/tools/slack.svg" alt="Slack" width="22" height="22"> # sales</div>
+     <div id="question" class="msg"><b>Dana</b><p><mark>@Nova</mark> Why did these two come up? Who’s still waiting for review?</p></div>
+     <div class="msg answer"><b id="actor"></b><p id="reason"></p><div id="tally"></div></div>
+     <button id="back">Review in the GTM app →</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="outreach" id="outreach">
+ <div class="wrap">
+  <div>
+   <div class="eyeline"><i class="bars"></i>03 &nbsp;/&nbsp; LinkedIn outreach</div>
+   <h2>You take over<br>at the first reply.</h2>
+   <p class="lead">Approve the draft and Scout handles the LinkedIn invitation and follow-ups. Once someone replies, GTM stops the sequence.</p>
+   <div class="contacts" role="group" aria-label="Choose a sample contact">
+    <button data-person="0">Lea Park</button>
+    <button data-person="1">Jon Bell</button>
+   </div>
+   <button class="primary" id="advance">Simulate approval →</button>
+  </div>
+  <div class="printer">
+   <div class="housing"><i></i>GTM &nbsp; / &nbsp; OUTBOX <span>●</span></div>
+   <div class="tray">
+    <div id="ticket" aria-live="polite">
+     <div class="rail"><b id="recipient"></b><small>LINKEDIN</small></div>
+     <p id="message"></p>
+     <div id="response" hidden></div>
+     <strong id="stamp"></strong>
+     <div class="rail"><small>Sample · Nothing sends</small><i></i></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="analytics" aria-labelledby="sessions">
+ <div class="wrap">
+  <div class="meter">
+   <img id="counter" src="meter/0.webp" width="960" height="787" loading="lazy" alt="A mechanical counter with one pin per session">
+   <div class="keymap"><span>Team</span><span>Likely scanners</span><span>Outside</span></div>
+  </div>
+  <div>
+   <div class="eyeline"><i class="bars"></i>04 &nbsp;/&nbsp; Nova + GA4</div>
+   <h2 id="sessions">Did anyone<br>visit the site?</h2>
+   <p class="lead">GTM tracks replies. <a href="../index.html#ask">Ask Nova</a> to compare outreach with Google Analytics 4. In this separate weekly report, she filtered out team visits and likely link scans.</p>
+   <div class="filters" role="group" aria-label="Filter weekly sessions">
+    <button data-hide="0" aria-pressed="true">All traffic</button>
+    <button data-hide="19" aria-pressed="false">Exclude team</button>
+    <button data-hide="26" aria-pressed="false">Outside only</button>
+   </div>
+   <div id="reading" aria-live="polite"><b>39</b><p>One week of traffic. Each pin represents one session.</p></div>
+  </div>
+ </div>
+</section>
+<section class="forge" id="forge" aria-labelledby="forge-title">
+  <div class="wrap build-grid">
+    <div class="build-copy">
+      <div class="eyeline"><i class="bars" aria-hidden="true"></i>Made in Forge</div>
+      <h2 id="forge-title">What would<br>you build?</h2>
+      <p class="lead">We used to build shortlists by hand. What does your team do over and over? Tell <a href="../index.html">Nova</a> and Forge can build a prototype.</p>
+      <p class="lead">You choose what needs approval, what Nova can do on request and what a Muse runs on schedule.</p>
+      <a class="text-link" href="../forge/index.html">Explore Forge <span>↗</span></a>
+      <a class="text-link" href="../index.html">Meet Nova <span>↗</span></a>
+      <div><a class="primary" href="https://calendar.app.google/oUFUi6YCjYuzDyt58">Book a call ↗</a></div>
+    </div>
+    <div class="explorer">
+      <div class="model" aria-hidden="true">
+        <img class="rear" src="rear.webp" loading="lazy" alt="">
+        <img class="board" src="board.webp" loading="lazy" alt="">
+        <img class="front" src="lid.webp" loading="lazy" alt="">
+        <img class="screws" src="screws.webp" loading="lazy" alt="">
+      </div>
+      <div class="slider">
+        <label for="separate">Assemble</label>
+        <input type="range" id="separate" min="0" max="100" value="100" aria-label="Separate the cartridge layers">
+        <span>Explode</span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="sitefoot">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="../index.html" aria-label="Mouline home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg>Mouline <small>Nova</small></a>
+      <p>Nova, an AI agent that does your team's repeated work from Slack.</p>
+    </div>
+    <div>
+      <h4><a href="../index.html">Nova</a></h4>
+      <ul>
+        <li><a href="../index.html#features">What she does</a></li>
+        <li><a href="../index.html#security">Security</a></li>
+        <li><a href="../index.html#ask">What to ask her</a></li>
+        <li><a href="../index.html#integrations">Integrations</a></li>
+        <li><a href="../index.html#engage">Pricing</a></li>
+        <li><a href="../index.html#enterprise">Enterprise</a></li>
+        <li><a href="../forge/index.html">Forge</a></li>
+        <li><a href="#top">Tools</a></li>
+        <li><a href="../demo-invoice-exceptions.html" data-loc="footer">Live demo</a></li>
+        <li><a href="https://platform.mouline.co.uk/">Mouline Platform</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Get started</h4>
+      <ul>
+        <li><a href="../get-started.html">Setup guide</a></li>
+        <li><a href="https://control.mouline.co.uk/install" data-loc="footer">Add Nova to Slack</a></li>
+        <li><a href="https://control.mouline.co.uk/login">Sign in</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Talk to us</h4>
+      <ul>
+        <li><a href="mailto:founders@mouline.work" data-loc="footer">founders@mouline.work</a></li>
+        <li><a href="https://calendar.app.google/oUFUi6YCjYuzDyt58" target="_blank" rel="noopener" data-loc="footer">Book a call</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="../terms.html">Terms</a></li>
+        <li><a href="../refund.html">Refunds</a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Site menu: the toggle opens the link list below the header on narrow screens. */
+(function(){
+  var h = document.querySelector('header.sitenav'); if (!h) return;
+  var t = h.querySelector('.nav-toggle'), m = h.querySelector('.nav-links');
+  function set(open){ h.classList.toggle('open', open); t.setAttribute('aria-expanded', open ? 'true' : 'false'); t.setAttribute('aria-label', open ? 'Close menu' : 'Menu'); }
+  t.addEventListener('click', function(){ var o = !h.classList.contains('open'); set(o); if (o) { var f = m.querySelector('a'); if (f) f.focus(); } });
+  m.addEventListener('click', function(e){ if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && h.classList.contains('open')) { set(false); t.focus(); } });
+  /* a tap outside the open menu only closes it; it does not also follow the link underneath */
+  document.addEventListener('click', function(e){ if (h.classList.contains('open') && !h.contains(e.target)) { e.preventDefault(); e.stopPropagation(); set(false); } }, true);
+  h.addEventListener('focusout', function(e){ if (h.classList.contains('open') && e.relatedTarget && !h.contains(e.relatedTarget)) set(false); });
+})();
+// The display shares the faceplate's projected coordinates.
+const $ = selector => document.querySelector(selector);
+const machine = $('.console');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const letters = {
+  A:[14,17,17,31,17,17,17], D:[30,17,17,17,17,17,30], E:[31,16,16,30,16,16,31],
+  F:[31,16,16,30,16,16,16], G:[14,17,16,23,17,17,14], M:[17,27,21,21,17,17,17],
+  N:[17,25,25,21,19,19,17], O:[14,17,17,17,17,17,14], R:[30,17,17,30,20,18,17],
+  S:[15,16,16,14,1,1,30], T:[31,4,4,4,4,4,4], U:[17,17,17,17,17,17,14],
+  V:[17,17,17,17,17,10,4], Y:[17,17,10,4,4,4,4],
+  0:[14,17,19,21,25,17,14], 3:[30,1,1,14,1,1,30], 9:[14,17,17,15,1,1,14],
+  ':':[0,0,4,0,4,0,0], ' ':[0,0,0,0,0,0,0]
+};
+function lightTag(tag, attrs, parent) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for (const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+  parent.append(el);
+  return el;
+}
+const matrix = $('#matrix');
+const textLights = lightTag('g',{},matrix);
+const wave = lightTag('g',{},matrix);
+for(let i=0;i<21;i++){
+  const count = [1,2,1,3,4,2,5,4,2,3,5,3,2,4,3,2,4,2,1,2,1][i];
+  const column = lightTag('g',{class:'bar'},wave);
+  column.style.animationDelay = (-i*.147)+'s';
+  column.style.animationDuration = (.82+(i%5)*.12)+'s';
+  for(let j=1-count;j<count;j++) lightTag('circle',{cx:202+i*5.65,cy:27+j*5,r:2.1},column);
+}
+function display(message) {
+  textLights.replaceChildren();
+  const size = message.length>5 ? 6.3 : 5.8;
+  wave.style.display = message.length>5 ? 'none' : '';
+  const start = (message.length>5 ? 169 : 97) - size*(message.length*6-2)/2;
+  [...message].forEach((char,i)=>letters[char].forEach((bits,row)=>{
+    for(let col=0;col<5;col++){
+      if(bits & (16>>col)) lightTag('circle',{cx:start+(6*i+col)*size,cy:27+(row-3)*size,r:size*.405},textLights);
+    }
+  }));
+}
+display('READY');
+
+// Synthetic mechanical clicks are opt-in. No audio files or permissions needed.
+let audio;
+let soundOn = false;
+function clickSound(freq=400) {
+  if (!soundOn) return;
+  const now = audio.currentTime;
+  const tone = audio.createOscillator();
+  const gain = audio.createGain();
+  tone.type = 'triangle';
+  tone.frequency.setValueAtTime(freq,now);
+  tone.frequency.exponentialRampToValueAtTime(62,now+.067);
+  gain.gain.setValueAtTime(.22,now);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.085);
+  tone.connect(gain).connect(audio.destination);
+  tone.start(now);
+  tone.stop(now+.09);
+}
+const switches = [$('.sound'),$('.dial')];
+switches.forEach(button=>button.addEventListener('click',()=>{
+  audio ??= new AudioContext();
+  soundOn = !soundOn;
+  if(soundOn) audio.resume();
+  machine.classList.toggle('audible',soundOn);
+  switches.forEach(el=>el.setAttribute('aria-pressed',soundOn));
+  $('.sound span').textContent = soundOn ? 'Sound on' : 'Sound off';
+  clickSound(1150);
+}));
+
+let settle, scrollTimer;
+const controls = document.querySelectorAll('[data-run]');
+const cartridge = $('.cartridge');
+function loadTool(loaded) {
+  clearTimeout(settle);
+  clearTimeout(scrollTimer);
+  machine.classList.toggle('loaded',loaded);
+  cartridge.setAttribute('aria-pressed',loaded);
+  cartridge.setAttribute('aria-label',loaded?'Eject GTM cartridge':'Load GTM cartridge');
+  machine.dataset.mode = '';
+  display(loaded?'GTM':'READY');
+  $('#instruction').textContent = loaded ? 'GTM loaded. Choose a key' : 'Press a key to try GTM';
+  clickSound(220);
+}
+cartridge.addEventListener('click',()=>loadTool(!machine.classList.contains('loaded')));
+
+const contacts=document.querySelectorAll('[data-person]');
+const picks=new Set();
+const progressByPerson=[0,0];
+const sequenceLabels=['Awaiting approval','Follow-up queued','Reply · Sequence stopped'];
+let person=0;
+ const drafts=[
+  'Hi Lea, I saw Northline is hiring for growth. Would it help to see how we flag gaps in paid acquisition reporting across apps?',
+  'Jon, I saw the growth analyst opening. Who on the growth team owns paid acquisition reporting?'
+ ];
+
+const candidates=[['Lea Park','Head of Growth','Owns acquisition reporting'],['Jon Bell','Talent Partner','Listed on the hiring team']];
+function refresh(){
+ updatePrint();
+ $('#count').textContent=(2-picks.size)+' to review';
+ $('#rows').innerHTML=candidates.map(([name,role,detail],i)=>`<div class="candidate"><span class="initial">${name[0]}</span><div><b>${name}</b><span>${role}</span><small>${detail}</small></div><button aria-pressed="${picks.has(i)}" data-id="${i}" aria-label="${picks.has(i)?'Undo selection of':'Select'} ${name}">${picks.has(i)?'✓ Undo':'Select'}</button></div>`).join('');
+ $('#drafts').innerHTML=picks.size?[...picks].map(i=>`<div><strong>LinkedIn · ${sequenceLabels[progressByPerson[i]]}</strong><p>“${drafts[i]}”</p></div>`).join('')+'<a id="outbox-link" href="#outreach">View sample outbox ↓</a>':'Select a lead to preview a LinkedIn draft. You approve the message separately.';
+ $('#ask').hidden=!picks.size;
+ const selected=[...picks].map(i=>candidates[i][0]+' · '+sequenceLabels[progressByPerson[i]]);
+ const waiting=candidates.filter((_,i)=>!picks.has(i)).map(([n])=>n);
+ $('#tally').textContent=[...selected,waiting.length?'Still to review · '+waiting.join(' and '):'Everyone reviewed'].join('\n');
+}
+function mode(value){
+ if(machine.classList.contains('loaded')){
+  machine.dataset.mode=value;
+  display(value==='muse'?'09:00':value==='nova'?'NOVA':'GTM');
+  $('#instruction').textContent={app:'GTM · Lead review',nova:'Nova · Match details',muse:'Muse preview · Monday at 9 am'}[value];
+ }
+ const app=value==='app', muse=value==='muse';
+ controls.forEach(b=>b.setAttribute('aria-pressed',b.dataset.run===value));
+ $('#app').hidden=!app;
+ $('#chat').hidden=app;
+ $('#question').hidden=muse;
+ $('#actor').textContent=muse?'Growth Muse  ·  Monday 09:00  ·  Preview':'Nova  ·  Just now';
+ $('#reason').textContent=muse?'Good morning! Here’s where things stand with the two Northline contacts from yesterday’s Telegram post.':[
+    'The post mentions paid acquisition. Lea leads growth. Jon appeared because he’s hiring for the role. I’d start with Lea.',
+    'You picked Lea, the growth lead. She owns the reporting work in the post. Jon is on the hiring team, so I’d leave him out unless you need an introduction.',
+    'You picked Jon. He posted the role, but recruiting is his job. Ask him for an introduction or go straight to Lea, who owns the work.',
+    'You picked both. Lea owns the growth work. Jon can introduce you, but I’d avoid sending two similar messages to the same company.'
+   ][Number(picks.has(0))+2*Number(picks.has(1))];
+ refresh();
+ if(!reduced.matches)$('#output').animate([{opacity:.4,transform:'translateY(8px)'},{}],{duration:280});
+}
+function run(value){
+ loadTool(true);
+ mode(value);
+ scrollTimer=setTimeout(()=>{
+  $(matchMedia('(max-width:760px)').matches?'.choices':'#gtm').scrollIntoView({block:'start'});
+  $('[data-run="'+value+'"]').focus({preventScroll:true});
+ },reduced.matches?0:700);
+}
+['app','nova','muse'].forEach(m=>$('.'+m+'-key').onclick=()=>run(m));
+
+controls.forEach(btn=>btn.onclick=()=>mode(btn.dataset.run));
+$('#ask').onclick=()=>{mode('nova');$('[data-run=nova]').focus({preventScroll:true});$('#output').scrollIntoView({block:'nearest'})};
+$('#back').onclick=()=>{mode('app');$('[data-run=app]').focus({preventScroll:true})};
+$('#clear').onclick=()=>{picks.clear();progressByPerson.fill(0);person=0;loadTool(false);mode('app')};
+$('#rows').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const n=Number(b.dataset.id);
+ if(picks.has(n)){
+  picks.delete(n);
+  progressByPerson[n]=0;
+  person=picks.values().next().value??0;
+ }else{
+  picks.add(n);
+  person=n;
+ }
+ clickSound();refresh();$('[data-id="'+n+'"]').focus({preventScroll:true});
+};
+refresh();
+for(const ev of ['wheel','touchstart','keydown'])window.addEventListener(ev,()=>clearTimeout(scrollTimer),{passive:true});
+// The layers move along the orthographic camera's projected assembly axis.
+const slider = $('#separate');
+function separate(){
+  $('.explorer').style.setProperty('--apart',slider.value/100);
+}
+let manual=false;
+slider.addEventListener("pointerdown",()=>{ manual=true });
+slider.addEventListener("input",()=>{ manual=true; separate() });
+
+// Each fictional contact has an independent local sequence.
+
+contacts.forEach((button,i)=>button.onclick=()=>{
+ person=i;
+ updatePrint();
+ clickSound();
+});
+function updatePrint(){
+ const id=person;
+ const step=progressByPerson[id];
+ contacts.forEach((button,i)=>{
+  button.setAttribute('aria-pressed',i===id);
+ });
+ $('#recipient').textContent=candidates[id][0];
+ $('#message').textContent=drafts[id];
+ $('#response').hidden=step!==2;
+ $('#response').textContent=id?'Jon replied “I’ll introduce you to Lea.”':'Lea replied “We are hiring for that exact problem. Can you show me an example?”';
+ $('#stamp').textContent=sequenceLabels[step];
+ $('#advance').textContent=['Simulate approval →','Simulate a reply →','↺ Replay example'][step];
+ $('#advance').onclick=()=>{
+  clickSound(240);
+  picks.add(id);
+  progressByPerson[id]=(step+1)%3;
+  refresh();
+  if(!reduced.matches)$('#ticket').animate([{transform:'translateY(-55%)'},{transform:'none'}],{duration:480,easing:'ease-out'});
+ };
+}
+
+// Scrub the rendered camera pass with scroll until the visitor chooses a filter.
+const meter=$('#counter');
+const filters=[...document.querySelectorAll('[data-hide]')];
+const frames=[];
+let locked=false,position=0,target=0,anim=0,ready=false;
+function showFrame(i){
+ position=i;
+ meter.src='meter/'+i+'.webp';
+ const result=i===0?0:i===19?1:i===26?2:-1;
+ $('#reading').setAttribute('aria-busy',result===-1);
+ filters.forEach((button,n)=>button.setAttribute('aria-pressed',n===result));
+ $('#reading b').textContent=39-i;
+ $('#reading p').textContent=result===-1?'Filtering sessions…':[
+  'One week of traffic. Each pin represents one session.',
+  'Removing 19 team sessions leaves 20. Seven look like automated link checks.',
+  'An estimated 13 outside sessions. GA4 alone can’t tell us which leads visited.'
+ ][result];
+}
+function move(){
+ anim=0;
+ if(position===target)return;
+ showFrame(ready&&!reduced.matches?position+Math.sign(target-position):target);
+ if(position!==target)anim=setTimeout(move,34);
+}
+function seek(i){
+ target=i;
+ if(!anim)move();
+}
+filters.forEach(button=>button.onclick=()=>{
+ locked=true;
+ clickSound();
+ seek(Number(button.dataset.hide));
+});
+function scrub(){
+ const progress=1-$('.model').getBoundingClientRect().top/innerHeight;
+ if(!manual&&!reduced.matches){
+  slider.value=Math.min(100,Math.max(0,(progress-.14)*190));
+  separate();
+ }
+ if(locked||!ready||reduced.matches)return;
+ const travel=1-meter.getBoundingClientRect().top/innerHeight;
+ seek(travel<.43?0:travel<.68?19:26);
+}
+if(!reduced.matches){
+ const preload=new IntersectionObserver(entries=>{
+  if(!entries[0].isIntersecting)return;
+  preload.disconnect();
+  for(let i=0;i<=26;i++){
+   const img=new Image();
+   img.src='meter/'+i+'.webp';
+   frames.push(img);
+  }
+  Promise.all(frames.map(img=>img.decode())).then(()=>{ready=true;scrub()}).catch(()=>{ready=false});
+ },{rootMargin:'1200px'});
+ preload.observe(meter);
+ addEventListener('scroll',scrub,{passive:true});
+ addEventListener('resize',scrub);
+ scrub();
+}
+
+// A scope with one return per record. The positions are illustrative.
+{
+ const screen=$('.scope canvas'),ctx=screen.getContext('2d');
+ const steps=[250,98,19];
+ const captions=[
+  'We chose the job boards. Scout read 250 posts in Telegram Web.',
+  '98 vacancies matched our brief. A company could have more than one opening.',
+  'Scout found 19 people at the hiring companies on LinkedIn. Our team reviewed the shortlist before reaching out.'
+ ];
+ const keys=[...document.querySelectorAll('[data-stop],[data-stage]')];
+ let stage=0,angle=2*Math.PI-.8,frame,last=0,visible=false,paused=reduced.matches;
+ let seed=37;
+ const random=()=> (seed=seed*16807%2147483647)/2147483647;
+ const returns=Array.from({length:250},()=>{
+  const a=random()*Math.PI*2,r=Math.sqrt(random())*315;
+  return {x:Math.cos(a)*r,y:Math.sin(a)*r,a};
+ });
+ const grid=document.createElement('canvas');
+ grid.width=grid.height=700;
+ const g=grid.getContext('2d');
+ g.translate(350,350);
+ const glow=g.createRadialGradient(-100,-90,0,0,0,352);
+ glow.addColorStop(0,'#28574a');glow.addColorStop(.85,'#12332a');glow.addColorStop(1,'#071813');
+ g.fillStyle=glow;g.fillRect(-350,-350,700,700);
+ g.strokeStyle='#a0e7a964';g.lineWidth=1.4;
+ for(let r=65;r<=325;r+=65){
+  g.beginPath();g.arc(0,0,r,0,2*Math.PI);g.stroke();
+ }
+ for(let n=0;n<120;n++){
+  g.rotate(Math.PI/60);
+  g.beginPath();g.moveTo(0,n%10?315:0);g.lineTo(0,325);g.stroke();
+ }
+ ctx.translate(350,350);
+ function paint(){
+  ctx.drawImage(grid,-350,-350);
+  ctx.save();ctx.rotate(angle);
+  for(let i=0;i<70;i++){
+   ctx.fillStyle='rgba(148,255,151,'+(.27*(1-i/70))+')';
+   ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,327,-(i+1)*.014,-i*.014);ctx.fill();
+  }
+  ctx.fillStyle='#c0ffb8';ctx.fillRect(0,-1,330,3);
+  ctx.restore();
+  for(let i=0;i<steps[stage];i++){
+   const {x,y,a}=returns[i];
+   const heat=Math.exp(-((angle-a+2*Math.PI)%(2*Math.PI))*1.6);
+   const size=3+stage*1.7+heat*3;
+   ctx.fillStyle='rgba(157,255,148,'+(.10+heat*.25)+')';
+   ctx.beginPath();ctx.arc(x,y,size*2.1,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='rgba(199,255,171,'+(.58+heat*.42)+')';
+   ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fill();
+  }
+  ctx.fillStyle='#fff1';ctx.beginPath();ctx.ellipse(-98,-208,179,64,-.44,0,2*Math.PI);ctx.fill();
+ }
+ function loop(now){
+  if(now-last>=33){
+   angle=(angle+Math.min(60,now-last)*.00125+2*Math.PI)%(2*Math.PI);
+   last=now;paint();
+  }
+  frame=requestAnimationFrame(loop);
+ }
+ function motion(){
+  cancelAnimationFrame(frame);
+  $('#pause').textContent=paused?'Play radar':'Pause radar';
+  if(visible&&!paused)frame=requestAnimationFrame(loop);
+ }
+ function select(n){
+  stage=n;clickSound(260+n*65);
+  keys.forEach(key=>key.setAttribute('aria-pressed',Number(key.dataset.stage??key.dataset.stop)===stage));
+  $('#caption').textContent=captions[stage];paint();
+ }
+ keys.forEach(key=>key.onclick=()=>select(Number(key.dataset.stage??key.dataset.stop)));
+ $('#dial').onclick=()=>select((stage+1)%3);
+ $('#pause').onclick=()=>{paused=!paused;motion()};
+ reduced.addEventListener('change',()=>{paused=reduced.matches;motion()});
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;motion()}).observe(screen);
+ paint();motion();
+}
+{
+ const video=$('#reel video'), play=$('#play'), still=$('#enlarge'), viewer=$('#viewer');
+ const shots=[...document.querySelectorAll('.shots button')];
+ function playDemo(){
+  if(video.ended)video.currentTime=0;
+  video.controls=true;
+  video.play().catch(()=>{play.textContent='Play demo';play.hidden=false});
+ }
+ play.onclick=playDemo;
+ $('#demo').onclick=()=>{
+  loadTool(true);
+  shots[0].click();
+  video.currentTime=0;
+  playDemo();
+ };
+ video.onplay=()=>{video.controls=true;play.hidden=true};
+ video.onerror=()=>{play.hidden=true;shots[0].disabled=true;shots[1].click()};
+ video.onended=()=>{video.controls=false;play.hidden=false;play.textContent='↻ Replay demo'};
+ shots.forEach((button,i)=>button.onclick=()=>{
+  clickSound();video.pause();video.controls=false;
+  shots.forEach(b=>b.setAttribute('aria-pressed',b===button));
+  video.hidden=i!==0;play.hidden=i!==0;still.hidden=i===0;
+  play.textContent=video.currentTime&&!video.ended?'Resume demo':'Play 35s demo';
+  if(i){
+   const img=still.querySelector('img');
+   img.src=['','gtm-leads.png','gtm-draft.png','gtm-results.png'][i];
+   img.alt=['','GTM Leads showing four people for review','LinkedIn invitation and follow-ups for Lea Park','GTM results showing Lea’s reply and a finished sequence'][i];
+  }
+  $('#projection').textContent=['Campaign walkthrough','Choose a buyer','Approve the messages','Review the reply'][i];
+ });
+ still.onclick=()=>{
+  const img=still.querySelector('img');
+  viewer.querySelector('img').src=img.src;
+  viewer.querySelector('img').alt=img.alt;
+  viewer.showModal();
+ };
+ viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+ const channels=[...document.querySelectorAll('[data-channel]')];
+ const notes=[
+  $('#network').textContent,
+  'Scout finds people on LinkedIn and sends approved invitations, messages, follow-ups and InMail.',
+  'Scout researches public posts on X to find people describing a problem your product solves.',
+  'Scout researches Reddit discussions to find buying questions and see which alternatives people recommend.'
+ ];
+ channels.forEach((btn,i)=>btn.onclick=()=>{
+  clickSound();channels.forEach(b=>b.setAttribute('aria-pressed',b===btn));
+  $('#network').textContent=notes[i];
+ });
+}
+</script>
+</body>
+</html>
