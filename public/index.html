@@ -20,17 +20,17 @@
 <meta property="og:site_name" content="Mouline">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://mouline.co.uk/">
-<meta property="og:title" content="Nova, an AI agent in Slack for your team's repeated work">
-<meta property="og:description" content="Mention @Nova in a Slack thread and she does the task your team repeats every week. Free for 7 days, no card.">
+<meta property="og:title" content="Nova, the AI worker for your operations team">
+<meta property="og:description" content="Give her a recurring job. She does it in your own tools, learns your team's way of working, and reports what each run cost.">
 <meta property="og:image" content="https://mouline.co.uk/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mouline. Nova does your team's repeated work, from a Slack thread.">
+<meta property="og:image:alt" content="Mouline. Nova, the AI worker for your operations team.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nova, an AI agent in Slack for your team's repeated work">
-<meta name="twitter:description" content="Mention @Nova in a Slack thread and she does the task your team repeats every week. Free for 7 days, no card.">
+<meta name="twitter:title" content="Nova, the AI worker for your operations team">
+<meta name="twitter:description" content="Give her a recurring job. She does it in your own tools, learns your team's way of working, and reports what each run cost.">
 <meta name="twitter:image" content="https://mouline.co.uk/og-cover.png">
-<meta name="twitter:image:alt" content="Mouline. Nova does your team's repeated work, from a Slack thread.">
+<meta name="twitter:image:alt" content="Mouline. Nova, the AI worker for your operations team.">
 
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23f6f2e9'/%3E%3Ccircle cx='20' cy='20' r='15.5' fill='none' stroke='%231c1a16' stroke-width='2'/%3E%3Cpath d='M8.4 9.6 Q24 16 31.2 31.4' fill='none' stroke='%231c1a16' stroke-width='1.7'/%3E%3Cpath d='M5.2 16.8 Q19 22 28.4 34' fill='none' stroke='%23bb3a2b' stroke-width='1.7'/%3E%3Cpath d='M8.4 30.4 Q24 24 31.2 8.6' fill='none' stroke='%231c1a16' stroke-width='1.7'/%3E%3Cpath d='M5.2 23.2 Q19 18 28.4 6' fill='none' stroke='%23bb3a2b' stroke-width='1.7'/%3E%3C/svg%3E">
@@ -435,6 +435,17 @@ section .lede{margin:16px 0 0}
 .tlink:hover{text-decoration:underline}
 .handoff{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red);font-weight:600;white-space:nowrap}
 .handoff:hover{color:var(--red)}
+/* the "send this to your Slack admin" popup */
+dialog.admin-dlg{max-width:min(520px,calc(100vw - 32px));width:100%;border:1px solid var(--rule-strong);border-radius:10px;background:var(--card);color:var(--ink);padding:30px 30px 26px;box-shadow:0 30px 60px -20px rgba(28,26,22,.45)}
+dialog.admin-dlg::backdrop{background:rgba(28,26,22,.45)}
+.admin-dlg h3{font-size:25px;line-height:1.2;margin:0 34px 10px 0}
+.admin-dlg p{font-size:15.5px;color:var(--ink-soft);margin:0 0 14px}
+.admin-dlg ol{margin:0 0 20px;padding-left:22px;font-size:15.5px}
+.admin-dlg li{margin-bottom:8px}
+.admin-dlg code{font-family:var(--mono);font-size:13.5px;background:var(--paper-2);padding:1px 5px;border-radius:3px}
+.admin-dlg .cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.admin-dlg .dlg-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;background:transparent;font-size:24px;line-height:1;color:var(--ink-faint);cursor:pointer;border-radius:6px}
+.admin-dlg .dlg-x:hover{color:var(--ink);background:var(--paper-2)}
 .mention{background:#e8f5fa;color:#1264a3;border-radius:3px;padding:0 3px;font-weight:700}
 
 /* hero */
@@ -1080,6 +1091,7 @@ h3{font-weight:600;letter-spacing:-0.01em}
         <a class="btn addslack big" href="https://control.mouline.co.uk/install" data-loc="hero"><span class="sl" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52z"/><path fill="#E01E5A" d="M6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834z"/><path fill="#36C5F0" d="M8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834z"/><path fill="#2EB67D" d="M17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52z"/><path fill="#ECB22E" d="M15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></span>Add Nova to Slack</a>
         <span class="cta-terms">Free for 7 days, no card</span>
       </div>
+      <p class="hero-note">Works in Slack and in <a href="#integrations">Microsoft Teams</a>.</p>
     </div>
 
     <figure class="figure" id="demo">
@@ -1241,7 +1253,7 @@ h3{font-weight:600;letter-spacing:-0.01em}
     <div class="sec-copy">
       <h2>Secure and isolated</h2>
       <p class="lede">Nova never sees a password. <b>Shadow Broker</b> holds the keys to your tools, lets through only what you allowed and records every request.</p>
-      <p class="sec-link"><a class="handoff" href="mailto:?subject=Can%20we%20add%20Nova%20to%20our%20Slack%3F&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20try%20Nova%20in%20one%20of%20our%20Slack%20channels.%20It%27s%20an%20AI%20agent%20that%20does%20repeated%20tasks%20from%20a%20Slack%20thread%20and%20can%20work%20in%20our%20Google%20Sheets%2C%20Docs%20and%20Slides.%0A%0AIt%27s%20free%20for%207%20days%20with%20no%20card%2C%20then%20%2410%20per%20channel%20a%20month.%20Installing%20it%20needs%20a%20Slack%20admin%20and%20an%20Anthropic%20API%20key.%0A%0AInstall%3A%20https%3A//control.mouline.co.uk/install%0AWhat%20it%20can%20reach%3A%20https%3A//mouline.co.uk/%23security%0AHow%20setup%20works%3A%20https%3A//mouline.co.uk/get-started.html%0A%0ACould%20you%20add%20it%2C%20or%20tell%20me%20what%20you%27d%20need%20to%20see%20first%3F%0A%0AThanks" data-loc="admin">Send this to your Slack admin</a></p>
+      <p class="sec-link"><a class="handoff" href="get-started.html" aria-haspopup="dialog" aria-controls="adminDlg" data-loc="admin">Send this to your Slack admin</a></p>
     </div>
     <figure class="bk" id="bk">
       <div class="bk-stage" id="bkStage" role="img" aria-label="Nova sends each request to the broker. The broker holds the keys, passes allowed requests on to Google Sheets and Jira, and refuses a delete in Stripe.">
@@ -1490,7 +1502,7 @@ h3{font-weight:600;letter-spacing:-0.01em}
         <a class="btn addslack big" href="https://control.mouline.co.uk/install" data-loc="closing"><span class="sl" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52z"/><path fill="#E01E5A" d="M6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834z"/><path fill="#36C5F0" d="M8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834z"/><path fill="#2EB67D" d="M17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52z"/><path fill="#ECB22E" d="M15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></span>Add Nova to Slack</a>
         <a class="btn ghost big" href="get-started.html">Read the setup guide</a>
       </div>
-      <p class="fine"><a class="handoff" href="mailto:?subject=Can%20we%20add%20Nova%20to%20our%20Slack%3F&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20try%20Nova%20in%20one%20of%20our%20Slack%20channels.%20It%27s%20an%20AI%20agent%20that%20does%20repeated%20tasks%20from%20a%20Slack%20thread%20and%20can%20work%20in%20our%20Google%20Sheets%2C%20Docs%20and%20Slides.%0A%0AIt%27s%20free%20for%207%20days%20with%20no%20card%2C%20then%20%2410%20per%20channel%20a%20month.%20Installing%20it%20needs%20a%20Slack%20admin%20and%20an%20Anthropic%20API%20key.%0A%0AInstall%3A%20https%3A//control.mouline.co.uk/install%0AWhat%20it%20can%20reach%3A%20https%3A//mouline.co.uk/%23security%0AHow%20setup%20works%3A%20https%3A//mouline.co.uk/get-started.html%0A%0ACould%20you%20add%20it%2C%20or%20tell%20me%20what%20you%27d%20need%20to%20see%20first%3F%0A%0AThanks" data-loc="closing">Not the Slack admin? Send this to yours</a></p>
+      <p class="fine"><a class="handoff" href="get-started.html" aria-haspopup="dialog" aria-controls="adminDlg" data-loc="closing">Not the Slack admin? Send this to yours</a></p>
     </div>
     <div class="team" id="team">
       <div class="founders">
@@ -1508,6 +1520,22 @@ h3{font-weight:600;letter-spacing:-0.01em}
   </div>
 </section>
 </main>
+
+<dialog class="admin-dlg" id="adminDlg" aria-labelledby="adminDlgTitle">
+  <button class="dlg-x" type="button" aria-label="Close">×</button>
+  <h3 id="adminDlgTitle">What your Slack admin does</h3>
+  <p>Installing Nova takes a Slack workspace admin and an Anthropic API key. It's three steps:</p>
+  <ol>
+    <li>Open <b>Add Nova to Slack</b> and approve the permissions Slack shows.</li>
+    <li>Sign in to Nova's dashboard and paste the Anthropic key in <b>Settings</b>.</li>
+    <li>In a channel, run <code>/invite @Nova</code> and <code>/nova channel add</code>.</li>
+  </ol>
+  <p>Free for 7 days with no card, then $10 per channel a month. The setup guide has every step with screenshots.</p>
+  <div class="cta-row">
+    <a class="btn" href="https://mouline.co.uk/get-started.html" data-loc="admin-dialog">Open the setup guide</a>
+    <button class="btn ghost" type="button" id="adminCopy" data-url="https://mouline.co.uk/get-started.html">Copy link for your admin</button>
+  </div>
+</dialog>
 
 <div class="stickybar" id="stickybar" aria-hidden="true">
   <a class="btn addslack " href="https://control.mouline.co.uk/install" data-loc="sticky"><span class="sl" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52z"/><path fill="#E01E5A" d="M6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834z"/><path fill="#36C5F0" d="M8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834z"/><path fill="#2EB67D" d="M17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52z"/><path fill="#ECB22E" d="M15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></span>Add Nova to Slack</a>
@@ -1545,6 +1573,7 @@ h3{font-weight:600;letter-spacing:-0.01em}
     <div>
       <h4>Talk to us</h4>
       <ul>
+        <li><a href="team.html">Team</a></li>
         <li><a href="mailto:founders@mouline.work" data-loc="footer">founders@mouline.work</a></li>
         <li><a href="https://calendar.app.google/oUFUi6YCjYuzDyt58" target="_blank" rel="noopener" data-loc="footer">Book a call</a></li>
       </ul>
@@ -1633,6 +1662,21 @@ window.NOVA_AVATAR = 'img/nova-avatar.jpg';
     entries.forEach(function(e){ if(e.isIntersecting && !played){ played = true; play(); } });
   },{threshold:.2});
   demoIO.observe(document.getElementById('slack'));
+
+  /* "Send this to your Slack admin" opens a popup; without JS the link is the setup guide */
+  var dlg = document.getElementById('adminDlg');
+  if (dlg && dlg.showModal) {
+    document.querySelectorAll('a.handoff').forEach(function(a){
+      a.addEventListener('click', function(e){ e.preventDefault(); dlg.showModal(); });
+    });
+    dlg.querySelector('.dlg-x').addEventListener('click', function(){ dlg.close(); });
+    dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+    var copy = document.getElementById('adminCopy');
+    copy.addEventListener('click', function(){
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(copy.getAttribute('data-url')).then(function(){ copy.textContent = 'Link copied'; });
+    });
+  }
 
   /* the two founders swap places at random, the same way in every place they appear */
   if (Math.random() < 0.5) document.querySelectorAll('.faces, .final .founders').forEach(function(g){ g.appendChild(g.children[0]); });
