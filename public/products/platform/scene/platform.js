@@ -1,5 +1,5 @@
 // Cutaway of the shared Platform. Dimensions are in model units, with Y up.
-import {studio} from './studio.js?v=b3144df';
+import {studio} from './studio.js?v=84a1424';
 import * as T from './three.js?v=b3144df';
 
 export function mount(canvas) {

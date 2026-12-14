@@ -1165,7 +1165,7 @@ const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
     canvas.tabIndex=-1;
   }
   function start() {
-    import('./scene/platform.js?v=b3144df').then(({mount})=>{
+    import('./scene/platform.js?v=84a1424').then(({mount})=>{
       rig=mount(canvas);
       if(step) rig.go(step,flags(),result(),true);
       canvas.tabIndex=0;
