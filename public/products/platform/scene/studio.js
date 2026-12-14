@@ -1,5 +1,5 @@
 // Shared studio lighting, materials and fabrication primitives for the product models.
-import * as T from './three.js';
+import * as T from './three.js?v=b3144df';
 
 export function studio(canvas) {
   const pi = Math.PI, v = (...a)=>new T.Vector3(...a);

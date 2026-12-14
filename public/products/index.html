@@ -319,7 +319,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
     <div class="ctas"><a class="btn" href="#products">Explore products ↓</a><a class="btn alt" href="#example">See an example</a></div>
   </div>
   <figure>
-    <div class="view" role="img" aria-label="Miniature workshop with Nova and Frank, a Forge press and a tool rack on Platform."><canvas aria-hidden="true"></canvas><img src="model.webp" alt="" fetchpriority="high"></div>
+    <div class="view" role="img" aria-label="Miniature workshop with Nova and Frank, a Forge press and a tool rack on Platform."><canvas aria-hidden="true"></canvas><img src="model.webp?v=b3144df" alt="" fetchpriority="high"></div>
     <figcaption>
       <div class="choices" role="group" aria-label="Model views"><button type="button" aria-pressed="true">Overview</button><button type="button" aria-pressed="false">Nova + Muses</button><button type="button" aria-pressed="false">Forge</button><button type="button" aria-pressed="false">Tools</button><button type="button" aria-pressed="false">Platform</button></div>
       <div class="readout" aria-live="polite"><span>Choose a station to see how it works.</span><span hidden>Nova handles requests. Muses look after recurring jobs. <a href="nova/">Meet Nova →</a> &nbsp; <a href="nova/#ft-muses">Muses →</a></span><span hidden>Forge builds and updates tools from your brief. <a href="forge/">Explore Forge →</a></span><span hidden>You and your agents can use the same tool. <a href="tools/">Explore Tools →</a></span><span hidden>Platform applies your rules to every agent. <a href="platform/">Explore Platform →</a></span></div>
@@ -388,7 +388,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
   </div>
 </footer>
 <script type="module">
-import {exhibit} from './platform/scene/studio.js';
+import {exhibit} from './platform/scene/studio.js?v=b3144df';
 // Yaw, elevation, target height, width, focus X/Z and press travel.
 const poses=[
   [.43,.41,2.28,13.7,.18,.1,0],
@@ -521,7 +521,7 @@ buttons.forEach((button,i)=>button.onclick=()=>{
   canvas.parentNode?.classList.toggle('detail',buttons.length>2&&i>0&&i<4);
   buttons.forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);notes[j].hidden=i!==j});
   if(select)select(i);
-  else still.src=i?'model-'+i+'.webp':'model.webp';
+  else still.src=i?'model-'+i+'.webp':'model.webp?v=b3144df';
   const caption=button.closest('figcaption');
   if(caption.getBoundingClientRect().bottom>innerHeight)caption.scrollIntoView({block:'nearest'});
 });

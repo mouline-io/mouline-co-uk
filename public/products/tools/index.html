@@ -649,9 +649,9 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
   </div>
   <figure class="projector">
    <div class="display">
-    <video playsinline preload="none" poster="gtm-leads.png" src="campaign.mp4" aria-describedby="transcript" aria-label="GTM campaign from setup to results with simulated LinkedIn activity"></video>
+    <video playsinline preload="none" poster="gtm-leads.png?v=b3144df" src="campaign.mp4" aria-describedby="transcript" aria-label="GTM campaign from setup to results with simulated LinkedIn activity"></video>
     <button id="play" aria-label="Play GTM screen recording">▶ &nbsp; Play 35s demo</button>
-    <button hidden id="enlarge" aria-label="Enlarge screenshot"><img src="gtm-leads.png" loading="lazy" alt="GTM lead review"><span>Enlarge ↗</span></button>
+    <button hidden id="enlarge" aria-label="Enlarge screenshot"><img src="gtm-leads.png?v=b3144df" loading="lazy" alt="GTM lead review"><span>Enlarge ↗</span></button>
    </div>
    <figcaption class="rail"><span id="projection">Campaign walkthrough</span><i></i></figcaption>
   </figure>
@@ -1187,7 +1187,7 @@ if(!reduced.matches){
   play.textContent=video.currentTime&&!video.ended?'Resume demo':'Play 35s demo';
   if(i){
    const img=still.querySelector('img');
-   img.src=['','gtm-leads.png','gtm-draft.png','gtm-results.png'][i];
+   img.src=['','gtm-leads.png?v=b3144df','gtm-draft.png','gtm-results.png'][i];
    img.alt=['','GTM Leads showing four people for review','LinkedIn invitation and follow-ups for Lea Park','GTM results showing Lea’s reply and a finished sequence'][i];
   }
   $('#projection').textContent=['Campaign walkthrough','Choose a buyer','Approve the messages','Review the reply'][i];

@@ -321,7 +321,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
     <div class="ctas"><a class="btn" href="https://calendar.app.google/oUFUi6YCjYuzDyt58">Talk to a founder ↗</a><a class="btn alt" href="#cases">See our work ↓</a></div>
   </div>
   <figure>
-    <div class="view" role="img" aria-label="A blueprint of the GTM lead approval screen on a drafting board."><canvas aria-hidden="true"></canvas><img src="model.webp" alt="" fetchpriority="high"></div>
+    <div class="view" role="img" aria-label="A blueprint of the GTM lead approval screen on a drafting board."><canvas aria-hidden="true"></canvas><img src="model.webp?v=b3144df" alt="" fetchpriority="high"></div>
     <figcaption>
       <div class="choices" role="group" aria-label="Model views"><button type="button" aria-pressed="true">Blueprint</button><button type="button" aria-pressed="false">Working tool</button></div>
       <div class="readout" aria-live="polite"><span>GTM · Decide who to contact before sending a message.</span><span hidden>GTM · Review the leads in the working interface. <a href="../products/tools/#reel">Watch demo →</a></span></div>
@@ -419,7 +419,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
   </div>
 </footer>
 <script type="module">
-import {exhibit} from '../products/platform/scene/studio.js';
+import {exhibit} from '../products/platform/scene/studio.js?v=b3144df';
 const poses=[[-.32,.81,1.36,14.25,0,0,0],[-.07,1.08,1.37,12.3,0,0,1]];
 const build=async({scene,pi,group,object,paint,mat,box,bolt,cylinder,cable,anchoring,decal,batch,ivory,white,putty,black,red,pine,steel,chrome,brass,inside,rubber},T)=>{
   const board=group(scene,0,1.61,0);
@@ -456,7 +456,7 @@ const build=async({scene,pi,group,object,paint,mat,box,bolt,cylinder,cable,ancho
   object(pencil,new T.CylinderGeometry(.002,.039,.17,12),black,0,0,3.23).rotation.x=pi/2;
   for(let z of [-2,2])box(board,brass,5,.17,z,.57,.1,.3,.024);
   batch(pencil);batch(board);
-  const shot=new Image();shot.src='../products/tools/gtm-leads.png';await shot.decode();
+  const shot=new Image();shot.src='../products/tools/gtm-leads.png?v=b3144df';await shot.decode();
   // Keep the actual review controls legible on a narrow drawing board.
   const screen=canvas.clientWidth<520 ? paint(540,338,c=>{
     c.fillStyle='#f3f0e9';c.fillRect(0,0,540,338);
@@ -593,7 +593,7 @@ buttons.forEach((button,i)=>button.onclick=()=>{
   view.setAttribute('aria-label',i?'GTM lead review screen with Approve and Reject controls.':blueprintLabel);
   buttons.forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);notes[j].hidden=i!==j});
   if(select)select(i);
-  else still.src=i?'model-'+i+'.webp':'model.webp';
+  else still.src=i?'model-'+i+'.webp':'model.webp?v=b3144df';
   const caption=button.closest('figcaption');
   if(caption.getBoundingClientRect().bottom>innerHeight)caption.scrollIntoView({block:'nearest'});
 });
