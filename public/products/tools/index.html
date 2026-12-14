@@ -12,17 +12,17 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tools for Nova and Muses | Mouline</title>
-<meta name="description" content="See how Mouline builds tools in Forge for your team, Nova and Muses. Watch GTM run an outreach campaign and try the lead review yourself.">
+<meta name="description" content="Explore tools built in Forge. Try GTM for outreach, see how ASR transcribes calls for Nova, or explore a blueprint for your own tool.">
 <link rel="canonical" href="https://mouline.co.uk/products/tools/">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Watch a campaign from setup to first reply. Try the app, ask Nova or preview a scheduled Muse briefing.">
-<meta property="og:image:alt" content="A red GTM cartridge made in Forge, above a console with keys for App, Nova and Muses.">
+<meta property="og:description" content="Try GTM for outreach, ASR for calls, or design your own tool with Forge.">
+<meta property="og:image:alt" content="GTM, ASR and a Forge blueprint cartridge above a console with keys for App, Nova and Muses.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Tools for Nova and Muses">
 <meta property="og:url" content="https://mouline.co.uk/products/tools/">
-<meta property="og:image" content="https://mouline.co.uk/products/tools/preview.png">
+<meta property="og:image" content="https://mouline.co.uk/products/tools/preview.png?v=forge">
 <link rel="icon" href="../../logo-mark-128.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +52,7 @@ button{padding:0;cursor:pointer;color:inherit;border:0;background:none}
 :focus-visible{outline:3px solid #c34329;outline-offset:5px}
 .wrap{width:min(88%,1260px);margin:auto}
 .sitenav{background:#f6f2e9f2;backdrop-filter:blur(16px);position:sticky;top:0;z-index:8;border-bottom:1px solid var(--line)}
-.sitenav .wrap,.brand,.nav-links,.primary,.text-link,.actions,.eyeline,.sound,.legend{display:flex;align-items:center}
+.sitenav .wrap,.brand,.nav-links,.primary,.text-link,.actions,.eyeline,.legend{display:flex;align-items:center}
 .sitenav .wrap{height:74px;gap:40px}
 .brand{font:600 27px/1 'Fraunces',Georgia,serif;gap:10px;letter-spacing:-.04em}
 .brand .mark{width:33px}
@@ -89,10 +89,6 @@ h1 span{color:var(--heat)}
 .device img,.slot,.screen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .flex-cord{position:absolute;top:62.1%;left:99.35%;width:65vw;height:3.31%;transform-origin:0 50%;transform:rotate(-23deg);background:linear-gradient(#ea5a46,#fa7462 14%,#ef5438 30%,#de3406 49%,#c62502 66%,#d24629 90%,#d67a66);border-radius:0}
 .slot{clip-path:polygon(0 -10%,100% -10%,100% 64.85%,0 39.2%)}
-.module,.cartridge{translate:0 -2.1cqw;transition:translate .66s cubic-bezier(.22,1.25,.45,1)}
-.console.loaded :is(.module,.cartridge){translate:0 11.6cqw;transition-timing-function:cubic-bezier(.52,0,.37,1.06);transition-duration:.45s}
-.console{container-type:inline-size}
-.module{transition-property:translate,transform}
 .zone{position:absolute;-webkit-tap-highlight-color:transparent;border-radius:12%;cursor:pointer}
 .cartridge{left:32%;top:6%;width:37%;height:39%;transform:skewY(11.87deg);transform-origin:0 0}
 .key{left:35.7%;top:51.9%;width:10.3%;height:6.6%;transform:matrix(1,.21,-.94,1,0,0);border-radius:13%}
@@ -103,12 +99,6 @@ h1 span{color:var(--heat)}
 .dial:hover{box-shadow:0 0 0 2px #fffa}
 .lamp{fill:none;stroke:transparent;stroke-width:3.6;stroke-linecap:round}
 [data-mode=nova] .nova-led,[data-mode=muse] .muse-led{stroke:#ff4612;filter:drop-shadow(0 0 4px #ff4600)}
-.legend{justify-content:space-between;gap:10px;margin:-4.4% 11% 0 13.8%;font-size:14px;font-weight:500;color:#615d55;position:relative}
-.sound{gap:7px;white-space:nowrap;min-height:38px}
-.sound:hover{color:var(--red)}
-.sound[aria-pressed=false] .on,.sound[aria-pressed=true] .off{display:none}
-#instruction{display:flex;align-items:center;gap:9px}
-#instruction:before{content:"";width:7px;height:7px;flex:none;background:var(--heat);border-radius:50%}
 /* GTM run */
 .example{background:#eee9dd;border-top:1px solid var(--line);overflow:hidden}
 .example-grid,.build-grid{display:grid;grid-template-columns:42% 52%;gap:6%;align-items:center;padding-block:clamp(80px,8vw,140px)}
@@ -156,7 +146,6 @@ h2{font-size:clamp(40px,4.28vw,62px);letter-spacing:-.035em;font-weight:800;line
   .stage{grid-template-columns:48% 52%}
   .console{width:119%;margin-left:-9%}
   .intro p{max-width:35ch}
-  .legend{font-size:12px}
   .sitenav .wrap,.nav-links{gap:24px}
   .example-grid{grid-template-columns:41% 54%;gap:5%}
   .queue{gap:5px}
@@ -170,7 +159,6 @@ h2{font-size:clamp(40px,4.28vw,62px);letter-spacing:-.035em;font-weight:800;line
   h1{font-size:5.9vw}
   .intro .actions{gap:18px}
   .primary{font-size:15px;padding:13px 18px}
-  .legend{margin-inline:10% 13%;font-size:11px}
   .nav-links{display:none}
   .nav-cta{margin-left:auto}
   .nav-toggle{display:grid;place-items:center;width:40px;height:44px}
@@ -208,7 +196,6 @@ h2{font-size:clamp(40px,4.28vw,62px);letter-spacing:-.035em;font-weight:800;line
   .text-link{font-size:14px}
   .hero:before{mask-image:radial-gradient(ellipse 65% 38% at 60% 75%,black,transparent)}
   .console{width:122%;margin-left:-10.4%}
-  .legend{margin:-2% 13% 0 9%;font-size:12px}
   .key::after{content:"";position:absolute;inset:-23% -7%}
   .dial::after{content:"";position:absolute;inset:-7%}
   .flex-cord{width:40vw}
@@ -235,7 +222,6 @@ h2{font-size:clamp(40px,4.28vw,62px);letter-spacing:-.035em;font-weight:800;line
   .intro .actions{gap:14px}
   .primary{font-size:14px;padding:11px 13px;gap:7px}
   .text-link{font-size:13px;gap:4px}
-  .legend{font-size:11px}
   .queue div{font-size:11px}
   .gtm-title{font-size:16px}
 }
@@ -247,7 +233,7 @@ h2{font-size:clamp(40px,4.28vw,62px);letter-spacing:-.035em;font-weight:800;line
 .bar{transform-box:fill-box;transform-origin:center;animation:pulse 1s ease-in-out alternate infinite}
 @keyframes pulse{0%,100%{transform:scaleY(.86)}35%{transform:scaleY(.38)}70%{transform:scaleY(1.03)}}
 @media(prefers-reduced-motion:no-preference){
-  .console:not(.loaded) .module{animation:float 4.5s ease-in-out infinite}
+  .console:not(.loaded) .selected .module{animation:float 4.5s ease-in-out infinite}
   @keyframes float{50%{transform:translateY(-1.1%)}}
 }
 @media(prefers-reduced-motion:reduce){.bar{animation:none}}
@@ -256,20 +242,16 @@ h2{font-size:clamp(40px,4.28vw,62px);letter-spacing:-.035em;font-weight:800;line
 .choices{scroll-margin-top:16px}
 .key:hover{box-shadow:0 0 15px 4px #ff773b4d;outline:1px solid #ff683963}
 .key:active{background:#4c230926}
-.console:not(.loaded):has(.cartridge:hover) .module{translate:0 -3cqw}
 @media(min-width:761px) and (max-height:790px){
   .stage{padding-block:25px}
-  .legend{margin-top:-6%}
 }
 @media(min-width:761px) and (max-width:980px){
   .example h2{font-size:3.88vw}
 }
 @media(max-width:760px){
   .choices{scroll-margin-top:8px}
-  .legend{font-size:12px}
 }
 @media(max-width:365px){
-  .legend{font-size:11px}
   .intro .actions{gap:11px}
   .primary{padding-inline:10px}
 }
@@ -462,6 +444,155 @@ body:has(#viewer[open]){overflow:hidden}
  .tray{margin-top:-5%}
  #reading p{font-size:14px}
 }
+/* Interchangeable cartridges share the same slot, controls and display. */
+.cassette{position:absolute;inset:0;transform-origin:50% 25%;pointer-events:none;--park:translate(var(--side,32.3%),-6%) scale(.55);--hover:translateY(-2.1cqw);--seated:translateY(11.6cqw)}
+.cassette.left{--side:-32.3%}
+.cassette.selected{transform:var(--hover);z-index:1}
+.cassette:not(.selected){transform:var(--park)}
+.loaded .cassette.selected{transform:var(--seated)}
+.cassette .cartridge{pointer-events:auto}
+.cassette img{transition:translate .22s ease}
+.cassette:not(.selected):has(:hover,:focus-visible) img{translate:0 -1.1cqw}
+.cassette:has(:focus-visible) .cartridge{outline-offset:6px}
+.console{container-type:inline-size}
+.tool-picker{display:flex;align-items:center;gap:5px;margin:0 auto;width:fit-content;border-radius:14px;background:#ede8dd;border:1px solid #d9d1bf;padding:4px}
+.tool-picker button{display:flex;gap:9px;align-items:center;color:var(--soft);font-size:14px;min-height:44px;padding:9px 12px;border-radius:10px;font-weight:500}
+.tool-picker button:before{content:"";display:block;width:10px;height:12px;border-radius:2px;background:linear-gradient(#ffffff44,transparent 40%),var(--chip);box-shadow:inset 0 -2px #0002}
+[data-tool=gtm]{--chip:#f3401d}
+[data-tool=asr]{--chip:#2e71df}
+.tool-picker [data-tool=forge]:before{content:"+";background:#163962;color:white;box-shadow:0 0 0 2px #d6ccb6;font:700 11px/12px var(--mono)}
+.tool-picker button[aria-pressed=true]{color:white;background:var(--ink);box-shadow:0 2px 4px #33271422}
+.tool-picker button:hover:not([aria-pressed=true]){background:#e1d9ca}
+.tool-picker b{font-weight:700}
+.tool-picker small{font-size:13px}
+.legend{position:relative;justify-content:center;margin:-5.5% 0 0;color:var(--soft)}
+#instruction{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+
+.intro>div{max-width:100%}
+.intro .primary svg{flex:none}
+#change-tool{display:block;color:var(--paper);margin-top:24px;text-decoration:underline;text-underline-offset:5px;padding-block:9px}
+#change-tool:hover{color:#ffad91}
+@media(max-width:1120px){
+ .tool-picker{display:grid;grid-template-columns:repeat(3,1fr);width:min(94%,390px)}
+ .tool-picker button{display:grid;grid-template-columns:auto auto;justify-content:center;gap:2px 7px;padding:7px 3px}
+ .tool-picker small{grid-column:1/-1;font-size:12px}
+}
+@media(max-width:760px){
+ .console{width:113%;margin-left:-6.5%}
+ .legend{margin:-3% 0 0}
+
+ .cassette{--park:translate(var(--side,31.5%),-6%) scale(.54)}
+ .cassette.left{--side:-31.5%}
+ .intro .actions{gap:9px}
+ .intro .primary{font-size:14px;padding-inline:15px}
+}
+@media(max-width:370px){.tool-picker button{font-size:12px;padding-inline:7px}.tool-picker small{font-size:11px}.intro .primary{font-size:13px;padding-inline:10px}}
+/* The blueprint uses the same grid as the cartridge label. */
+#blueprint{background-color:#0b335e;color:var(--card);background-image:linear-gradient(90deg,#b0ebff0c 1px,transparent 1px),linear-gradient(#b0ebff0c 1px,transparent 1px),radial-gradient(ellipse at 80% 45%,#18528a,transparent 75%);background-size:24px 24px,24px 24px,100% 100%}
+#blueprint .lead{color:#e2eefa}
+.job-list{display:grid;margin:26px 0 17px;border-bottom:1px solid #ffffff52}
+.job-list button{display:flex;align-items:center;text-align:left;gap:10px;padding:16px 10px;border-top:1px solid #ffffff52;font-weight:600}
+.job-list button:before{content:'';border-radius:50%;width:14px;height:14px;flex:none;border:1px solid #d2e5ff}
+.job-list button[aria-pressed=true]:before{background:#fff;box-shadow:inset 0 0 0 3px #103967}
+.job-list button[aria-pressed=true]:after{content:'→';margin-left:auto}
+.job-list button:hover,.job-list button[aria-pressed=true]{background:#ffffff19}
+.review-rule{display:flex;align-items:center;gap:12px;font-size:16px;cursor:pointer;padding:10px}
+#review{width:20px;height:20px;accent-color:var(--paper);flex:none;margin:0}
+.drawing{position:relative;padding:clamp(14px,2.6vw,40px) clamp(14px,2.6vw,40px) 0;border:1px solid #afdafa94}
+.drawing:before,.drawing:after{content:'+';color:#e1f1ff;position:absolute;font:26px/1 var(--mono)}
+.drawing:before{left:-8px;top:-14px}
+.drawing:after{right:-8px;bottom:-12px}
+.drawing-label{display:flex;justify-content:space-between;padding:16px 0;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:#d6ebff}
+#prototype{color:var(--ink);background:var(--card);box-shadow:0 16px 32px #00102b44;border-radius:14px;overflow:hidden;scroll-margin-top:100px}
+.proto-modes{padding:8px;display:grid;grid-template-columns:repeat(3,1fr);background:#e8e2d5;gap:5px}
+.proto-modes button{border-radius:8px;font-size:15px;min-height:44px;font-weight:600}
+.proto-modes button:hover{background:#fff8}
+.proto-modes button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.proto-body{padding:clamp(18px,2.4vw,36px)}
+.proto-body .eyeline{color:#225384}
+#proto-title{font-size:clamp(25px,2.4vw,36px);margin:13px 0;line-height:1.13;letter-spacing:-.035em}
+#proto-input,#proto-result{font-size:17px;line-height:1.48}
+#proto-input{color:var(--soft)}
+.change-row{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#e9eff5;padding:17px 20px;margin:22px 0;border-radius:10px;color:#154677;font-weight:500;font-size:clamp(19px,2.2vw,32px);letter-spacing:-.025em}
+#approve{margin-top:18px;min-height:46px;padding:10px 18px}
+#nova-rule{display:flex;align-items:flex-start;gap:12px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+#nova-rule img{border-radius:8px}
+#open-example{margin-top:20px;min-height:42px;color:#154677}
+#open-example:hover{text-decoration:underline}
+.proto-body[data-mode=muse] #proto-result{border-left:3px solid #164d86;margin-top:18px;padding:12px 15px;background:#e9eff5}
+.proto-body[data-mode=nova] #proto-input{color:var(--ink)}
+@media(max-width:980px){
+ .drawing-label{font-size:10px}
+ .job-list button,.review-rule{font-size:15px;padding-inline:5px}
+ #proto-input,#proto-result{font-size:16px}
+ .change-row{padding:14px}
+}
+@media(max-width:370px){
+ .drawing{padding:9px 9px 0}
+ .drawing-label{font-size:9px}
+ .proto-body{padding:16px 12px}
+}
+/* ASR sample */
+.recording{background:radial-gradient(ellipse at 16% 52%,#183c72,transparent 67%),#0e203e;color:var(--card)}
+.call-layout{display:grid;grid-template-columns:42% 51%;gap:7%;align-items:center;padding-block:clamp(72px,8vw,116px)}
+.call-layout h2{font-weight:800;font-size:clamp(39px,4.5vw,67px);line-height:1.04;letter-spacing:-.042em;margin:23px 0}
+.recording .lead{color:#e1e8f4}
+.cue time,.log-heading{font:500 13px/1.6 var(--mono)}
+.paper-log{background:var(--card);color:var(--ink);padding:26px 30px;border-radius:16px;box-shadow:0 18px 40px #0003}
+.log-heading{color:#635d51;display:flex;justify-content:space-between;text-transform:uppercase;letter-spacing:.085em;padding:0 5px 16px;border-bottom:1px dashed #c1bbae}
+.cue{display:grid;grid-template-columns:50px auto;gap:12px;width:100%;padding:17px 12px;text-align:left;border-radius:7px;line-height:1.5}
+.cue b{display:block;font-weight:700;margin-bottom:4px}
+.cue time{padding-top:2px;color:#685e52}
+.cue.cited{background:#e4edfd;box-shadow:inset 3px 0 #154aa7}
+.cue.cited time,.cue.cited b{color:#174999}
+.questions{margin:20px 0;display:flex;flex-wrap:wrap;gap:8px}
+.questions button{border:1px solid #b5d6ff73;border-radius:8px;font-size:14px;font-weight:600;padding:10px 12px;min-height:44px}
+.questions button:hover{background:#ffffff21}
+.questions button[aria-pressed=true]{background:#e4edfd;color:#103469}
+.call-thread{background:white;color:#1d1c1d;font:17px/1.45 Lato,Arial,sans-serif;border:1px solid #0002;box-shadow:0 16px 38px #36250813;border-radius:13px;overflow:hidden}
+.thread-label{display:flex;align-items:center;gap:10px;font-weight:900;padding:18px 24px;border-bottom:1px solid #ddd}
+.thread-label small{margin-left:auto;font-size:14px;font-weight:400;color:#615e61}
+.call-thread mark{color:#1264a3;background:#e8f5fa}
+.call-thread b{font-weight:900}
+#request,.call-reply{padding:23px 28px;position:relative}
+#request{padding-left:76px}
+#request:before,.call-reply.preview:before{content:'D';position:absolute;left:28px;width:36px;height:36px;display:grid;place-items:center;background:#bd3c2a;color:white;border-radius:8px;font-weight:700}
+.call-reply{display:flex;gap:12px;padding-bottom:34px}
+.call-reply img{border-radius:8px}
+.call-reply small{background:#f1f1f1;font-size:11px;font-weight:700;padding:2px 4px;color:#555}
+.call-reply.preview{padding-left:76px}
+.call-reply.preview:before{content:'M';background:#214780}
+#call-answer{white-space:pre-line;margin-top:6px}
+.paper-log .text-link{margin:14px 6px 0;padding:18px 0 4px;color:#174999;border-top:1px dashed #c1bbae}
+.paper-log .text-link:hover{text-decoration:underline}
+#evidence{white-space:pre-line;font-size:15px;margin:12px 0 0;color:#4b5665;border-left:3px solid #b1c6e3;padding-left:12px}
+.call-reply{padding-top:0}
+.call-reply.preview{padding-top:23px}
+#call-notes{scroll-margin-top:110px}
+@media(max-width:980px){
+ .call-layout{grid-template-columns:42% 54%;gap:4%}
+ .paper-log{padding:18px 15px}
+ .cue{grid-template-columns:43px auto;gap:5px;padding-inline:8px;font-size:15px}
+}
+@media(max-width:760px){
+ .call-layout{grid-template-columns:1fr;gap:30px;padding-block:54px}
+ .call-layout h2{font-size:clamp(36px,9vw,50px);margin:18px 0}
+ .call-layout .lead{font-size:16px}
+ .log-heading{font-size:11px}
+ .cue{padding-block:13px}
+ .thread-label{padding:15px;font-size:16px}
+ .thread-label small{font-size:12px}
+ .call-thread{font-size:16px}
+ .call-reply{padding:18px 14px 22px}
+ #request,.call-reply.preview{padding:18px 16px 10px 61px}
+ #request:before,.call-reply.preview:before{left:14px}
+ .call-reply.preview{padding-bottom:16px}
+}
+@media(max-width:360px){
+ .cue{padding-block:9px;line-height:1.43}
+ .paper-log{padding:13px 10px}
+}
+@media(prefers-reduced-motion:reduce){.cassette img{transition:none}}
 </style>
 <style id="mouline-ui">
 .mn-head,.mn-foot{color:#1c1a16;background:#f6f2e9;font:500 14px/1.45 "Libre Franklin",Arial,sans-serif;letter-spacing:normal;text-align:left}
@@ -589,11 +720,29 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
   <div class="wrap stage">
     <div class="intro">
       <div class="eyeline"><i class="bars" aria-hidden="true"></i>Mouline Tools</div>
-      <h1 id="title">One tool,<br>three ways<span>.</span></h1>
-      <p>We built GTM, our outreach tool, in <a href="../forge/">Forge</a>. Use the app, ask <a href="../nova/">Nova</a> in Slack or preview a daily briefing from a <a href="../nova/#ft-muses">Muse</a>.</p>
-      <div class="actions">
-        <a class="primary" href="#reel" id="demo"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2Q3 .4 4.5 1.3L14 7Q15.5 8 14 9L4.5 14.7Q3 15.6 3 14Z"/></svg>Watch the demo</a>
-        <a class="primary ghost" href="#gtm">Try it <span>↓</span></a>
+      <div id="gtm-intro">
+       <h1 id="title">Outreach,<br>three ways<span>.</span></h1>
+       <p>We built GTM, our outreach tool, in <a href="../forge/">Forge</a>. Use the app, ask <a href="../nova/">Nova</a> in Slack or preview a daily briefing from a <a href="../nova/#ft-muses">Muse</a>.</p>
+       <div class="actions">
+         <a class="primary" href="#reel" id="demo"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2Q3 .4 4.5 1.3L14 7Q15.5 8 14 9L4.5 14.7Q3 15.6 3 14Z"/></svg>Watch the demo</a>
+         <a class="primary ghost" href="#gtm">Try it <span>↓</span></a>
+       </div>
+      </div>
+      <div id="asr-intro" hidden>
+       <h1 id="asr-title">From call<br>to text<span>.</span></h1>
+       <p>Give <a href="../nova/">Nova</a> a call recording. She uses ASR, our speech recognition tool, to transcribe it. Ask what you agreed and she’ll point to the exact words.</p>
+       <div class="actions">
+        <a class="primary" href="#call" id="ask-call">Ask Nova ↓</a>
+        <a class="primary ghost" href="#call-notes">Read transcript ↓</a>
+       </div>
+      </div>
+      <div id="forge-intro" hidden>
+       <h1 id="forge-tool-title">Your tool,<br>built to fit<span>.</span></h1>
+       <p>What does your team still do by hand? Tell <a href="../nova/">Nova</a> how it works. <a href="../forge/">Forge</a> can build a tool around your process, from the first step to the final sign-off.</p>
+       <div class="actions">
+        <a class="primary" href="#blueprint">Try a blueprint ↓</a>
+        <a class="primary ghost" href="../forge/">Explore Forge ↗</a>
+       </div>
       </div>
     </div>
     <div class="console" role="group" aria-label="Interactive 3D illustration of the GTM tool built in Forge">
@@ -601,7 +750,18 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
         <div class="flex-cord" aria-hidden="true"></div>
         <img class="body" src="three.webp" alt="" width="1850" height="1517" fetchpriority="high">
         <div class="slot">
-          <img class="module" src="gtm.webp" alt="A red GTM cartridge marked Made in Forge" width="1850" height="1517" fetchpriority="high">
+          <div class="cassette selected">
+            <img class="module" src="gtm.webp" alt="" width="1850" height="1517" fetchpriority="high">
+            <button type="button" class="zone cartridge" data-tool="gtm" aria-label="Load GTM cartridge" aria-pressed="true"></button>
+          </div>
+          <div class="cassette">
+            <img class="module" src="asr.webp" alt="" width="1850" height="1517" fetchpriority="high">
+            <button type="button" class="zone cartridge" data-tool="asr" aria-label="Switch to ASR cartridge" aria-pressed="false"></button>
+          </div>
+          <div class="cassette left">
+            <img class="module" src="forge-cart.webp" alt="" width="1850" height="1517" fetchpriority="high">
+            <button type="button" class="zone cartridge" data-tool="forge" aria-label="Switch to Forge cartridge" aria-pressed="false"></button>
+          </div>
         </div>
         <svg class="screen" viewBox="0 0 1000 820" aria-hidden="true">
           <g transform="matrix(1 .21018 0 1 158 496.5)">
@@ -615,22 +775,23 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
           <path class="lamp nova-led" d="M406 437L433 442.7"/>
           <path class="lamp muse-led" d="M513 459L540 464.7"/>
         </svg>
-        <button type="button" class="zone cartridge" aria-label="Load GTM cartridge" aria-pressed="false"></button>
         <button type="button" class="zone key app-key" aria-label="Open the GTM app demo" aria-controls="output"></button>
         <button type="button" class="zone key nova-key" aria-label="Run GTM with Nova" aria-controls="output"></button>
         <button type="button" class="zone key muse-key" aria-label="Run GTM with a Muse" aria-controls="output"></button>
-        <button type="button" title="Toggle sound" class="zone dial" aria-label="Toggle sound" aria-pressed="false"></button>
+        <button type="button" title="Toggle console clicks" class="zone dial" aria-label="Console clicks" aria-pressed="false"></button>
       </div>
       <div class="legend">
+        <div class="tool-picker" role="group" aria-label="Choose a tool">
+          <button type="button" data-tool="gtm" aria-pressed="true"><b>GTM</b> <small>Outreach</small></button>
+          <button type="button" data-tool="asr" aria-pressed="false"><b>ASR</b> <small>Calls</small></button>
+          <button type="button" data-tool="forge" aria-pressed="false"><b>Forge</b> <small>Your tool</small></button>
+        </div>
         <span id="instruction" role="status">Press a key to try GTM</span>
-        <button type="button" class="sound" aria-pressed="false" aria-label="Sound">
-          <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="M16 10l5 5m-5 0 5-5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
-          <span>Sound off</span>
-        </button>
       </div>
     </div>
   </div>
 </section>
+<div id="gtm-story">
 <section id="reel" aria-label="Product demonstration">
  <div class="wrap">
   <div>
@@ -771,16 +932,95 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
   </div>
  </div>
 </section>
+</div>
+<div id="asr-story" hidden>
+ <section class="recording" id="call" aria-labelledby="call-title">
+  <div class="wrap call-layout">
+   <div>
+    <div class="eyeline"><i class="bars"></i>ASR &nbsp;/&nbsp; Sample call</div>
+    <h2 id="call-title">What did<br>we agree?</h2>
+    <p class="lead">A delivery time changed on a call. Pick a question to see where Nova found the answer.</p>
+    <div class="questions" role="group" aria-label="Sample questions and handover">
+     <button type="button" data-question="time" aria-pressed="true">Was it nine or half past ten?</button>
+     <button type="button" data-question="driver" aria-pressed="false">Who’s telling the driver?</button>
+     <button type="button" data-question="access" aria-pressed="false">What will Jo send?</button>
+     <button type="button" data-question="brief" aria-pressed="false">Preview a Muse handover</button>
+    </div>
+    <div class="call-thread">
+     <div class="thread-label"><img src="../../img/tools/slack.svg" alt="Slack" width="21" height="21"> # operations <small>Sample thread</small></div>
+     <div aria-live="polite">
+      <div id="request"><b>Dana</b><p><mark>@Nova</mark> <span id="query"></span></p></div>
+      <div class="call-reply">
+       <img id="call-avatar" src="../../img/nova-agent.png" width="36" height="36" loading="lazy" alt="">
+       <div><b id="call-agent"></b> <small>AGENT</small><p id="call-answer"></p>
+        <blockquote id="evidence"></blockquote>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="paper-log" id="call-notes" tabindex="-1">
+    <div class="log-heading"><span>Call transcript</span><span>ASR / 02</span></div>
+    <div class="cue"><time>0:00</time><span><b>Sam</b>Is the delivery still booked for nine on Thursday?</span></div>
+    <div class="cue"><time>0:03</time><span><b>Jo</b>The loading bay’s closed until ten. Could you do half past ten instead?</span></div>
+    <div class="cue"><time>0:08</time><span><b>Sam</b>Thursday at ten thirty works. I’ll let the driver know.</span></div>
+    <div class="cue"><time>0:12</time><span><b>Jo</b>Great. I’ll send you the new access instructions this afternoon.</span></div>
+    <a class="text-link" href="?tool=forge#blueprint">Turn this call into a dispatch update with Forge <span>→</span></a>
+   </div>
+  </div>
+ </section>
+</div>
+<div id="forge-story" hidden>
+ <section id="blueprint" aria-labelledby="brief-title">
+  <div class="wrap call-layout">
+   <div>
+    <div class="eyeline"><i class="bars"></i>Forge &nbsp;/&nbsp; Sample blueprints</div>
+    <h2 id="brief-title">Start with<br>a job.</h2>
+    <p class="lead">Choose an example, then decide where a person needs to sign off. See how that changes the tool.</p>
+    <div class="job-list" role="group" aria-label="Choose a job">
+     <button type="button" data-job="dispatch" aria-pressed="true">Update dispatch from calls</button>
+     <button type="button" data-job="invoices" aria-pressed="false">Check invoices against orders</button>
+     <button type="button" data-job="cover" aria-pressed="false">Find cover for open shifts</button>
+    </div>
+    <label class="review-rule"><input type="checkbox" id="review" checked> <span id="review-label"></span></label>
+   </div>
+   <div class="drawing">
+    <div id="prototype">
+     <div class="proto-modes" role="group" aria-label="Explore this example">
+      <button type="button" data-view="app" aria-pressed="true">App</button>
+      <button type="button" data-view="nova" aria-pressed="false">Nova</button>
+      <button type="button" data-view="muse" aria-pressed="false">Muses</button>
+     </div>
+     <div class="proto-body" aria-live="polite" aria-atomic="true">
+      <div class="eyeline" id="source-label"></div>
+      <h3 id="proto-title"></h3>
+      <p id="proto-input"></p>
+      <div class="change-row"><span id="before-value"></span><span>→</span><strong id="after-value"></strong></div>
+      <div id="nova-rule" hidden>
+       <img src="../../img/nova-agent.png" width="34" height="34" alt="">
+       <div><strong>Nova</strong><p id="rule-response"></p></div>
+      </div>
+      <p id="proto-result"></p>
+      <button type="button" class="text-link" id="open-example" hidden>Open in app →</button>
+      <button type="button" class="primary" id="approve"></button>
+     </div>
+    </div>
+    <div class="drawing-label"><span>Forge &nbsp; / &nbsp; Example prototype</span><span id="figure"></span></div>
+   </div>
+  </div>
+ </section>
+</div>
 <section class="forge" id="forge" aria-labelledby="forge-title">
   <div class="wrap build-grid">
     <div class="build-copy">
       <div class="eyeline"><i class="bars" aria-hidden="true"></i>Made in Forge</div>
       <h2 id="forge-title">What would<br>you build?</h2>
-      <p class="lead">We used to build shortlists by hand. What does your team do over and over? Tell <a href="../nova/">Nova</a> and Forge can build a prototype.</p>
+      <p class="lead"><span id="forge-example">We used to build shortlists by hand.</span> Describe the result you want to <a href="../nova/">Nova</a>. Forge can build a prototype for you to try.</p>
       <p class="lead">You choose what needs approval, what Nova can do on request and what a Muse runs on schedule.</p>
       <a class="text-link" href="../forge/">Explore Forge <span>↗</span></a>
       <a class="text-link" href="../nova/">Meet Nova <span>↗</span></a>
       <div><a class="primary" href="https://calendar.app.google/oUFUi6YCjYuzDyt58">Book a call ↗</a></div>
+      <button type="button" id="change-tool">Switch to ASR call transcription ↑</button>
     </div>
     <div class="explorer">
       <div class="model" aria-hidden="true">
@@ -873,7 +1113,7 @@ function display(message) {
 }
 display('READY');
 
-// Synthetic mechanical clicks are opt-in. No audio files or permissions needed.
+// Console clicks are opt-in.
 let audio;
 let soundOn = false;
 function clickSound(freq=400) {
@@ -890,33 +1130,157 @@ function clickSound(freq=400) {
   tone.start(now);
   tone.stop(now+.09);
 }
-const switches = [$('.sound'),$('.dial')];
-switches.forEach(button=>button.addEventListener('click',()=>{
+const dial=$('.dial');
+dial.addEventListener('click',()=>{
   audio ??= new AudioContext();
   soundOn = !soundOn;
   if(soundOn) audio.resume();
   machine.classList.toggle('audible',soundOn);
-  switches.forEach(el=>el.setAttribute('aria-pressed',soundOn));
-  $('.sound span').textContent = soundOn ? 'Sound on' : 'Sound off';
+  dial.setAttribute('aria-pressed',soundOn);
   clickSound(1150);
-}));
+});
 
-let settle, scrollTimer;
+let scrollTimer;
+const narrow=matchMedia('(max-width:760px)');
 const controls = document.querySelectorAll('[data-run]');
-const cartridge = $('.cartridge');
-function loadTool(loaded) {
-  clearTimeout(settle);
-  clearTimeout(scrollTimer);
-  machine.classList.toggle('loaded',loaded);
-  cartridge.setAttribute('aria-pressed',loaded);
-  cartridge.setAttribute('aria-label',loaded?'Eject GTM cartridge':'Load GTM cartridge');
-  machine.dataset.mode = '';
-  display(loaded?'GTM':'READY');
-  $('#instruction').textContent = loaded ? 'GTM loaded. Choose a key' : 'Press a key to try GTM';
-  clickSound(220);
+// The tools share the console. Keep the chosen cartridge in the URL so
+// reload, browser history and links to the original GTM demo still work.
+let tool='gtm';
+const cartridges=[...document.querySelectorAll('.cartridge')];
+const toolButtons=[...document.querySelectorAll('[data-tool]')];
+const toolNames={gtm:'GTM',asr:'ASR',forge:'Forge'};
+const toolInfo={
+ gtm:{
+  title:'Tools for Nova and Muses',heading:'title',next:'asr',label:'GTM outreach',
+  keys:['Open the GTM app demo','Run GTM with Nova','Run GTM with a Muse'],
+  targets:['output','output','output'],example:'We used to build shortlists by hand.'
+ },
+ asr:{
+  title:'ASR call transcription for Nova',heading:'asr-title',next:'forge',label:'ASR call transcription',
+  keys:['Open the sample call transcript','Ask Nova about the sample call','Preview a Muse handover'],
+  targets:['call-notes','call','call'],example:'ASR gives Nova a transcript to work from.'
+ },
+ forge:{
+  title:'Build your own tool with Forge',heading:'forge-tool-title',next:'gtm',label:'the Forge blueprint',
+  keys:['Try a sample prototype','See the request to Nova','Preview a scheduled Muse update'],
+  targets:['prototype','prototype','prototype'],example:'Bring us a spreadsheet, a sample order or a few lines about the job.'
+ }
+};
+const activeCart=()=>$('.cassette.selected');
+const story=$('#asr-story');
+const runCall=setupCall();
+function setCartridgeLabels(loaded){
+ cartridges.forEach(button=>{
+  const name=toolNames[button.dataset.tool];
+  const action=button.dataset.tool!==tool?'Switch to':loaded?'Eject':'Load';
+  button.setAttribute('aria-label',action+' '+name+' cartridge');
+ });
 }
-cartridge.addEventListener('click',()=>loadTool(!machine.classList.contains('loaded')));
-
+function loadTool(loaded){
+ clearTimeout(scrollTimer);
+ const pack=activeCart(),before=getComputedStyle(pack).transform;
+ machine.classList.toggle('loaded',loaded);
+ setCartridgeLabels(loaded);
+ machine.dataset.mode='';
+ if(!reduced.matches){
+  pack.getAnimations().forEach(a=>a.cancel());
+  pack.animate([{transform:before},{transform:getComputedStyle(pack).transform}],{duration:420,easing:'cubic-bezier(.4,0,.27,1)'});
+ }
+ display(loaded?toolNames[tool].toUpperCase():'READY');
+ $('#instruction').textContent=toolNames[tool]+(loaded?' loaded. Choose a key.':' cartridge ready.');
+ clickSound(220);
+}
+function chooseTool(next,animate=true){
+ clearTimeout(scrollTimer);
+ const info=toolInfo[next];
+ const changed=next!==tool;
+ const previous=activeCart();
+ const wasLoaded=machine.classList.contains('loaded');
+ tool=next;
+ if(changed){
+  $('#reel video').pause();
+  if($('#viewer').open)$('#viewer').close();
+ }
+ toolButtons.forEach(button=>button.setAttribute('aria-pressed',button.dataset.tool===tool));
+ cartridges.forEach(button=>{
+  const active=button.dataset.tool===tool;
+  button.closest('.cassette').classList.toggle('selected',active);
+ });
+ const current=activeCart();
+ // Trade places with the chosen cartridge. Leave the third one where it is.
+ const left=current.classList.contains('left');
+ if(changed){
+  previous.classList.toggle('left',left);
+  current.classList.remove('left');
+ }
+ machine.classList.toggle('loaded',animate&&changed);
+ setCartridgeLabels(animate&&changed);
+ machine.dataset.mode='';
+ machine.setAttribute('aria-label',toolNames[tool]+' console. Choose a cartridge or press a key.');
+ for(const pack of cartridges)pack.parentElement.getAnimations().forEach(a=>a.cancel());
+ if(animate&&changed&&!reduced.matches){
+  const style=getComputedStyle(previous);
+  const hover=style.getPropertyValue('--hover'),park=style.getPropertyValue('--park'),seat=style.getPropertyValue('--seated');
+  const timing={duration:780,easing:'cubic-bezier(.4,0,.3,1)'};
+  previous.animate([
+    {transform:wasLoaded?seat:hover},{transform:hover,offset:.27},
+    {transform:'translate('+(left?-14:14)+'%,5%) scale(.54)',offset:.6},{transform:park}
+  ],timing);
+  current.animate([
+    {transform:park},{transform:park,offset:.17},
+    {transform:'translate('+(left?-12:12)+'%,-7%) scale(.9)',offset:.5},
+    {transform:hover,offset:.72},{transform:seat}
+  ],timing);
+ }
+ display(toolNames[tool].toUpperCase());
+ $('#instruction').textContent=toolNames[tool]+' selected. Choose App, Nova or Muses.';
+ for(const id of Object.keys(toolInfo)){
+  $('#'+id+'-intro').hidden=id!==tool;
+  $('#'+id+'-story').hidden=id!==tool;
+ }
+ $('.hero').setAttribute('aria-labelledby',info.heading);
+ ['app','nova','muse'].forEach((mode,i)=>{
+  const key=$('.'+mode+'-key');
+  key.setAttribute('aria-label',info.keys[i]);
+  key.setAttribute('aria-controls',info.targets[i]);
+ });
+ $('#forge-example').textContent=info.example;
+ for(const [layer,name] of [['front','lid'],['rear','rear'],['board','board']]){
+  $('.model .'+layer).src=(tool==='gtm'?'':tool+'-')+name+'.webp';
+ }
+ $('#change-tool').textContent='Switch to '+toolInfo[info.next].label+' ↑';
+ document.title=info.title+' | Mouline';
+ if(changed&&animate)clickSound(370);
+}
+function switchTo(next){
+ if(next===tool)return;
+ const url=new URL(location.href);
+ if(next==='gtm')url.searchParams.delete('tool');else url.searchParams.set('tool',next);
+ url.hash='';
+ history.pushState(null,'',url);
+ chooseTool(next);
+}
+toolButtons.forEach(button=>button.onclick=()=>{
+ if(button.dataset.tool!==tool)switchTo(button.dataset.tool);
+ else if(button.classList.contains('cartridge'))loadTool(!machine.classList.contains('loaded'));
+});
+$('#change-tool').onclick=()=>{
+ switchTo(toolInfo[tool].next);
+ $('.tool-picker [aria-pressed=true]').focus({preventScroll:true});
+ $('#top').scrollIntoView();
+};
+function toolFromURL(){
+ const target=document.getElementById(location.hash.slice(1));
+ const match=Object.keys(toolInfo).find(id=>$('#'+id+'-story').contains(target));
+ const param=new URL(location.href).searchParams.get('tool');
+ return match||(Object.hasOwn(toolInfo,param)?param:'gtm');
+}
+function restoreTool(){
+ const next=toolFromURL();
+ if(next!==tool)chooseTool(next,false);
+}
+addEventListener('popstate',restoreTool);
+addEventListener('hashchange',restoreTool);
 const contacts=document.querySelectorAll('[data-person]');
 const picks=new Set();
 const progressByPerson=[0,0];
@@ -939,7 +1303,7 @@ function refresh(){
  $('#tally').textContent=[...selected,waiting.length?'Still to review · '+waiting.join(' and '):'Everyone reviewed'].join('\n');
 }
 function mode(value){
- if(machine.classList.contains('loaded')){
+ if(machine.classList.contains('loaded')&&tool==='gtm'){
   machine.dataset.mode=value;
   display(value==='muse'?'09:00':value==='nova'?'NOVA':'GTM');
   $('#instruction').textContent={app:'GTM · Lead review',nova:'Nova · Match details',muse:'Muse preview · Monday at 9 am'}[value];
@@ -961,9 +1325,14 @@ function mode(value){
 }
 function run(value){
  loadTool(true);
+ if(tool!=='gtm'){
+  const launch=tool==='asr'?runCall:runBlueprint;
+  scrollTimer=setTimeout(launch(value),reduced.matches?0:600);
+  return;
+ }
  mode(value);
  scrollTimer=setTimeout(()=>{
-  $(matchMedia('(max-width:760px)').matches?'.choices':'#gtm').scrollIntoView({block:'start'});
+  $(narrow.matches?'.choices':'#gtm').scrollIntoView({block:'start'});
   $('[data-run="'+value+'"]').focus({preventScroll:true});
  },reduced.matches?0:700);
 }
@@ -1064,7 +1433,7 @@ function scrub(){
   slider.value=Math.min(100,Math.max(0,(progress-.14)*190));
   separate();
  }
- if(locked||!ready||reduced.matches)return;
+ if(tool!=='gtm'||locked||!ready||reduced.matches)return;
  const travel=1-meter.getBoundingClientRect().top/innerHeight;
  seek(travel<.43?0:travel<.68?19:26);
 }
@@ -1211,6 +1580,137 @@ if(!reduced.matches){
   $('#network').textContent=notes[i];
  });
 }
+// Quote directly from the sample transcript.
+function setupCall(){
+ const cues=[...story.querySelectorAll('.cue')];
+ const questions={
+  time:['They moved Thursday’s delivery from 9:00 to 10:30 am.',2],
+  driver:['Sam agreed to tell the driver.',2],
+  access:['Jo will send the new access instructions this afternoon.',3],
+  brief:['Thursday · Delivery moved to 10:30 am.\n\nSam will tell the driver. Jo will send the new access instructions this afternoon.',2]
+ };
+ const buttons=[...story.querySelectorAll('[data-question]')];
+ function answer(which){
+  const preview=which==='brief';
+  const [text,index]=questions[which];
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.question===which));
+  $('#request').hidden=preview;
+  $('#query').textContent=buttons.find(b=>b.dataset.question===which).textContent;
+  $('#call-avatar').hidden=preview;
+  $('.call-reply').classList.toggle('preview',preview);
+  $('#call-agent').textContent=preview?'Operations Muse · Preview':'Nova';
+  $('#call-answer').textContent=text;
+  cues.forEach((cue,i)=>cue.classList.toggle('cited',preview?i>=2:i===index||(which==='time'&&i===0)));
+  $('#evidence').textContent=(preview?[2,3]:[index]).map(i=>{
+   const cue=cues[i];
+   return cue.querySelector('b').textContent+' · '+cue.querySelector('time').textContent+' “'+cue.querySelector('span').lastChild.textContent+'”';
+  }).join('\n');
+ }
+ buttons.forEach(b=>b.onclick=()=>{
+  answer(b.dataset.question);
+  if(narrow.matches)$('.call-thread').scrollIntoView({block:'nearest'});
+ });
+ function showCall(mode){
+  const isApp=mode==='app';
+  if(!isApp)answer(mode==='muse'?'brief':'time');
+  machine.dataset.mode=mode;
+  display(isApp?'ASR':mode==='muse'?'09:00':'NOVA');
+  $('#instruction').textContent=isApp?'Call transcript':mode==='muse'?'Muse handover preview':'Ask Nova about the call';
+  return ()=>{
+   $(isApp&&narrow.matches?'#call-notes':'#call').scrollIntoView();
+   (isApp?$('#call-notes'):$('#call [aria-pressed=true]')).focus({preventScroll:true});
+  };
+ }
+ $('#ask-call').onclick=()=>{loadTool(true);showCall('nova')};
+ answer('time');
+ return showCall;
+}
+// These examples run locally. A new job or rule starts a fresh scenario.
+const runBlueprint=setupBlueprint();
+function setupBlueprint(){
+ const jobs={
+  dispatch:{
+   title:'Thursday delivery',source:'ASR transcript',input:'Sam confirmed a later slot on the call. The loading bay opens at ten.',
+   brief:'Use our call transcripts to update the dispatch board when a delivery time changes.',
+   response:['I’ll queue the new time for the dispatcher to confirm before changing the board.','I’ll update the board as soon as the caller confirms the new time.'],
+   handover:'Sam agreed to move Thursday’s delivery from 9:00 to 10:30. He’ll tell the driver.',
+   before:'09:00',after:'10:30',rule:'Review time changes before updating dispatch',
+   pending:'The dispatcher needs to confirm the new time.',action:'Update dispatch',result:'The dispatch board now shows 10:30.'
+  },
+  invoices:{
+   title:'Invoice 2038',source:'Purchase order 84',input:'The supplier billed £960. The order covers £900. The extra £60 is a delivery fee.',
+   brief:'Match invoices to our orders and flag extra charges for the accounts team.',
+   response:['I’ll show accounts each extra charge before adding it to the exceptions list.','I’ll add invoices with extra charges straight to the exceptions list.'],
+   handover:'One invoice came in over budget. The supplier added a £60 delivery fee.',
+   before:'£900',after:'£960',rule:'Review extra charges before flagging an invoice',
+   pending:'Accounts can check the fee before adding it to the exceptions list.',action:'Flag invoice',result:'Invoice 2038 is on the exceptions list.'
+  },
+  cover:{
+   title:'Friday late shift',source:'Team rota',input:'Leah is available from 4 to 8 pm and has the keys to close up.',
+   brief:'Find someone who can close the shop when a late shift opens up. Check availability before you ask.',
+   response:['I’ll check who’s free and ask the shift lead before offering the shift.','I’ll offer the shift to the first available keyholder.'],
+   handover:'Friday’s closing shift is still open. Leah is free for the whole shift.',
+   before:'Unfilled',after:'Leah',done:'Offer sent',rule:'Review cover before offering a shift',
+   pending:'The shift lead needs to approve the offer.',action:'Offer shift',result:'Leah has an offer for Friday. The shift stays open until she accepts.'
+  }
+ };
+ const options=[...document.querySelectorAll('[data-job]')];
+ const views=[...document.querySelectorAll('#prototype [data-view]')];
+ const review=$('#review'),approve=$('#approve');
+ let job='dispatch',view='app',approved=false;
+ function render(){
+  const item=jobs[job],manual=review.checked;
+  options.forEach((button,i)=>{
+   const active=button.dataset.job===job;
+   button.setAttribute('aria-pressed',active);
+   if(active)$('#figure').textContent='FIG. 0'+(i+1);
+  });
+  views.forEach(button=>button.setAttribute('aria-pressed',button.dataset.view===view));
+  $('#review-label').textContent=item.rule;
+  const waiting=manual&&!approved;
+  $('.proto-body').dataset.mode=view;
+  $('#source-label').textContent={app:item.source,nova:'Request to Nova',muse:'Daily Muse · 9 am'}[view];
+  $('#proto-title').textContent=view==='nova'?'The brief':item.title;
+  $('#proto-input').textContent={app:item.input,nova:'“@Nova, '+item.brief+'”',muse:item.handover}[view];
+  $('#before-value').textContent=item.before;
+  $('#after-value').textContent=!waiting&&item.done?item.done:item.after;
+  $('.change-row').hidden=view!=='app';
+  $('#nova-rule').hidden=view!=='nova';
+  $('#rule-response').textContent=item.response[manual?0:1];
+  $('#proto-result').hidden=view==='nova';
+  $('#proto-result').textContent=waiting?item.pending:(approved?'Approved. ':'Automatic. ')+item.result;
+  $('#open-example').hidden=view==='app';
+  approve.hidden=view!=='app'||!manual;
+  approve.textContent=approved?'Reset example ↺':item.action;
+ }
+ options.forEach(button=>button.onclick=()=>{
+  if(job===button.dataset.job)return;
+  job=button.dataset.job;
+  approved=false;
+  render();
+  if(narrow.matches)$('#prototype').scrollIntoView({block:'nearest'});
+ });
+ review.onchange=()=>{approved=false;render()};
+ approve.onclick=()=>{approved=!approved;render()};
+ $('#open-example').onclick=()=>{
+  view='app';
+  render();
+  views[0].focus({preventScroll:true});
+ };
+ views.forEach(button=>button.onclick=()=>{view=button.dataset.view;render()});
+ render();
+ return mode=>{
+  view=mode;
+  render();
+  machine.dataset.mode=mode;
+  display(mode==='app'?'FORGE':mode==='muse'?'09:00':'NOVA');
+  return ()=>{
+   $(narrow.matches?'#prototype':'#blueprint').scrollIntoView();
+   $('#prototype [aria-pressed=true]').focus({preventScroll:true});
+  };
+ };
+}
+chooseTool(toolFromURL(),false);
 </script>
 <script>
 (function(){

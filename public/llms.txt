@@ -28,6 +28,10 @@ shared with an AI provider or used to train anyone's models.
   work, how it is deployed, and how Mouline engages.
 - [Mouline Tools](https://mouline.co.uk/products/tools/) shows how a team uses GTM directly,
   asks Nova in Slack or previews a scheduled Muse briefing.
+- [ASR call transcription](https://mouline.co.uk/products/tools/?tool=asr) shows
+  how Nova answers questions about a call and cites the transcript.
+- [Build your own tool](https://mouline.co.uk/products/tools/?tool=forge) shows
+  example Forge blueprints for dispatch, invoice checks and shift cover.
 - [Get started with Nova](https://mouline.co.uk/get-started.html): The setup
   guide: add Nova to Slack, add an Anthropic key, enable a channel, connect
   Google Drive and choose which channels may use which shared drives, and how the
