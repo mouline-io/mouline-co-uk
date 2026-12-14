@@ -916,7 +916,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 <section class="analytics" aria-labelledby="sessions">
  <div class="wrap">
   <div class="meter">
-   <img id="counter" src="meter/0.webp" width="960" height="787" loading="lazy" alt="A mechanical counter with one pin per session">
+   <img id="counter" src="meter/0.webp?v=tools-101" width="960" height="787" loading="lazy" alt="A mechanical counter with one pin per session">
    <div class="keymap"><span>Team</span><span>Likely scanners</span><span>Outside</span></div>
   </div>
   <div>
@@ -1024,10 +1024,10 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
     </div>
     <div class="explorer">
       <div class="model" aria-hidden="true">
-        <img class="rear" src="rear.webp" loading="lazy" alt="">
-        <img class="board" src="board.webp" loading="lazy" alt="">
-        <img class="front" src="lid.webp" loading="lazy" alt="">
-        <img class="screws" src="screws.webp" loading="lazy" alt="">
+        <img class="rear" src="rear.webp?v=tools-101" loading="lazy" alt="">
+        <img class="board" src="board.webp?v=tools-101" loading="lazy" alt="">
+        <img class="front" src="lid.webp?v=tools-101" loading="lazy" alt="">
+        <img class="screws" src="screws.webp?v=tools-101" loading="lazy" alt="">
       </div>
       <div class="slider">
         <label for="separate">Assemble</label>
@@ -1246,7 +1246,7 @@ function chooseTool(next,animate=true){
  });
  $('#forge-example').textContent=info.example;
  for(const [layer,name] of [['front','lid'],['rear','rear'],['board','board']]){
-  $('.model .'+layer).src=(tool==='gtm'?'':tool+'-')+name+'.webp';
+  $('.model .'+layer).src=(tool==='gtm'?'':tool+'-')+name+'.webp?v=tools-101';
  }
  $('#change-tool').textContent='Switch to '+toolInfo[info.next].label+' ↑';
  document.title=info.title+' | Mouline';
@@ -1396,12 +1396,13 @@ function updatePrint(){
 
 // Scrub the rendered camera pass with scroll until the visitor chooses a filter.
 const meter=$('#counter');
+const frameURL=i=>'meter/'+i+'.webp?v=tools-101';
 const filters=[...document.querySelectorAll('[data-hide]')];
 const frames=[];
 let locked=false,position=0,target=0,anim=0,ready=false;
 function showFrame(i){
  position=i;
- meter.src='meter/'+i+'.webp';
+ meter.src=frameURL(i);
  const result=i===0?0:i===19?1:i===26?2:-1;
  $('#reading').setAttribute('aria-busy',result===-1);
  filters.forEach((button,n)=>button.setAttribute('aria-pressed',n===result));
@@ -1443,7 +1444,7 @@ if(!reduced.matches){
   preload.disconnect();
   for(let i=0;i<=26;i++){
    const img=new Image();
-   img.src='meter/'+i+'.webp';
+   img.src=frameURL(i);
    frames.push(img);
   }
   Promise.all(frames.map(img=>img.decode())).then(()=>{ready=true;scrub()}).catch(()=>{ready=false});
@@ -1556,7 +1557,7 @@ if(!reduced.matches){
   play.textContent=video.currentTime&&!video.ended?'Resume demo':'Play 35s demo';
   if(i){
    const img=still.querySelector('img');
-   img.src=['','gtm-leads.png?v=b3144df','gtm-draft.png','gtm-results.png'][i];
+   img.src=['','gtm-leads.png?v=b3144df','gtm-draft.png?v=tools-101','gtm-results.png?v=tools-101'][i];
    img.alt=['','GTM Leads showing four people for review','LinkedIn invitation and follow-ups for Lea Park','GTM results showing Lea’s reply and a finished sequence'][i];
   }
   $('#projection').textContent=['Campaign walkthrough','Choose a buyer','Approve the messages','Review the reply'][i];
