@@ -32,7 +32,7 @@
 <meta name="twitter:image" content="https://mouline.co.uk/og-cover.png">
 <meta name="twitter:image:alt" content="Mouline. Nova, the AI worker for your operations team.">
 
-<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="apple-touch-icon" href="logo-512.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23f6f2e9'/%3E%3Ccircle cx='20' cy='20' r='15.5' fill='none' stroke='%231c1a16' stroke-width='2'/%3E%3Cpath d='M8.4 9.6 Q24 16 31.2 31.4' fill='none' stroke='%231c1a16' stroke-width='1.7'/%3E%3Cpath d='M5.2 16.8 Q19 22 28.4 34' fill='none' stroke='%23bb3a2b' stroke-width='1.7'/%3E%3Cpath d='M8.4 30.4 Q24 24 31.2 8.6' fill='none' stroke='%231c1a16' stroke-width='1.7'/%3E%3Cpath d='M5.2 23.2 Q19 18 28.4 6' fill='none' stroke='%23bb3a2b' stroke-width='1.7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -391,14 +391,14 @@ header.sitenav{position:sticky;top:0;z-index:70;background:rgba(246,242,233,.9);
 .sitenav .nav-toggle .x{display:none}
 .sitenav.open .nav-toggle .x{display:block}
 .sitenav.open .nav-toggle .bars{display:none}
-@media(max-width:899px){
+@media(max-width:1039px){
   .sitenav.open .nav-links{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:62px;background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:0 18px 30px -18px rgba(28,26,22,.35);padding:8px 16px 16px}
   .sitenav.open .nav-links a{font-size:17px;padding:13px 6px;border-bottom:1px solid var(--rule);border-radius:0}
   .sitenav.open .nav-links a:last-child{border-bottom:0}
   .sitenav .nav-links .sep{display:none}
 }
 @media(max-width:420px){.sitenav .wrap{gap:12px}.sitenav .brand{font-size:22px}.sitenav .nav-cta{padding:9px 12px;font-size:13.5px}}
-@media(min-width:900px){.sitenav .nav-links{display:flex}.sitenav .nav-toggle{display:none}.sitenav .wrap{gap:14px}}
+@media(min-width:1040px){.sitenav .nav-links{display:flex}.sitenav .nav-toggle{display:none}.sitenav .wrap{gap:14px}}
 
 /* ---------- Site footer (shared) ---------- */
 footer.sitefoot{padding:56px 0 40px;background:var(--paper-2);border-top:1px solid var(--rule)}
@@ -458,7 +458,24 @@ dialog.admin-dlg::backdrop{background:rgba(28,26,22,.45)}
 .cta-terms{font-size:14px;line-height:1.4;color:var(--ink-soft)}
 .hero-note{margin:20px 0 0;font-size:14.5px;color:var(--ink-soft);max-width:46ch}
 .slack-bar .sla{font-family:inherit;font-size:12px}
-.av.human.b{background:#2eb67d}
+.av.human.b{font-size:0;background:radial-gradient(circle at 50% 37%,#fcece8 27%,transparent 29%),radial-gradient(ellipse 49% 34% at 50% 102%,#fcece8 97%,transparent 100%),#e64c27}
+.slack .msg{grid-template-columns:36px minmax(0,1fr);gap:8px;padding:8px 16px}
+.slack .msg .av{border-radius:9px}
+.slack .who{line-height:18px}
+.slack .who .tag{padding:0 3px;margin-left:4px;vertical-align:2px;background:#f1f1f1;color:#454447;font-size:10px;letter-spacing:0}
+.slack .who .ts{margin-left:8px}
+.slack .body-txt{font-size:15px;line-height:22px;margin-top:3px;overflow-wrap:anywhere}
+.slack .mention{font-weight:400;padding:1px 2px;background:#e4f6ff;color:#0065ad}
+.slack .msg:hover{background:#f6f6f6}
+.slack button{font-family:Lato,sans-serif}
+.slack [hidden]{display:none!important}
+.slack .reply-count{margin:4px 16px;font-size:12px}
+@media(max-width:560px){
+ .slack .msg{grid-template-columns:32px minmax(0,1fr);padding-inline:12px}
+ .slack .msg .av{width:32px;height:32px}
+ .slack .body-txt{font-size:14.5px;line-height:21px}
+ .slack .reply-count{margin-inline:12px}
+}
 .thread{max-height:none;overflow:visible}
 .body-txt .rca{margin-bottom:8px}
 .file{display:inline-block;font-size:13px;font-weight:700;color:#1264a3;background:#f8f8f8;border:1px solid var(--s-bd);border-radius:6px;padding:3px 9px;margin:4px 4px 0 0}
@@ -587,7 +604,7 @@ dialog.admin-dlg::backdrop{background:rgba(28,26,22,.45)}
   .hero .dek{font-size:17px;margin-top:18px}
   .hero .cta-row{margin-top:22px}
   .after{padding:60px 0 40px}.ask,.admin,.pricing{padding:56px 0}.ent{padding:60px 0 52px}.platform{padding:60px 0 36px}.deployment{padding:24px 0 60px}.final{padding:64px 0 96px}
-  
+
   .fig-cap{text-align:left}
   .walk li .shot{transform:none}
   .dy-read{display:none}
@@ -617,7 +634,7 @@ html{scroll-padding-top:63px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 header.sitenav{background:rgba(246,242,233,.97)}
 .sitenav .nav-links a{white-space:nowrap}
-@media(min-width:900px) and (max-width:959px){.sitenav .nav-links a{padding:8px 7px}.sitenav .nav-links{gap:2px}}
+@media(min-width:1040px) and (max-width:1249px){.sitenav .nav-links a{padding:8px 7px}.sitenav .nav-links{gap:2px}}
 .sitenav .nav-toggle{width:44px;height:44px}
 @media(max-width:979px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
 .hero h1,.ent h2,.dy-narr{text-wrap:balance}
@@ -652,11 +669,6 @@ header.sitenav{background:rgba(246,242,233,.97)}
 .dy-stat .c{color:#9a9486}
 @media(min-width:761px){.dy-stat{width:176px}.dy-stat .c{white-space:nowrap}}
 
-/* short laptop screens: the whole thread and the founders line fit in the first view */
-@media(min-width:980px) and (max-height:860px){
-  .hero{padding-top:28px}
-  .hero .msg{padding:3px 16px 4px}
-}
 /* phone held sideways */
 @media(max-height:480px) and (min-width:600px){
   .hero{padding-top:24px}
@@ -723,7 +735,7 @@ header.sitenav{background:rgba(246,242,233,.97)}
 .bgate-log .no{color:var(--red)}
 .bgate figcaption{font-size:12.5px;color:var(--ink-faint);margin-top:12px}
 .sec-facts{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:0 36px;border-top:2px solid var(--ink)}
-@media(min-width:680px){.sec-facts{grid-template-columns:1fr 1fr}}
+
 @media(min-width:1040px){.sec-facts{grid-template-columns:repeat(4,1fr)}}
 .sec-facts li{padding:16px 0 18px;font-size:14.8px;color:var(--ink-soft);border-bottom:1px solid var(--rule-strong)}
 @media(min-width:1040px){.sec-facts li{border-bottom:0}}
@@ -751,7 +763,7 @@ header.sitenav{background:rgba(246,242,233,.97)}
 .dep-one>div{max-width:none}
 .dep-one h2{margin-bottom:16px}
 @media(min-width:860px){.dep-one>div{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}.dep-one h2,.dep-one .cta-row{grid-column:1/-1}}
-@media(min-width:900px) and (max-width:1079px){.sitenav .nav-links a.opt{display:none}}
+@media(min-width:1040px) and (max-width:1169px){.sitenav .nav-links a.opt{display:none}}
 @media(max-width:760px){.sec{padding:52px 0 56px}.integ{padding:56px 0}.bgate{padding:16px 14px 12px}.bgate-arrow{flex-basis:12px}.bgate-node{padding:8px 9px}.bgate-node b{font-size:15px}.bgate-node small{font-size:11.5px}.bgate-log li{grid-template-columns:62px auto;gap:4px 10px}.bgate-log li span:last-child{grid-column:1/-1}}
 
 /* ---------- security figure: the broker, shown working ---------- */
@@ -762,7 +774,7 @@ header.sitenav{background:rgba(246,242,233,.97)}
 .bk-wires .w{fill:none;stroke:#3a3428;stroke-width:1.5;stroke-dasharray:2 6;stroke-linecap:round;transition:stroke .3s}
 .bk-wires .w.live{stroke:#7fc08a;stroke-dasharray:none}
 .bk-nova{grid-column:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
-.bk-face{width:68px;height:68px;border-radius:50%;background:#2b261d url("img/nova-avatar.jpg") center/cover;box-shadow:0 0 0 2px #12100c,0 0 0 4px #e0563f;margin-bottom:9px}
+.bk-face{width:68px;height:68px;border-radius:50%;background:#2b261d url("img/nova-agent.png") center/cover;box-shadow:0 0 0 2px #12100c,0 0 0 4px #e0563f;margin-bottom:9px}
 .bk-nova b,.bk-gate b{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:-0.01em;line-height:1.2}
 .bk-nova small,.bk-gate small{font-size:12.5px;line-height:1.35;color:#9a9486}
 .bk-gate{grid-column:3;position:relative;width:168px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:20px 14px 18px;
@@ -836,7 +848,7 @@ header.sitenav{background:rgba(246,242,233,.97)}
 .bk-log li:not(.in) span{color:#9a9486}
 @media(min-width:1040px){.sec-facts{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:979px){.bk{max-width:620px;margin:0 auto;width:100%}}
-@media(max-width:760px){.sec-facts{display:none}.admin-more{margin-top:26px}}
+@media(max-width:760px){.sec-facts{margin-top:30px}.admin-more{margin-top:26px}}
 @media(max-width:560px){
   .bk-stage{padding-top:44px}
   .bk-tools li.opt{display:none}
@@ -945,7 +957,9 @@ h3{font-weight:600;letter-spacing:-0.01em}
 .ft{display:flex;flex-direction:column;gap:12px;min-width:0}
 .ft h3{font-family:var(--sans);font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.01em;color:var(--ink);margin:0}
 .ft>p,.ft-copy>p{font-size:17px;line-height:1.55;color:var(--ink-soft);margin:0;max-width:46ch;text-wrap:pretty}
-.ft-grid{display:grid;grid-template-columns:1fr;gap:56px 48px;margin-top:64px}
+.feat h2.direct-ask{border-top:1px solid var(--rule-strong);margin-top:clamp(52px,6vw,88px);padding-top:clamp(44px,5vw,72px);max-width:none;text-wrap:balance}
+.direct-ask span{color:var(--red)}
+.ft-grid{display:grid;grid-template-columns:1fr;gap:56px 48px;margin-top:44px}
 @media(min-width:860px){.ft-grid{grid-template-columns:1fr 1fr}}
 .ft-wide{display:grid;grid-template-columns:1fr;gap:32px;margin-top:56px;align-items:center}
 @media(min-width:980px){.ft-wide{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}}
@@ -964,18 +978,24 @@ h3{font-weight:600;letter-spacing:-0.01em}
 .ft-slack .thread{padding:8px 0}
 .ft-slack .slack-bar{padding:9px 14px}
 .ft-slack .msg{opacity:1;transform:none}
-.av.muse{background:#f4c542;color:#1c1a16;font-size:18px}
+.briefing p{margin:9px 0 0}
+#ft-muses .slack-bar{padding:12px 16px 6px;font-size:18px;border:0}
+#ft-muses .slack-bar strong{font-weight:900}
+#ft-muses .channel-tabs b:before{content:"";display:inline-block;width:13px;height:12px;background:currentColor;margin-right:6px;border-radius:50% 50% 0 50%;vertical-align:-1px}
+#ft-muses .day-label{margin-bottom:15px}
+#ft-muses .day-label span:after{content:"";display:inline-block;width:5px;height:5px;border-right:1px solid;border-bottom:1px solid;transform:translateY(-3px) rotate(45deg);margin-left:8px}
 .av.human.k{background:#e8912d}
 .av.human.p{background:#7b5ea7}
 .av.human.d{background:#2f6f9e}
-.sk-pre{margin-top:8px;padding:9px 11px;border:1px solid var(--s-bd);border-radius:6px;background:#fff;font-size:14px;line-height:1.5;color:var(--s-text)}
-.sk-ctx{margin-top:6px;font-size:12.5px;color:var(--s-2)}
-.sk-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;min-height:32px;align-items:center}
-.sk-btn{display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:6px;border:1px solid rgba(29,28,29,.3);background:#fff;color:var(--s-text);font-size:14px;font-weight:700;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s}
-.sk-btn.primary{background:#007a5a;border-color:#007a5a;color:#fff}
-.sk-btn.danger{color:#e01e5a;border-color:rgba(224,30,90,.5)}
-.sk-btn.pressed{transform:scale(.96);box-shadow:inset 0 0 0 2px rgba(18,100,163,.5)}
-.sk-done{font-size:13.5px;color:var(--s-2)}
+.mail-preview{margin:9px 0 12px;border-left:4px solid #ddd;padding:0 0 0 12px;overflow-wrap:anywhere}
+.mail-preview strong{display:block}
+.mail-preview p{margin:7px 0 0}
+.sk-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;min-height:32px}
+.sk-btns button{font:700 14px/1.4 Lato,sans-serif;color:var(--s-text);background:#fff;border:1px solid #1d1c1d4d;border-radius:5px;padding:5px 14px;cursor:pointer}
+.sk-btns button:hover{background:var(--s-hover)}
+.sk-btns .primary{background:var(--s-green);border-color:var(--s-green);color:white}
+.sk-btns .primary:hover{background:#00684d}
+.sk-btns [role=status]{font-size:13px;color:var(--s-2)}
 .sk-clip{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--s-bd);border-radius:20px;background:#fff}
 .sk-clip .play{width:26px;height:26px;border-radius:50%;background:#1264a3;color:#fff;display:grid;place-items:center;font-size:11px}
 .sk-clip .wave{display:inline-flex;align-items:center;gap:2px;height:22px}
@@ -990,26 +1010,45 @@ h3{font-weight:600;letter-spacing:-0.01em}
 .ft-dashboard{gap:24px}
 .ft-strip{margin:0}
 .ft-muses .ft-slack{max-width:460px;margin-left:auto}
-#ft-muses .ft-strip{grid-column:1/-1}
-@media(max-width:700px){.ft-strip{overflow-x:auto}.ft-strip img{min-width:760px}.ft-runs{overflow:hidden}.ft-runs img{min-width:0}}
+.muse-history{grid-column:1/-1}
+.ft .muse-history h3{font-size:18px;margin-bottom:16px}
 .ft-dashboard .ft-copy{max-width:62ch}
+@media(min-width:900px){
+  .ft-dashboard .ft-copy{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;max-width:none}
+  .ft-dashboard h2{grid-row:span 2}
+}
+.ft-dash2 .shot a{display:block;position:relative;cursor:zoom-in}
+.ft-dash2 .shot a:focus-visible{outline-offset:-4px}
+.ft-dash2 .expand{display:grid;place-items:center;position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper)}
+.ft-dash2 .shot a:hover .expand{background:var(--red)}
+#dashboard-preview{background:var(--card);border:none;padding:0;width:min(96vw,1500px);max-width:none;max-height:92dvh;border-radius:12px}
+#dashboard-preview::backdrop{background:#1c1a16cc}
+#dashboard-preview form{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px 6px 18px;border-bottom:1px solid var(--rule);font-size:15px}
+#dashboard-preview button{background:none;font:inherit;cursor:pointer;color:inherit;border:0;padding:10px}
+#dashboard-preview .detail{overflow:auto;max-height:calc(92dvh - 62px);overscroll-behavior:contain}
+#dashboard-preview img{display:block;width:100%;min-width:960px}
+#dashboard-preview small{display:none}
+@media(max-width:999px){
+  #dashboard-preview small{display:block;color:var(--ink-soft);font-size:13px}
+  #dashboard-preview form{font-size:14px;gap:4px;padding-inline:12px 6px}
+}
+body:has(#dashboard-preview[open]){overflow:hidden}
 .ft-dash2{display:grid;grid-template-columns:1fr;gap:24px;align-items:start;margin-top:8px}
 
-.ft-models{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:16px;color:var(--ink-soft)}
+.ft-models .ft-logos{vertical-align:middle;margin-right:8px}
 .ft-logos{display:inline-flex;gap:8px;align-items:center}
 .ft-logos img{width:22px;height:22px;display:block}
 @media(max-width:600px){.feat{padding:64px 0}.ft h3{font-size:20px}.ft-muses .ft-float{margin-top:-24px;width:100%}}
-@media (prefers-reduced-motion:reduce){.sk-btn{transition:none}}
 
 /* the demo player, embedded from its own page */
 .ent h2{max-width:24ch;text-wrap:balance}
-.demo-embed{margin-top:40px;border-radius:14px;overflow:hidden;background:var(--paper);padding:20px 20px 8px}
+.demo-embed{width:min(100%,max(780px,160svh - 320px));margin:40px auto 0;border-radius:14px;overflow:hidden;background:var(--paper);padding:20px 20px 8px}
 .demo-embed iframe{display:block;width:100%;height:760px;border:0;background:transparent}
-.demo-foot{margin:16px 0 0;font-size:16px;color:#b9b09c}
+.demo-foot{width:min(100%,max(780px,160svh - 320px));margin:16px auto 0;font-size:16px;color:#b9b09c}
 @media(max-width:700px){.demo-embed{padding:12px 12px 4px}.demo-embed iframe{height:520px}}
 
 /* the section's heading: one line, the job in it changes */
-.feat h2.jobline{max-width:none;text-wrap:balance}
+.feat h2.jobline{max-width:none;text-wrap:balance;min-width:0}
 .jl-rot{display:grid;color:var(--red)}
 .jl-rot .she{color:var(--ink)}
 .jl-p{grid-area:1/1}
@@ -1019,7 +1058,7 @@ h3{font-weight:600;letter-spacing:-0.01em}
 .jl-p.on .jl-x{top:0;opacity:1;transition:opacity .4s cubic-bezier(.22,1,.36,1) .2s,top .4s cubic-bezier(.22,1,.36,1) .2s}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ft-muses2{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
-@media(min-width:980px){.ft-muses2{display:contents}#ft-muses .ft-slack{justify-self:end;width:100%;max-width:460px}}
+@media(min-width:980px){.ft-muses2{display:contents}#ft-muses .ft-slack{justify-self:end;width:100%;max-width:500px}}
 .ft-muses2 .ft-slack{margin-top:0}
 .ft-how{margin-top:72px}
 .ft-how>p{font-size:17px;line-height:1.55;color:var(--ink-soft);margin:12px 0 0;max-width:62ch;text-wrap:pretty}
@@ -1038,6 +1077,102 @@ h3{font-weight:600;letter-spacing:-0.01em}
 .ft-also li{font-size:17px;line-height:1.5;color:var(--ink-soft)}
 .ft-also p{margin:20px 0 0}
 @media (prefers-reduced-motion:reduce){.jl-x,.jl-p.on .jl-x{transition:none}}
+
+/* The same question in two channels */
+.team-context{padding-block:clamp(48px,6vw,88px);border-top:1px solid var(--rule)}
+.team-context h2{text-wrap:balance}
+.team-context .lede,.sec-copy .lede{font-size:clamp(17px,1.46vw,19px);line-height:1.55;text-wrap:pretty}
+.sec-copy .lede a{color:var(--ink);font-weight:600;text-underline-offset:4px;text-decoration-color:var(--red)}
+.team-answers{margin:0;font:16px/1.46 Lato,var(--sans);color:#1d1c1d}
+.team-answers figcaption{font-size:19px;font-weight:700;margin-bottom:14px}
+.team-answers>div{border-block-start:1px solid var(--rule-strong);padding:14px 0 18px 48px;position:relative}
+.team-answers>div:before{content:"";position:absolute;top:18px;left:0;background:url("img/nova-agent.png") center/cover;width:35px;height:35px;border-radius:7px}
+.team-answers>div:last-child{padding-bottom:0}
+.team-answers strong{font-weight:900}
+.team-answers p,.team-answers blockquote{margin:4px 0 0}
+.team-answers blockquote{border-left:3px solid var(--rule-strong);padding-left:12px;color:var(--ink-soft);margin-top:8px}
+@media(max-width:979px){.team-context .lede{max-width:52ch}.team-answers{max-width:580px}}
+@media(max-width:560px){.team-answers>div{padding-left:40px}.team-answers>div:before{width:30px;height:30px}.team-answers figcaption{font-size:17px}}
+
+/* Nova and the invoice example */
+.sitenav .wrap,.hero-grid{max-width:1316px;width:calc(88% + 56px)}
+#repeat-job{color:var(--s-link);font-weight:700;text-underline-offset:3px}
+.hero{position:relative;isolation:isolate;padding:clamp(44px,5.3vw,92px) 0}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#988e7d77 .85px,transparent 1px) 50%/19px 19px;mask-image:radial-gradient(ellipse 49% 74% at 82% 50%,black 25%,transparent)}
+.hero-grid{gap:4.5%;grid-template-columns:minmax(0,1fr) 43%}
+.hero h1{font-size:clamp(43px,4.02vw,58px);letter-spacing:-.036em;line-height:1.035}
+.hero h1 span:last-child:after{content:".";color:#ed4422}
+.hero .dek{font-size:clamp(18px,1.47vw,21px);line-height:1.53;letter-spacing:-.012em;max-width:43ch}
+.hero .cta-row{gap:12px}
+.hero .btn.ghost{display:inline-flex;gap:9px;border-color:var(--rule-strong);min-height:58px}
+.hero-note{max-width:none;font-size:14px;line-height:1.75}
+.hero .slack{border-radius:11px;border-color:#2520182e;box-shadow:0 26px 40px -24px #33261454,0 4px 7px #3326140c}
+.hero .slack-bar{padding:7px 9px 7px 16px;gap:2px;border:0;min-height:49px}
+.hero .slack-bar strong{font-size:18px;font-weight:900;margin-right:auto}
+.hero .slack-bar>button{padding:7px;background:none;border:0;display:grid;place-items:center;cursor:pointer;border-radius:6px;color:#454447}
+.hero .slack-bar>button:hover,.hero .slack-bar>button[aria-pressed=true]{background:#efefef;color:#1d1c1d}
+.hero .slack-bar>button svg{stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+.hero .slack-bar>button svg:not([fill]){fill:none}
+#sample-bell[aria-pressed=true] svg{fill:currentColor}
+#thread-options{position:fixed;inset:auto;margin:0;padding:5px;width:194px;border-radius:8px;border:1px solid var(--s-bd);box-shadow:0 4px 16px #0002}
+#thread-options button{display:block;border:0;padding:7px 10px;background:white;text-align:left;color:var(--s-text);width:100%;cursor:pointer;font-size:14px}
+#thread-options button:hover{background:var(--s-link);color:white}
+.open-thread{display:flex;gap:8px;align-items:center;margin:0 12px 15px 60px;padding:4px;border:0;border-radius:5px;background:white;cursor:pointer;color:var(--s-link);font-size:14px;font-weight:700}
+.open-thread span{font-weight:400;color:var(--s-2);font-size:13px}
+.open-thread img{border-radius:5px}
+.open-thread:hover{box-shadow:0 0 0 1px var(--s-bd)}
+.channel-tabs,.day-label{display:flex;align-items:center;font-size:14px;gap:20px;border-bottom:1px solid var(--s-bd);padding:0 16px;color:var(--s-2)}
+.channel-tabs b{color:var(--s-text);padding:7px 0;border-bottom:2px solid}
+.day-label{justify-content:center;margin:0 0 10px;height:24px}
+.day-label span{font-weight:700;font-size:13px;transform:translateY(12px);background:white;padding:3px 14px;border:1px solid var(--s-bd);border-radius:18px}
+.run-state{display:flex;align-items:center;gap:7px;color:var(--s-2);font-size:13px;margin:0 0 8px}
+.reply-count{display:flex;align-items:center;gap:12px;margin:3px 20px;color:var(--s-2);font-size:13px}
+.reply-count:after{content:"";flex:1;height:1px;background:var(--s-bd)}
+.hero .thread{padding:8px 0 0}
+#slack:has(.channel-only:not([hidden])) #thread{background:#fffbe1;padding-bottom:1px}
+#slack:has(.channel-only:not([hidden])) #thread .msg:hover{background:none}
+@media(min-width:980px) and (max-height:800px){.hero{padding-block:38px}}
+.exceptions{padding-left:17px;margin:7px 0 10px}
+.exceptions li+li{margin-top:4px}
+.reply:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:3px 16px 17px 60px;font-size:13px;color:var(--s-2)}
+.reply button{background:white;color:var(--s-text);font-size:13px;font-weight:700;border:1px solid #b8b8b8;border-radius:5px;cursor:pointer;padding:5px 9px;min-height:29px}
+.reply button:hover{background:#f6f6f6}
+#approve-sample[aria-describedby="reply-label"]{background:var(--s-green);border-color:var(--s-green);color:white}
+#approve-sample[aria-describedby="reply-label"]:hover{background:#00684d}
+.reply-meta{flex-basis:100%;margin-top:5px}
+#sample-trace{flex-basis:100%;font-size:14px}
+#sample-trace ol{padding-left:20px;margin:3px 0}
+.sample-files{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;font-size:13px}
+.sample-files span{display:flex;gap:4px;align-items:center;background:var(--s-hover);padding:4px 6px;border-radius:4px}
+.sample-files img{width:14px;height:14px}
+@media(max-width:1199px){
+ .hero h1{font-size:clamp(40px,4.7vw,54px)}
+ .hero-grid{grid-template-columns:minmax(0,1fr) 47%;gap:4%}
+ .hero .btn.big{padding-inline:14px;font-size:15px}
+}
+@media(max-width:979px){
+ .sitenav .wrap,.hero-grid{width:100%}
+ .hero-grid{grid-template-columns:minmax(0,1fr);max-width:640px;gap:34px}
+ .hero:before{mask-image:linear-gradient(transparent 34%,black)}
+ .hero-copy{align-items:center;text-align:center}
+ .hero .cta-row{justify-content:center}
+}
+@media(max-width:560px){
+ .hero{padding:34px 0 42px}
+ .hero-grid{padding-inline:20px;gap:26px}
+ .hero-copy{align-items:flex-start;text-align:left}
+ .hero h1{font-size:clamp(33px,9.6vw,43px)}
+ .hero .dek{font-size:17px}
+ .hero .cta-row{gap:8px;width:100%}
+ .hero .btn.big{font-size:clamp(12px,3.44vw,15px);padding:8px clamp(4px, 5vw - 12px, 8px);min-height:46px;gap:6px;flex:auto}
+ .hero .btn.big .sl{width:24px;height:24px}
+ .hero .btn.big .sl svg{width:16px;height:16px}
+ .hero-note{font-size:13px;margin-top:12px;text-wrap:balance}
+ .hero .slack-bar{padding:6px 6px 4px 12px}
+ .reply:not([hidden]){margin:5px 12px 15px 52px}
+ .open-thread{margin-left:52px}
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -1069,25 +1204,126 @@ h3{font-weight:600;letter-spacing:-0.01em}
   ]
 }
 </script>
+<style id="mouline-ui">
+.mn-head,.mn-foot{color:#1c1a16;background:#f6f2e9;font:500 14px/1.45 "Libre Franklin",Arial,sans-serif;letter-spacing:normal;text-align:left}
+.mn-head{position:sticky;top:0;z-index:100;border-bottom:1px solid #dcd6c9}
+.mn-head.mn-fixed{position:fixed;width:100%}
+html.embed .mn-head,html.embed .mn-foot{display:none}
+.mn-head *,.mn-foot *{box-sizing:border-box}
+.mn-head a,.mn-foot a,.mn-head summary,.mn-head button{color:inherit;text-decoration:none;font:inherit;cursor:pointer;white-space:nowrap}
+.mn-head a:hover,.mn-foot a:hover,.mn-head summary:hover,.mn-head [aria-current=page]{color:#ac3020}
+.mn-wrap{max-width:1316px;width:min(100%, calc(88% + 56px));padding:0 28px;margin:auto}
+.mn-head .mn-wrap,.mn-nav,.mn-logo,.mn-head summary,.mn-head a.mn-action{display:flex;align-items:center}
+.mn-head .mn-wrap{min-height:74px;gap:32px}
+.mn-head a.mn-logo,.mn-foot a.mn-logo{font:600 26px/1 Fraunces,Georgia,serif;letter-spacing:-1px;gap:8px;width:fit-content;color:#1c1a16}
+.mn-logo svg{width:35px;height:35px}
+.mn-nav{gap:28px;flex:auto}
+.mn-nav details:has([aria-current=page])>summary{color:#ac3020}
+.mn-head summary{padding:0;gap:9px;list-style:none;min-height:44px}
+.mn-head summary::-webkit-details-marker{display:none}
+.mn-head .mn-nav summary:after{content:"";color:currentColor;width:6px;height:6px;border:solid;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-4px 2px 0 0}
+.mn-nav details{position:relative;padding:0;border:0}
+.mn-nav details:last-child{margin-left:auto}
+.mn-panel{position:absolute;padding:8px;background:#fffdf7;border:1px solid #ddd5c2;border-radius:14px;box-shadow:0 12px 32px #2a20151c;left:-20px;min-width:154px}
+.mn-panel a{display:flex;gap:18px;align-items:center;padding:12px;border-radius:8px;font-weight:600}
+.mn-panel a:hover{background:#f4eee2}
+.mn-panel small{font:400 13px/1.4 "Libre Franklin",Arial,sans-serif;color:#676053;margin-left:auto}
+.mn-head a.mn-action{border-radius:10px;color:white;background:#1c1a16;padding:0 18px;min-height:44px;gap:9px;font-weight:600}
+.mn-action svg{width:18px;height:18px}
+.mn-head a.mn-action:hover{background:#403b33}
+.mn-head .mn-toggle{display:none;background:none;border:none;padding:10px;width:44px;height:44px}
+.mn-foot{border-top:1px solid #d8d1c1;padding:60px 0 30px}
+.mn-cols,.mn-legal{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+.mn-cols strong{display:block;margin-bottom:14px;font-weight:700}
+.mn-cols a:not(.mn-logo){display:block;line-height:2.25;width:fit-content;font-weight:400}
+.mn-legal{display:flex;border-top:1px solid #d8d1c1;margin-top:42px;padding-top:24px;color:#534e44;font-size:13px;flex-wrap:wrap}
+.mn-legal span{margin-right:auto}
+@media(max-width:1050px){
+ .mn-wrap{width:100%;padding:0 22px}
+ .mn-head .mn-wrap,.mn-nav{gap:20px}
+}
+@media(max-width:900px){
+ .mn-head .mn-wrap{min-height:64px;gap:8px}
+ .mn-head .mn-toggle{display:block;margin-right:-10px}
+ .mn-head .mn-action{margin-left:auto}
+ .mn-nav{display:none;position:absolute;inset:100% 0 auto;padding:12px 22px 22px;background:#fffdf7;box-shadow:0 16px 24px #34281618;max-height:calc(100dvh - 66px);overflow:auto}
+ .mn-head.mn-open .mn-nav{display:block}
+ .mn-panel{position:static;box-shadow:none;padding:0 6px;background:#f6f2e9}
+ .mn-nav>a,.mn-nav summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:600}
+ .mn-panel a{min-height:44px;white-space:normal}
+ .mn-cols{grid-template-columns:repeat(3,1fr)}
+ .mn-cols>.mn-logo{grid-column:1/-1}
+ .mn-cols a:not(.mn-logo){line-height:44px}
+}
+@media(max-width:640px){
+ .mn-cols{grid-template-columns:1fr 1fr;gap:22px 12px}
+ .mn-cols div:last-child{grid-column:1/-1}
+ .mn-cols strong{margin-bottom:4px}
+ .mn-head .mn-wrap{padding:0 15px;gap:4px}
+ .mn-head a.mn-logo{font-size:21px;gap:4px}
+ .mn-logo svg{width:29px;height:29px}
+ .mn-head a.mn-action{font-size:12px;padding:0 11px;gap:6px}
+ .mn-legal{gap:16px;margin-top:25px}
+ .mn-legal span{width:100%}
+}
+@media(max-width:362px){.mn-action svg{display:none}.mn-head a.mn-action{padding:0 8px}}
+</style>
 </head>
 <body>
 
-<header class="top sitenav">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="Mouline home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg>Mouline <small>Nova</small></a>
-    <nav class="nav-links" id="site-menu" aria-label="Main">
-      <a href="#features">What she does</a>
-      <a href="#security">Security</a>
-      <a href="#integrations">Integrations</a>
+<header class="mn-head">
+  <div class="mn-wrap">
+    <a class="mn-logo" href="./" aria-current="page" aria-label="Mouline home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg> Mouline</a>
+    <nav class="mn-nav" id="mn-nav" aria-label="Main">
+      <details><summary>Products</summary>
+        <div class="mn-panel">
+          <a href="products/">All products</a>
+          <a href="products/nova/">Nova <small>Ask in Slack or Teams</small></a>
+          <a href="products/nova/#ft-muses">Muses <small>Run recurring jobs</small></a>
+          <a href="products/forge/">Forge <small>Build a tool</small></a>
+          <a href="products/tools/">Tools <small>Use a ready-made tool</small></a>
+          <a href="products/platform/">Platform <small>Manage your agents</small></a>
+        </div>
+      </details>
+      <a href="agency/">Agency</a>
+      <a href="agency/#cases">Case studies</a>
+      <a href="team.html">Team</a>
       <a href="#engage">Pricing</a>
-      <a href="#enterprise">Enterprise</a>
-      <a class="opt" href="get-started.html">Setup guide</a>
-      <span class="sep" aria-hidden="true"></span>
-      <a href="https://control.mouline.co.uk/login">Sign in</a>
+      <details><summary>Sign in</summary>
+        <div class="mn-panel"><a href="https://control.mouline.co.uk/login">Nova ↗</a><a href="https://forge.mouline.co.uk/">Forge ↗</a></div>
+      </details>
     </nav>
-    <a class="btn addslack nav-cta" href="https://control.mouline.co.uk/install" data-loc="nav"><span class="sl" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52z"/><path fill="#E01E5A" d="M6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834z"/><path fill="#36C5F0" d="M8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834z"/><path fill="#2EB67D" d="M17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52z"/><path fill="#ECB22E" d="M15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></span>Add Nova to Slack</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <a class="mn-action" href="https://control.mouline.co.uk/install" data-loc="nav"><svg viewBox="0 0 24 24"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52z"/><path fill="#E01E5A" d="M6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834z"/><path fill="#36C5F0" d="M8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834z"/><path fill="#2EB67D" d="M17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52z"/><path fill="#ECB22E" d="M15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg> Add to Slack</a>
+    <button type="button" class="mn-toggle" aria-label="Menu" aria-controls="mn-nav" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
   </div>
+  <script>
+  (() => {
+    const head=document.currentScript.parentElement, toggle=head.querySelector('.mn-toggle'), nav=head.querySelector('nav');
+    function close(){
+      head.classList.remove('mn-open');
+      toggle.setAttribute('aria-expanded','false');
+      nav.querySelectorAll('details').forEach(d=>d.open=false);
+    }
+    toggle.onclick=()=>{
+      if(head.classList.contains('mn-open'))return close();
+      head.classList.add('mn-open');
+      toggle.setAttribute('aria-expanded','true');
+      nav.querySelector('summary').focus();
+    };
+    nav.addEventListener('click',e=>{
+      if(e.target.closest('a'))close();
+      if(e.target.closest('summary'))nav.querySelectorAll('details').forEach(d=>{if(!d.contains(e.target))d.open=false});
+    });
+    document.addEventListener('click',e=>{if(!head.contains(e.target))close()});
+    head.addEventListener('focusout',e=>{if(e.relatedTarget&&!head.contains(e.relatedTarget))close()});
+    head.addEventListener('keydown',e=>{
+      if(e.key!=='Escape')return;
+      const open=nav.querySelector('details[open]');
+      if(open){open.open=false;open.querySelector('summary').focus()}
+      else if(head.classList.contains('mn-open')){close();toggle.focus()}
+    });
+  })();
+  </script>
 </header>
 
 <main>
@@ -1095,27 +1331,46 @@ h3{font-weight:600;letter-spacing:-0.01em}
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1><span>Nova, the AI worker</span> <span>for your operations team.</span></h1>
+      <h1><span>Nova, the AI worker</span> <span>for your operations team</span></h1>
       <p class="dek">Give her a recurring job. She does it in your own tools, learns your team's way of working, and reports what each run cost.</p>
       <div class="cta-row" id="heroCta">
         <a class="btn addslack big" href="https://control.mouline.co.uk/install" data-loc="hero"><span class="sl" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52z"/><path fill="#E01E5A" d="M6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834z"/><path fill="#36C5F0" d="M8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834z"/><path fill="#2EB67D" d="M17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52z"/><path fill="#ECB22E" d="M15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></span>Add Nova to Slack</a>
-        <span class="cta-terms">Free for 7 days, no card</span>
+        <a class="btn ghost big" href="#invoice-demo" data-loc="hero"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M2 1 13 8 2 15Z"/></svg>Watch the demo</a>
       </div>
-      <p class="hero-note">Works in Slack and in <a href="#integrations">Microsoft Teams</a>.</p>
+      <p class="hero-note">7 days free. Works in Slack and Microsoft Teams.</p>
     </div>
 
     <figure class="figure" id="demo">
-      <div class="slack" id="slack">
-        <div class="slack-top">
-          <span class="st-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search Acme</span>
-        </div>
+      <div class="slack" id="slack" role="group" aria-label="Interactive Slack example with fictional invoices">
         <div class="slack-bar">
-          <span class="star" aria-hidden="true">☆</span>
-          <span class="ch"><span class="hash">#</span>finance-ops</span>
-          <span class="sla">Thread</span>
+          <strong id="pane-name">Thread</strong>
+          <button type="button" id="sample-bell" aria-label="Follow example thread" aria-pressed="false" title="Follow example thread">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6 6 0 0 1 12 0c0 4 2 4 2 6v1H2v-1c0-2 2-2 2-6ZM8 17q2 3 4 0"/></svg>
+          </button>
+          <button type="button" popovertarget="thread-options" aria-label="More actions" title="More actions">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="10" cy="4" r="1.1"/><circle cx="10" cy="10" r="1.1"/><circle cx="10" cy="16" r="1.1"/></svg>
+          </button>
+          <div id="thread-options" popover>
+            <button type="button" id="copy-example">Copy example text</button>
+            <button type="button" id="restart-example">Restart example</button>
+          </div>
+          <button type="button" id="close-sample" aria-label="Close thread and view finance-ops channel" title="Close thread">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg>
+          </button>
+        </div>
+        <div class="channel-only" hidden>
+          <div class="channel-tabs"><b>Messages</b><span>Files &amp; links</span><span>Pins</span></div>
+          <div class="day-label"><span>Today</span></div>
+          <div class="msg in">
+            <div class="av nova">N</div>
+            <div>
+              <div class="who"><span class="name">Nova</span><span class="tag">AGENT</span><span class="ts">10:00 AM</span></div>
+              <div class="body-txt">The weekly invoice log is ready. I found 38 new invoices in the Finance drive.</div>
+            </div>
+          </div>
         </div>
         <div class="thread" id="thread">
-          <div class="msg" data-step="0">
+          <div class="msg in">
             <div class="av human b">B</div>
             <div>
               <div class="who"><span class="name">Ben</span><span class="ts">10:05 AM</span></div>
@@ -1123,48 +1378,35 @@ h3{font-weight:600;letter-spacing:-0.01em}
             </div>
           </div>
 
-          <div class="msg" data-step="1">
+          <button class="open-thread" type="button" id="open-thread" hidden><img alt="" src="img/nova-agent.png" width="24" height="24">1 reply <span>View thread</span></button>
+          <div id="sample-answer">
+          <div class="reply-count">1 reply</div>
+          <div class="msg in">
             <div class="av nova">N</div>
             <div>
-              <div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">10:05 AM</span></div>
+              <div class="who"><span class="name">Nova</span><span class="tag">AGENT</span><span class="ts">10:07 AM</span></div>
               <div class="body-txt">
-                Reading two sheets in the Finance drive.
-                <div class="steps" id="steps">
-                  <div class="step"><span class="mark"></span><span class="lbl">Invoice log: 38 rows added this week</span><span class="kind">Sheets</span></div>
-                  <div class="step"><span class="mark"></span><span class="lbl">PO tracker: open purchase orders</span><span class="kind">Sheets</span></div>
-                  <div class="step"><span class="mark"></span><span class="lbl">Compare supplier, PO number, quantity and unit price</span><span class="kind"></span></div>
+                <div class="run-state"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="m5 8 2 2 4-5"/></svg>Checked 38 invoices</div>
+                <span class="mention">@Ben</span> 36 match. Two need a look.
+                <ul class="exceptions">
+                  <li><b>Northwind</b> · INV-10422 is <b>$2,400 over</b>. They billed 800 filters at $21 each. The PO says $18.</li>
+                  <li><b>Brightline</b> · INV-0931 has <b>no PO number</b>.</li>
+                </ul>
+                <div id="offer">Want me to flag both in the sheet and draft a note to Northwind? I’ll leave it for you to send.</div>
+                <div id="delivered" hidden>
+                  Done. I flagged both invoices and saved the draft in the Finance drive. Nothing sent.
+                  <div class="sample-files"><span><img src="img/tools/si-googlesheets.svg" alt="">Mismatches</span><span><img src="img/tools/si-googledocs.svg" alt="">Note to Northwind</span></div>
                 </div>
               </div>
             </div>
           </div>
-
-          <div class="msg" data-step="2">
-            <div class="av nova">N</div>
-            <div>
-              <div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">10:07 AM</span></div>
-              <div class="body-txt">
-                <div class="rca">
-                  <h4>36 of 38 match. Two don't.</h4>
-                  <p><b>Northwind <span class="nowrap">INV-10422</span></b> bills 800 filters at $21.00. The PO says $18.00, so it is $2,400 over.<br><b>Brightline <span class="nowrap">INV-0931</span></b> has no PO number on it.</p>
-                </div>
-                I can add a Mismatches tab to the invoice log and draft a note to Northwind in a Doc. Nothing gets sent.
+            <div class="reply" hidden>
+              <button type="button" id="approve-sample" aria-controls="delivered">Yes, do both</button>
+              <button type="button" id="trace-toggle" aria-controls="sample-trace" aria-expanded="false">Show full trace (2 steps)</button>
+              <div id="sample-trace" hidden>
+                <ol><li>Read this week’s 38 entries in the invoice log.</li><li>Compare each invoice with the PO tracker by supplier, PO number, quantity and unit price.</li></ol>
               </div>
-            </div>
-          </div>
-
-          <div class="msg" data-step="3">
-            <div class="av human b">B</div>
-            <div>
-              <div class="who"><span class="name">Ben</span><span class="ts">10:08 AM</span></div>
-              <div class="body-txt">Yes, do both.</div>
-            </div>
-          </div>
-
-          <div class="msg" data-step="4">
-            <div class="av nova">N</div>
-            <div>
-              <div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">10:09 AM</span></div>
-              <div class="body-txt">Done. Both are in the Finance drive.<br><span class="file">▦ Invoice log › Mismatches</span> <span class="file">▤ Note to Northwind</span></div>
+              <div class="reply-meta"><span id="reply-label">Sample thread · Reply as Ben</span><a id="repeat-job" href="#ft-muses" hidden>Meet Frank, our news Muse ↓</a></div>
             </div>
           </div>
         </div>
@@ -1178,28 +1420,53 @@ h3{font-weight:600;letter-spacing:-0.01em}
 <!-- FEATURES: what she does, each shown as it looks in Slack or in the dashboard -->
 <section id="features" class="feat" aria-label="What she does">
   <div class="wrap">
-    <h2 class="jobline" id="jobline"><span class="sr">She does jobs our customers hand her every week: collects next week's crew availability; fills in payroll from the timesheets; prices a job from its blueprints; finds why last night's sync failed.</span><span aria-hidden="true"><span class="jl-rot" id="jlRot"><span class="jl-p on"><span class="she">She </span><span class="jl-x">collects next week's crew availability.</span></span><span class="jl-p"><span class="she">She </span><span class="jl-x">fills in payroll from the timesheets.</span></span><span class="jl-p"><span class="she">She </span><span class="jl-x">prices a job from its blueprints.</span></span><span class="jl-p"><span class="she">She </span><span class="jl-x">finds why last night's sync failed.</span></span></span></span></h2>
+    <h2 class="jobline" id="jobline">
+      <span class="sr">She collects next week's crew availability, fills in payroll from the timesheets, prices a job from its blueprints and finds why last night's sync failed.</span>
+      <span class="jl-rot" id="jlRot" aria-hidden="true">
+        <span class="jl-p on"><span class="she">She </span><span class="jl-x">collects next week's crew availability.</span></span>
+        <span class="jl-p"><span class="she">She </span><span class="jl-x">fills in payroll from the timesheets.</span></span>
+        <span class="jl-p"><span class="she">She </span><span class="jl-x">prices a job from its blueprints.</span></span>
+        <span class="jl-p"><span class="she">She </span><span class="jl-x">finds why last night's sync failed.</span></span>
+      </span>
+    </h2>
 
     <article class="ft ft-wide" id="ft-muses">
       <div class="ft-copy">
-        <h3>Muses run the jobs that repeat</h3>
-        <p>Give a muse one job, a channel and a schedule. Each run posts in Slack, stays inside the budget you set, and shows up here with what it cost.</p>
+        <h3>Nova doesn’t work alone</h3>
+        <p>When a job repeats, Nova can set up a <b>Muse</b>, a specialist agent for that one job. You choose when it runs, where it reports and how much it can spend.</p>
+        <p>Meet <b>Frank</b>, our news Muse at Mouline. He reads the news each morning and tells us what changes for our team. Here’s how he might brief Ben’s team at Acme.</p>
       </div>
       <div class="ft-muses2">
-        <div class="slack ft-slack" aria-label="A muse posting Friday payroll in Slack">
-          <div class="slack-bar"><span class="ch"><span class="hash">#</span>crew</span></div>
+        <div class="slack ft-slack" aria-label="Sample Slack briefing from Frank for Acme">
+          <div class="slack-bar"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="m10 1 3 6 6 1-4.5 4.5 1 6L10 16l-5.5 2.5 1-6L1 8l6-1z"/></svg><strong># frank</strong></div>
+          <div class="channel-tabs"><b>Messages</b><span>Add canvas</span><span aria-hidden="true">＋</span></div>
+          <div class="day-label"><span>Today</span></div>
           <div class="thread">
-            <div class="msg in"><div class="av muse">💰</div><div><div class="who"><span class="name">Friday payroll</span><span class="tag">APP</span><span class="ts">4:00 PM</span></div>
-              <div class="body-txt"><b>Payroll is filled in for 14 of 16 crew.</b><br>Marco and Dee haven't sent a timesheet, so their rows are empty and marked.<br><span class="file">▦ Payroll › Week 50</span></div></div></div>
+            <div class="msg in">
+              <img class="av" width="36" height="36" src="img/frank-muse.png" alt="">
+              <div>
+                <div class="who"><span class="name">Frank</span><span class="tag">AGENT</span><span class="ts">9:02 AM</span></div>
+                <div class="body-txt briefing">
+                  <b>📰 News for Acme</b>
+                  <p><b>What changes for us</b></p>
+                  <p>• <b>Northwind is raising filter prices</b> from $18 to $21 on Monday. That’s an extra $2,400 on our usual order of 800.</p>
+                  <p><b>Worth knowing</b></p>
+                  <p>• Existing orders keep the old rate. Check this week’s invoices against the original POs.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <figure class="shot ft-strip ft-runs"><picture><source media="(max-width: 700px)" srcset="img/features/muses-runs-phone.jpg?v=1" width="1010" height="918"><img src="img/features/muses-runs.jpg?v=2" width="2296" height="918" loading="lazy" alt="The runs page of Nova's dashboard: Friday payroll, Crew availability, Job pricing and Sync watch, each with who started it, how long it took and what it cost. Sync watch failed because Google Calendar answered 503 twice."></picture></figure>
+        <div class="muse-history">
+          <h3>More Muses and their running costs</h3>
+          <figure class="shot ft-strip ft-runs"><picture><source media="(max-width: 700px)" srcset="img/features/muses-runs-phone.jpg?v=1" width="1010" height="918"><img src="img/features/muses-runs.jpg?v=2" width="2296" height="918" loading="lazy" alt="The runs page of Nova's dashboard: Friday payroll, Crew availability, Job pricing and Sync watch, each with who started it, how long it took and what it cost. Sync watch failed because Google Calendar answered 503 twice."></picture></figure>
+        </div>
       </div>
     </article>
 
     <div class="ft-how" id="how-muses">
-      <h3>How a muse does the job</h3>
-      <p>The first time, she works the job out with you in a thread. The steps you settle on become the muse's recipe: a list you can read, change and roll back. After that each run follows the recipe step by step instead of improvising, and the broker that holds the keys to your tools can run in your own network.</p>
+      <h3>How a Muse does the job</h3>
+      <p>You work through the first run with Nova in a thread. The steps you agree on become the Muse’s recipe. You can read it, edit it or roll back to an earlier version. The dashboard shows what each run cost.</p>
       <ol class="how-cards">
         <li><h4>💰 Friday payroll</h4><p class="how-when">Fridays at 4 PM · #crew</p>
           <dl><dt>Reads</dt><dd>This week's timesheets in Google Sheets</dd><dt>Does</dt><dd>Adds up each person's hours and fills in their row of the payroll sheet</dd><dt>Hands back</dt><dd>The filled-in sheet, with anyone who sent no timesheet left empty and named in Slack</dd></dl></li>
@@ -1212,17 +1479,42 @@ h3{font-weight:600;letter-spacing:-0.01em}
       </ol>
     </div>
 
+    <h2 class="direct-ask" id="ask-nova">For one-off tasks, <span>ask Nova directly.</span></h2>
     <div class="ft-grid">
-      <article class="ft">
-        <h3>Emails she drafts and you send</h3>
-        <p>She writes it in your shared or personal Gmail. Only the person who asked can press Send.</p>
-        <div class="slack ft-slack" aria-label="An email card in Slack waiting for Send">
-          <div class="thread"><div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">10:12 AM</span></div>
-            <div class="body-txt"><b><span class="mention">@Ben</span>, this email waits for you to press Send.</b>
-              <div class="sk-pre">From: ap@acme.com<br>To: billing@northwind.example<br>Subject: INV-10422: price differs from PO 4471</div>
-              <div class="sk-pre">Hi Northwind team, invoice INV-10422 bills 800 filters at $21.00. Our PO 4471 says $18.00. Could you send a corrected invoice?</div>
-              <div class="sk-btns" data-press="0" data-done="✅ Sent by @Ben at 10:13"><span class="sk-btn primary">Send</span><span class="sk-btn danger">Cancel</span></div>
-            </div></div></div></div>
+      <article class="ft" id="mail-example">
+        <h3>She drafts the email. You send it.</h3>
+        <p>Nova writes the draft in your personal or shared Gmail. Only the person who asked can press Send.</p>
+        <div class="slack ft-slack" aria-label="Sample Slack thread about the Northwind invoice">
+          <div class="thread">
+            <div class="msg in">
+              <div class="av human b">B</div>
+              <div>
+                <div class="who"><span class="name">Ben</span><span class="ts">10:11 AM</span></div>
+                <div class="body-txt"><span class="mention">@Nova</span> can you turn that Northwind note into an email?</div>
+              </div>
+            </div>
+            <div class="reply-count">1 reply</div>
+            <div class="msg in">
+              <div class="av nova">N</div>
+              <div>
+                <div class="who"><span class="name">Nova</span><span class="tag">AGENT</span><span class="ts">10:12 AM</span></div>
+                <div class="body-txt">
+                  <span class="mention">@Ben</span> Here’s the draft for your review.
+                  <div class="mail-preview">
+                    <strong>Correction to invoice INV-10422</strong>
+                    <span>To billing@northwind.example</span>
+                    <p>Hi Northwind team, you billed us $21 per filter. Our PO 4471 lists $18. Could you send a corrected invoice?</p>
+                  </div>
+                  <div class="sk-btns" role="group" aria-label="Simulate Ben’s decision">
+                    <button type="button" class="primary" id="sample-send">Send</button>
+                    <button type="button" id="sample-cancel">Cancel</button>
+                    <button type="button" id="sample-reset" hidden>Start over</button>
+                    <span role="status">Try as Ben · Demo only</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </article>
 
@@ -1231,10 +1523,11 @@ h3{font-weight:600;letter-spacing:-0.01em}
         <p>Write "stop" and she stops. Send a message while she works and it reaches the task she is on.</p>
         <div class="slack ft-slack" aria-label="Steering Nova while she works">
           <div class="thread">
-            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">11:02 AM</span></div>
-              <div class="body-txt"><div class="steps"><div class="step done"><span class="mark"></span><span class="lbl">Supplier tracker: 412 rows</span><span class="kind">Sheets</span></div><div class="step run"><span class="mark"></span><span class="lbl">Check each supplier's bank details</span></div></div></div></div></div>
-            <div class="msg in"><div class="av human k">K</div><div><div class="who"><span class="name">Kofi</span><span class="ts">11:02 AM</span></div><div class="body-txt">Only the ones paid this month</div></div></div>
-            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">11:03 AM</span></div><div class="body-txt">Narrowed to the 37 paid this month. Two have changed bank details since their last payment.</div></div></div>
+            <div class="msg in"><div class="av human k">K</div><div><div class="who"><span class="name">Kofi</span><span class="ts">11:01 AM</span></div><div class="body-txt"><span class="mention">@Nova</span> which suppliers changed their bank details since we last paid them?</div></div></div>
+            <div class="reply-count">3 replies</div>
+            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">AGENT</span><span class="ts">11:02 AM</span></div><div class="body-txt">I’ve found 412 suppliers in the tracker. I’ll check them against the payment log.</div></div></div>
+            <div class="msg in"><div class="av human k">K</div><div><div class="who"><span class="name">Kofi</span><span class="ts">11:02 AM</span></div><div class="body-txt">Only the ones paid this month, please.</div></div></div>
+            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">AGENT</span><span class="ts">11:03 AM</span></div><div class="body-txt">I checked the 37 paid this month. <b>Two have changed bank details.</b> Want me to flag them in the tracker?</div></div></div>
           </div>
         </div>
       </article>
@@ -1245,20 +1538,22 @@ h3{font-weight:600;letter-spacing:-0.01em}
         <div class="slack ft-slack" aria-label="Nova opening a pull request">
           <div class="thread">
             <div class="msg in"><div class="av human b">B</div><div><div class="who"><span class="name">Ben</span><span class="ts">3:20 PM</span></div><div class="body-txt"><span class="mention">@Nova</span> the careers page still lists the Lisbon office, we closed it in October</div></div></div>
-            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">3:26 PM</span></div>
+            <div class="reply-count">1 reply</div>
+            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">AGENT</span><span class="ts">3:26 PM</span></div>
               <div class="body-txt">Removed Lisbon from the careers page and the footer, and opened a pull request.<br><span class="file">⎇ acme/website #214 Remove the Lisbon office</span></div></div></div>
           </div>
         </div>
-              </article>
+      </article>
 
       <article class="ft">
-        <h3>Bigger changes go to Forge</h3>
-        <p>For a new tool, an automation, a service or an infrastructure upgrade, ask her to file it. <a class="tlink" href="forge/">Forge</a> builds it and reports each step in the same thread.</p>
+        <h3>Ask Nova to improve a tool</h3>
+        <p>Nova and your Muses use <a class="tlink" href="products/tools/">Mouline Tools</a>. For a new tool or a change to an existing one, Nova files a task in <a class="tlink" href="products/forge/">Forge</a>.</p>
         <div class="slack ft-slack" aria-label="Nova filing a task in Forge">
           <div class="thread">
-            <div class="msg in"><div class="av human d">D</div><div><div class="who"><span class="name">Dana</span><span class="ts">11:40 AM</span></div><div class="body-txt"><span class="mention">@Nova</span> we need a portal where suppliers upload their own invoices. File it for Forge?</div></div></div>
-            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">11:41 AM</span></div>
-              <div class="body-txt">Filed as task 57, "Supplier invoice portal", in finance-tools. Forge writes the spec and a prototype for your team to approve before anything is built.<br><span class="file">⚒ Forge › Supplier invoice portal</span></div></div></div>
+            <div class="msg in"><div class="av human d">D</div><div><div class="who"><span class="name">Dana</span><span class="ts">11:40 AM</span></div><div class="body-txt"><span class="mention">@Nova</span> can our supplier portal flag a missing PO number before the invoice comes in?</div></div></div>
+            <div class="reply-count">1 reply</div>
+            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">AGENT</span><span class="ts">11:41 AM</span></div>
+              <div class="body-txt">I filed task 57 in Forge. I’ll post the prototype here so you can try it before it goes live.<br><span class="file">⚒ Forge › Check for missing PO numbers</span></div></div></div>
           </div>
         </div>
       </article>
@@ -1272,16 +1567,39 @@ h3{font-weight:600;letter-spacing:-0.01em}
   </div>
 </section>
 
+<!-- TEAM CONTEXT -->
+<section class="team-context" aria-labelledby="team-voice">
+  <div class="wrap sec-grid">
+    <div>
+      <h2 id="team-voice">She gets to know each team</h2>
+      <p class="lede">Nova learns how each team likes to work. She’s direct with Finance and warm with customers. Your admin can give her the invoice log in Finance and just the ticket history in Support.</p>
+    </div>
+    <figure class="team-answers">
+      <figcaption><span class="mention">@Nova</span> Any news on Northwind?</figcaption>
+      <div>
+        <strong># finance-ops</strong>
+        <p>INV-10422 is $2,400 over the agreed price. I’d hold payment until we get a corrected invoice.</p>
+      </div>
+      <div>
+        <strong># support</strong>
+        <p>They’re waiting for an update. Here’s a draft you can send.</p>
+        <blockquote>Hi Jo, thanks for your patience! I’ll check with Finance and get back to you.</blockquote>
+      </div>
+    </figure>
+  </div>
+</section>
+
 <!-- SECURITY -->
 <section id="security" class="sec">
   <div class="wrap sec-grid">
     <div class="sec-copy">
-      <h2>Secure and isolated</h2>
-      <p class="lede">Nova never sees a password. <b>Shadow Broker</b> holds the keys to your tools, lets through only what you allowed and records every request.</p>
+      <h2>Who can do what?</h2>
+      <p class="lede">When Nova uses your account, your permissions are her limit. If you have read-only access, she can check an invoice for you. She can’t approve it.</p>
+      <p class="lede"><b>Shadow Broker</b> is the part of <a href="products/platform/" data-loc="security">Mouline Platform</a> that holds the credentials, checks permissions and logs each request. For shared accounts, your admin controls access by channel.</p>
       <p class="sec-link"><a class="handoff" href="get-started.html" aria-haspopup="dialog" aria-controls="adminDlg" data-loc="admin">Send this to your Slack admin</a></p>
     </div>
     <figure class="bk" id="bk">
-      <div class="bk-stage" id="bkStage" role="img" aria-label="Nova sends each request to the broker. The broker holds the keys, passes allowed requests on to Google Sheets and Jira, and refuses a delete in Stripe.">
+      <div class="bk-stage" id="bkStage" role="img" aria-label="Nova sends each request to the broker. The broker holds the keys, passes allowed requests on to Google Sheets and Jira, and refuses a delete in Stripe because Ben has read-only access.">
         <svg class="bk-wires" id="bkWires" aria-hidden="true"></svg>
         <div class="bk-nova" id="bkNova"><span class="bk-face"></span><b>Nova</b><small>holds no keys</small></div>
         <div class="bk-gate" id="bkGate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5 20 3M16.5 6.5l3 3M14 9l2 2"/></svg><b>Shadow Broker</b><small>keeps the keys</small></div>
@@ -1291,14 +1609,14 @@ h3{font-weight:600;letter-spacing:-0.01em}
       <ol class="bk-log" id="bkLog">
         <li class="ok"><span>allowed</span><p>Read the invoice log in Google Sheets</p></li>
         <li class="ok"><span>allowed</span><p>Create ticket FIN-482 in Jira</p></li>
-        <li class="no"><span>refused</span><p>Delete a customer in Stripe. Stripe is read-only.</p></li>
+        <li class="no"><span>refused</span><p>Delete a customer in Stripe. Ben has read-only access.</p></li>
       </ol>
     </figure>
   </div>
   <div class="wrap">
     <ul class="sec-facts">
-      <li><b>Only the people you add</b>She answers people an admin added, in channels an admin enabled.</li>
-      <li><b>You can see everything she did</b>The dashboard shows each request, the tool and the cost.</li>
+      <li><b>Only the people you add</b>Nova replies only to people and channels your admin has enabled.</li>
+      <li><b>A record of every request</b>See who asked, which tools Nova used and what each run cost.</li>
       <li><b>Isolated per workspace</b>Your Nova runs apart from every other customer, with its own database and its own Shadow Broker on Google Cloud (US), deleted within 30 days of removing her.</li>
     </ul>
     <details class="admin-more" id="admin">
@@ -1328,23 +1646,38 @@ h3{font-weight:600;letter-spacing:-0.01em}
       <div class="ft-copy">
         <h2>See what she did and what it cost</h2>
         <p>The dashboard lists every tool call she made, for whom, and which ones failed. Costs split by product and by model, and a thumbs down comes with its reason.</p>
-        <p class="ft-models"><span class="ft-logos"><img src="img/tools/si-anthropic.svg" width="20" height="20" alt="Anthropic"><img src="img/tools/si-openai.svg" width="20" height="20" alt="OpenAI"></span>She runs on frontier models from Anthropic and OpenAI, and hands bulk reading to cheaper ones. <a class="tlink" href="https://platform.mouline.co.uk/">Mouline Platform</a></p>
+        <p class="ft-models"><span class="ft-logos"><img src="img/tools/si-anthropic.svg" width="20" height="20" alt="Anthropic"><img src="img/tools/si-openai.svg" width="20" height="20" alt="OpenAI"></span>She runs on frontier models from Anthropic and OpenAI, and hands bulk reading to cheaper ones. <a class="tlink" href="products/platform/">Mouline Platform</a></p>
       </div>
       <div class="ft-show ft-dash2">
-        <figure class="shot ft-strip"><img src="img/features/tool-audit-crop.jpg" width="2312" height="1050" loading="lazy" alt="The tool audit page: recent tool calls with the person, how long each took and which failed."></figure>
-        <figure class="shot ft-strip"><img src="img/features/costs-crop.jpg" width="2296" height="1012" loading="lazy" alt="The costs page: a month of spend split by product, with the daily bars."></figure>
+        <figure class="shot ft-strip">
+          <a href="img/features/tool-audit-crop.jpg" aria-label="Enlarge Tool audit" data-title="Tool audit">
+            <img src="img/features/tool-audit-crop.jpg" width="2312" height="1050" loading="lazy" alt="The tool audit page: recent tool calls with the person, how long each took and which failed.">
+            <span class="expand" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5M5.5 8.5h6m-3-3v6"/></svg></span>
+          </a>
+        </figure>
+        <figure class="shot ft-strip">
+          <a href="img/features/costs-crop.jpg" aria-label="Enlarge Costs" data-title="Costs">
+            <img src="img/features/costs-crop.jpg" width="2296" height="1012" loading="lazy" alt="The costs page: a month of spend split by product, with the daily bars.">
+            <span class="expand" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5M5.5 8.5h6m-3-3v6"/></svg></span>
+          </a>
+        </figure>
       </div>
     </article>
   </div>
 </section>
 
+<dialog id="dashboard-preview" aria-labelledby="detail-title">
+  <form method="dialog"><strong id="detail-title"></strong><small>Swipe to see more →</small><button type="submit">Close ×</button></form>
+  <div class="detail" role="region" aria-label="Enlarged dashboard screenshot" tabindex="0"><img alt=""></div>
+</dialog>
+
 <section id="how" class="ent">
   <div class="wrap">
     <h2>Watch Nova check three invoices</h2>
-    <p class="lede">By hand, one invoice takes 39 minutes and nine switches between tools. Here Nova checks the AP inbox, from Dana's question in Slack to the one approval she gives.</p>
+    <p class="lede">Follow Dana’s question from Slack to the original purchase order. See how Nova catches a $2,400 overcharge and asks Dana what to do next.</p>
   </div>
   <div class="wrap">
-    <div class="demo-embed">
+    <div class="demo-embed" id="invoice-demo">
       <iframe id="demoFrame" src="demo-invoice-exceptions.html?embed" title="Nova checking the AP inbox: a replay with made-up companies and numbers" loading="lazy" scrolling="no"></iframe>
     </div>
     <p class="demo-foot">A replay with made-up companies and numbers, about 90 seconds. <a class="tlink" href="demo-invoice-exceptions.html" data-loc="why">Open it on its own page</a></p>
@@ -1398,27 +1731,27 @@ h3{font-weight:600;letter-spacing:-0.01em}
           <div class="thread">
           <div class="try-p" role="tabpanel" id="try-p0" aria-labelledby="try-t0">
             <div class="msg in"><div class="av human" style="background:#2eb67d">B</div><div><div class="who"><span class="name">Ben</span><span class="ts">10:05 AM</span></div><div class="body-txt"><span class="mention">@Nova</span> which contracts renew in the next 30 days? Put them in a sheet.</div></div></div>
-            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">10:07 AM</span></div><div class="steps"><div class="step done"><span class="mark"></span><span class="lbl">Contracts sheet: 212 rows</span><span class="kind">Sheets</span></div><div class="step done"><span class="mark"></span><span class="lbl">Filter renewal dates to the next 30 days</span></div></div><div class="body-txt try-ans">Seven renew before 12 December, and three have no owner. They are in a new tab, soonest first.<br><span class="file">▦ Contracts › Renewals</span></div></div></div>
+            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">AGENT</span><span class="ts">10:07 AM</span></div><div class="steps"><div class="step done"><span class="mark"></span><span class="lbl">Contracts sheet: 212 rows</span><span class="kind">Sheets</span></div><div class="step done"><span class="mark"></span><span class="lbl">Filter renewal dates to the next 30 days</span></div></div><div class="body-txt try-ans">Seven renew before 12 December, and three have no owner. They are in a new tab, soonest first.<br><span class="file">▦ Contracts › Renewals</span></div></div></div>
           </div>
           <div class="try-p" role="tabpanel" id="try-p1" aria-labelledby="try-t1" hidden>
             <div class="msg in"><div class="av human" style="background:#e01e5a">A</div><div><div class="who"><span class="name">Ada</span><span class="ts">10:05 AM</span></div><div class="body-txt"><span class="mention">@Nova</span> write the weekly ops update from the pipeline sheet, in the same format as last Friday's.</div></div></div>
-            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">10:07 AM</span></div><div class="steps"><div class="step done"><span class="mark"></span><span class="lbl">Pipeline sheet: changes since last Friday</span><span class="kind">Sheets</span></div><div class="step done"><span class="mark"></span><span class="lbl">Last Friday's update, for the format</span><span class="kind">Docs</span></div></div><div class="body-txt try-ans">Drafted in last Friday's format: 14 deals moved, 3 slipped, 2 closed. It is a draft and nobody else has it yet.<br><span class="file">▤ Weekly ops update</span></div></div></div>
+            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">AGENT</span><span class="ts">10:07 AM</span></div><div class="steps"><div class="step done"><span class="mark"></span><span class="lbl">Pipeline sheet: changes since last Friday</span><span class="kind">Sheets</span></div><div class="step done"><span class="mark"></span><span class="lbl">Last Friday's update, for the format</span><span class="kind">Docs</span></div></div><div class="body-txt try-ans">Drafted in last Friday's format: 14 deals moved, 3 slipped, 2 closed. It is a draft and nobody else has it yet.<br><span class="file">▤ Weekly ops update</span></div></div></div>
           </div>
           <div class="try-p" role="tabpanel" id="try-p2" aria-labelledby="try-t2" hidden>
             <div class="msg in"><div class="av human" style="background:#2eb67d">B</div><div><div class="who"><span class="name">Ben</span><span class="ts">10:05 AM</span></div><div class="body-txt"><span class="mention">@Nova</span> turn the notes doc from Tuesday's supplier call into action items and add them to the tracker.</div></div></div>
-            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">10:07 AM</span></div><div class="steps"><div class="step done"><span class="mark"></span><span class="lbl">Notes from Tuesday's supplier call</span><span class="kind">Docs</span></div><div class="step done"><span class="mark"></span><span class="lbl">Supplier tracker: add rows</span><span class="kind">Sheets</span></div></div><div class="body-txt try-ans">Nine action items, each with an owner and a date. They are rows 41 to 49 of the tracker.<br><span class="file">▦ Supplier tracker</span></div></div></div>
+            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">AGENT</span><span class="ts">10:07 AM</span></div><div class="steps"><div class="step done"><span class="mark"></span><span class="lbl">Notes from Tuesday's supplier call</span><span class="kind">Docs</span></div><div class="step done"><span class="mark"></span><span class="lbl">Supplier tracker: add rows</span><span class="kind">Sheets</span></div></div><div class="body-txt try-ans">Nine action items, each with an owner and a date. They are rows 41 to 49 of the tracker.<br><span class="file">▦ Supplier tracker</span></div></div></div>
           </div>
           <div class="try-p" role="tabpanel" id="try-p3" aria-labelledby="try-t3" hidden>
             <div class="msg in"><div class="av human" style="background:#e01e5a">A</div><div><div class="who"><span class="name">Ada</span><span class="ts">10:05 AM</span></div><div class="body-txt"><span class="mention">@Nova</span> add today's three new suppliers to the vendor list and tell me if we already have any of them.</div></div></div>
-            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">10:07 AM</span></div><div class="steps"><div class="step done"><span class="mark"></span><span class="lbl">Vendor list: 340 suppliers</span><span class="kind">Sheets</span></div><div class="step done"><span class="mark"></span><span class="lbl">Match the three new names against it</span></div></div><div class="body-txt try-ans">Added two. Harlow Freight is already on the list at row 112, so I left it and noted the match.<br><span class="file">▦ Vendor list</span></div></div></div>
+            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">AGENT</span><span class="ts">10:07 AM</span></div><div class="steps"><div class="step done"><span class="mark"></span><span class="lbl">Vendor list: 340 suppliers</span><span class="kind">Sheets</span></div><div class="step done"><span class="mark"></span><span class="lbl">Match the three new names against it</span></div></div><div class="body-txt try-ans">Added two. Harlow Freight is already on the list at row 112, so I left it and noted the match.<br><span class="file">▦ Vendor list</span></div></div></div>
           </div>
           <div class="try-p" role="tabpanel" id="try-p4" aria-labelledby="try-t4" hidden>
             <div class="try-note">An admin schedules this once from Slack.</div><div class="msg in"><div class="av human" style="background:#e01e5a">A</div><div><div class="who"><span class="name">Ada</span><span class="ts">8:00 AM</span></div><div class="body-txt">Every Monday at 8:00, post the requests in the tracker that have been open for more than five days.</div></div></div>
-            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">8:00 AM</span></div><div class="steps"><div class="step done"><span class="mark"></span><span class="lbl">Requests tracker: open requests</span><span class="kind">Sheets</span></div><div class="step done"><span class="mark"></span><span class="lbl">Keep those open more than five days</span></div></div><div class="body-txt try-ans">Six requests have been open more than five days. The oldest is a laptop for a new starter, at 11 days.<br><span class="file">▦ Requests tracker</span></div></div></div>
+            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">AGENT</span><span class="ts">8:00 AM</span></div><div class="steps"><div class="step done"><span class="mark"></span><span class="lbl">Requests tracker: open requests</span><span class="kind">Sheets</span></div><div class="step done"><span class="mark"></span><span class="lbl">Keep those open more than five days</span></div></div><div class="body-txt try-ans">Six requests have been open more than five days. The oldest is a laptop for a new starter, at 11 days.<br><span class="file">▦ Requests tracker</span></div></div></div>
           </div>
           <div class="try-p" role="tabpanel" id="try-p5" aria-labelledby="try-t5" hidden>
             <div class="try-note">With <code>/nova channel auto on</code>, nobody has to mention her.</div><div class="msg in"><div class="av human" style="background:#2eb67d">B</div><div><div class="who"><span class="name">Ben</span><span class="ts">10:05 AM</span></div><div class="body-txt">Can someone resend the October statement to Brightline?</div></div></div>
-            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">APP</span><span class="ts">10:07 AM</span></div><div class="steps"><div class="step done"><span class="mark"></span><span class="lbl">Statements folder: Brightline, October</span><span class="kind">Drive</span></div></div><div class="body-txt try-ans">I can draft that email with the statement attached for you to send. Shall I?</div></div></div>
+            <div class="msg in"><div class="av nova">N</div><div><div class="who"><span class="name">Nova</span><span class="tag">AGENT</span><span class="ts">10:07 AM</span></div><div class="steps"><div class="step done"><span class="mark"></span><span class="lbl">Statements folder: Brightline, October</span><span class="kind">Drive</span></div></div><div class="body-txt try-ans">I can draft that email with the statement attached for you to send. Shall I?</div></div></div>
           </div>
           </div>
         </div>
@@ -1512,7 +1845,7 @@ h3{font-weight:600;letter-spacing:-0.01em}
         <p class="plat-cap" data-k="models" hidden><b>You choose the model provider.</b> Run Nova on OpenAI, Anthropic, or open-source models you host yourself, and keep the most sensitive work on a model that never leaves your environment. Your data is kept separate from other customers' and is not used to train models.</p>
       </div>
     </div>
-    <div class="cta-row plat-cta"><a class="btn ghost" href="https://calendar.app.google/oUFUi6YCjYuzDyt58" target="_blank" rel="noopener" data-loc="enterprise">Book a call</a><a class="tlink" href="https://platform.mouline.co.uk/#console" target="_blank" rel="noopener">See Mouline Platform</a></div>
+    <div class="cta-row plat-cta"><a class="btn ghost" href="https://calendar.app.google/oUFUi6YCjYuzDyt58" target="_blank" rel="noopener" data-loc="enterprise">Book a call</a><a class="tlink" href="products/platform/#console" target="_blank" rel="noopener">See Mouline Platform</a></div>
   </div>
 </section>
 
@@ -1557,7 +1890,7 @@ h3{font-weight:600;letter-spacing:-0.01em}
   </ol>
   <p>Free for 7 days with no card, then $10 per channel a month. The setup guide has every step with screenshots.</p>
   <div class="cta-row">
-    <a class="btn" href="https://mouline.co.uk/get-started.html" data-loc="admin-dialog">Open the setup guide</a>
+    <a class="btn" href="get-started.html" data-loc="admin-dialog">Open the setup guide</a>
     <button class="btn ghost" type="button" id="adminCopy" data-url="https://mouline.co.uk/get-started.html">Copy link for your admin</button>
   </div>
 </dialog>
@@ -1567,78 +1900,44 @@ h3{font-weight:600;letter-spacing:-0.01em}
   <span>Free for 7 days, no card</span>
 </div>
 
-<footer class="sitefoot">
-  <div class="wrap">
-    <div class="about">
-      <a class="brand" href="./" aria-label="Mouline home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg>Mouline <small>Nova</small></a>
-      <p>Nova, an AI agent that does your team's repeated work from Slack.</p>
+<footer class="mn-foot">
+  <div class="mn-wrap">
+    <div class="mn-cols">
+      <a class="mn-logo" href="./" aria-label="Mouline home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg> Mouline</a>
+      <div><strong>Products</strong>
+        <a href="products/">All products</a>
+        <a href="products/nova/">Nova</a>
+        <a href="products/nova/#ft-muses">Muses</a>
+        <a href="products/forge/">Forge</a>
+        <a href="products/tools/">Tools</a>
+        <a href="products/platform/">Platform</a>
+      </div>
+      <div><strong>Working with us</strong>
+        <a href="agency/">Agency</a>
+        <a href="agency/#cases">Case studies</a>
+        <a href="team.html">Team</a>
+        <a href="https://calendar.app.google/oUFUi6YCjYuzDyt58" data-loc="footer">Book a call ↗</a>
+        <a href="mailto:founders@mouline.work" data-loc="footer">founders@mouline.work</a>
+      </div>
+      <div><strong>Get started</strong>
+        <a href="demo-invoice-exceptions.html" data-loc="footer">Nova demo</a>
+        <a href="get-started.html">Setup guide</a>
+        <a href="products/nova/#engage">Nova pricing</a>
+        <a href="products/nova/#security">Security</a>
+        <a href="https://control.mouline.co.uk/login">Nova sign in ↗</a>
+        <a href="https://forge.mouline.co.uk/">Forge sign in ↗</a>
+      </div>
     </div>
-    <div>
-      <h4>Nova</h4>
-      <ul>
-        <li><a href="#features">What she does</a></li>
-        <li><a href="#security">Security</a></li>
-        <li><a href="#ask">What to ask her</a></li>
-        <li><a href="#integrations">Integrations</a></li>
-        <li><a href="#engage">Pricing</a></li>
-        <li><a href="#enterprise">Enterprise</a></li>
-        <li><a href="tools/">Tools</a></li>
-        <li><a href="demo-invoice-exceptions.html" data-loc="footer">Live demo</a></li>
-        <li><a href="https://platform.mouline.co.uk/">Mouline Platform</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Get started</h4>
-      <ul>
-        <li><a href="get-started.html">Setup guide</a></li>
-        <li><a href="https://control.mouline.co.uk/install" data-loc="footer">Add Nova to Slack</a></li>
-        <li><a href="https://control.mouline.co.uk/login">Sign in</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Talk to us</h4>
-      <ul>
-        <li><a href="team.html">Team</a></li>
-        <li><a href="mailto:founders@mouline.work" data-loc="footer">founders@mouline.work</a></li>
-        <li><a href="https://calendar.app.google/oUFUi6YCjYuzDyt58" target="_blank" rel="noopener" data-loc="footer">Book a call</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Legal</h4>
-      <ul>
-        <li><a href="terms.html">Terms</a></li>
-        <li><a href="refund.html">Refunds</a></li>
-        <li><a href="privacy.html">Privacy</a></li>
-      </ul>
-    </div>
+    <div class="mn-legal"><span>© 2026 Mouline</span><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="privacy.html">Privacy</a></div>
   </div>
 </footer>
 
 <script>
-/* Site menu: the toggle opens the link list below the header on narrow screens. */
-(function(){
-  var h = document.querySelector('header.sitenav'); if (!h) return;
-  var t = h.querySelector('.nav-toggle'), m = h.querySelector('.nav-links');
-  function set(open){ h.classList.toggle('open', open); t.setAttribute('aria-expanded', open ? 'true' : 'false'); t.setAttribute('aria-label', open ? 'Close menu' : 'Menu'); }
-  t.addEventListener('click', function(){ var o = !h.classList.contains('open'); set(o); if (o) { var f = m.querySelector('a'); if (f) f.focus(); } });
-  m.addEventListener('click', function(e){ if (e.target.closest('a')) set(false); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && h.classList.contains('open')) { set(false); t.focus(); } });
-  /* a tap outside the open menu only closes it; it does not also follow the link underneath */
-  document.addEventListener('click', function(e){ if (h.classList.contains('open') && !h.contains(e.target)) { e.preventDefault(); e.stopPropagation(); set(false); } }, true);
-  h.addEventListener('focusout', function(e){ if (h.classList.contains('open') && e.relatedTarget && !h.contains(e.relatedTarget)) set(false); });
-  /* On the home page, mark the section in view. */
-  var spy = [].slice.call(m.querySelectorAll('a[href^="#"]'));
-  if (!spy.length || !('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function(es){ es.forEach(function(e){
-    var a = m.querySelector('a[href="#' + e.target.id + '"]'); if (a) a.classList.toggle('on', e.isIntersecting);
-  }); }, { rootMargin: '-45% 0px -50% 0px' });
-  spy.forEach(function(a){ var s = document.getElementById(a.getAttribute('href').slice(1)); if (s) io.observe(s); });
-})();
 </script>
 
 <script>
 /* the Enterprise animation draws Nova's portrait on its board */
-window.NOVA_AVATAR = 'img/nova-avatar.jpg';
+window.NOVA_AVATAR = 'img/nova-agent.png';
 (function(){
   var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1648,45 +1947,77 @@ window.NOVA_AVATAR = 'img/nova-avatar.jpg';
   },{threshold:.18});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 
-  /* ---- Slack thread replay: the messages arrive in order, once ----
-     The thread's height is reserved up front (messages are only faded, never
-     removed), so nothing below it moves while it plays. */
-  var thread = document.getElementById('thread');
-  var msgs = Array.prototype.slice.call(thread.querySelectorAll('.msg'));
-  var steps = Array.prototype.slice.call(document.querySelectorAll('#steps .step'));
   document.querySelectorAll('.av.nova').forEach(function(el){
     el.textContent = '';
     el.classList.add('photo');
-    el.style.backgroundImage = 'url("img/nova-avatar.jpg")';
+    el.style.backgroundImage = 'url("img/nova-agent.png")';
   });
-  function finish(){
-    msgs.forEach(function(m){ m.classList.add('in'); });
-    steps.forEach(function(s){ s.classList.remove('run'); s.classList.add('done'); });
+  /* A local, illustrative Slack reply. The findings stay readable throughout. */
+  var reply = document.getElementById('approve-sample');
+  var offer = document.getElementById('offer');
+  var delivered = document.getElementById('delivered');
+  var replyLabel = document.getElementById('reply-label');
+  reply.parentElement.hidden = false;
+  reply.setAttribute('aria-describedby',replyLabel.id);
+  var repeatJob = document.getElementById('repeat-job');
+  delivered.setAttribute('role','status');
+  reply.addEventListener('click',function(){
+    var approved = delivered.hidden;
+    delivered.hidden = !approved;
+    offer.hidden = approved;
+    reply.setAttribute('aria-describedby',approved ? delivered.id : replyLabel.id);
+    replyLabel.hidden = approved;
+    repeatJob.hidden = !approved;
+    reply.textContent = approved ? 'Start over' : 'Yes, do both';
+  });
+
+  var traceToggle = document.getElementById('trace-toggle');
+  var trace = document.getElementById('sample-trace');
+  function showTrace(open){
+    trace.hidden = !open;
+    traceToggle.textContent = open ? 'Hide trace' : 'Show full trace (2 steps)';
+    traceToggle.setAttribute('aria-expanded',open);
   }
-  function at(ms, fn){ setTimeout(fn, ms); }
-  /* On a phone the thread sits below the fold, so it is shown finished rather
-     than played into a tall empty box. */
-  var small = window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
-  function play(){
-    if (prefersReduced || small) { finish(); return; }
-    at(100,  function(){ msgs[0].classList.add('in'); });
-    at(800,  function(){ msgs[1].classList.add('in'); steps[0].classList.add('run'); });
-    steps.forEach(function(s, i){
-      at(1400 + i*550, function(){
-        s.classList.remove('run'); s.classList.add('done');
-        if (steps[i+1]) steps[i+1].classList.add('run');
-      });
-    });
-    at(3300, function(){ msgs[2].classList.add('in'); });
-    at(4900, function(){ msgs[3].classList.add('in'); });
-    at(5800, function(){ msgs[4].classList.add('in'); });
+  traceToggle.addEventListener('click',function(){ showTrace(trace.hidden); });
+  var closeThread = document.getElementById('close-sample');
+  var openThread = document.getElementById('open-thread');
+  var bell = document.getElementById('sample-bell');
+  function showThread(open){
+    document.getElementById('pane-name').textContent = open ? 'Thread' : '# finance-ops';
+    document.querySelector('#slack .channel-only').hidden = open;
+    openThread.hidden = open;
+    closeThread.hidden = bell.hidden = document.getElementById('sample-answer').hidden = !open;
+    (open ? closeThread : openThread).focus({preventScroll:true});
   }
-  if (small) finish();
-  var played = false;
-  var demoIO = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting && !played){ played = true; play(); } });
-  },{threshold:.2});
-  demoIO.observe(document.getElementById('slack'));
+  closeThread.addEventListener('click',function(){showThread(false);});
+  openThread.addEventListener('click',function(){showThread(true);});
+  bell.addEventListener('click',function(){
+    var following = bell.getAttribute('aria-pressed') !== 'true';
+    bell.setAttribute('aria-pressed',following);
+    bell.title = following ? 'Unfollow example thread' : 'Follow example thread';
+    bell.setAttribute('aria-label',bell.title);
+  });
+  var options = document.getElementById('thread-options');
+  var copy = document.getElementById('copy-example');
+  options.addEventListener('beforetoggle',function(e){
+    if(e.newState !== 'open') return;
+    var point = document.querySelector('[popovertarget="thread-options"]').getBoundingClientRect();
+    options.style.top = point.bottom + 'px';
+    options.style.left = Math.max(8,point.right-194) + 'px';
+    copy.textContent = 'Copy example text';
+  });
+  copy.addEventListener('click',async function(){
+    try {
+      await navigator.clipboard.writeText(document.getElementById('thread').innerText);
+      copy.textContent = 'Copied';
+    } catch {copy.textContent = 'Copy unavailable';}
+  });
+  document.getElementById('restart-example').addEventListener('click',function(){
+    options.hidePopover();
+    if(!delivered.hidden) reply.click();
+    showTrace(false);
+    showThread(true);
+  });
 
   /* "Send this to your Slack admin" opens a popup; without JS the link is the setup guide */
   var dlg = document.getElementById('adminDlg');
@@ -1701,6 +2032,23 @@ window.NOVA_AVATAR = 'img/nova-avatar.jpg';
       if (!navigator.clipboard) return;
       navigator.clipboard.writeText(copy.getAttribute('data-url')).then(function(){ copy.textContent = 'Link copied'; });
     });
+  }
+
+  var preview = document.getElementById('dashboard-preview');
+  if (preview.showModal) {
+    document.querySelectorAll('.ft-dash2 a').forEach(function(link){
+      link.addEventListener('click',function(e){
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        var image = preview.querySelector('img');
+        image.src = link.href;
+        image.alt = link.querySelector('img').alt;
+        document.getElementById('detail-title').textContent = link.dataset.title;
+        preview.showModal();
+        preview.querySelector('.detail').scrollTo(0,0);
+      });
+    });
+    preview.addEventListener('click',function(e){ if(e.target === preview) preview.close(); });
   }
 
   /* the two founders swap places at random, the same way in every place they appear */
@@ -1822,7 +2170,7 @@ window.NOVA_AVATAR = 'img/nova-avatar.jpg';
   function openAdmin(){ if (location.hash === '#admin') { var d = document.getElementById('admin'); if (d) d.open = true; } }
   openAdmin(); window.addEventListener('hashchange', openAdmin);
 
-  /* ---- phone: sticky install bar, shown only while no other install button is on screen ---- */
+  /* Keep the mobile install bar clear of the demo controls. */
   var bar = document.getElementById('stickybar');
   if (bar) {
     var inView = 0;
@@ -1839,6 +2187,7 @@ window.NOVA_AVATAR = 'img/nova-avatar.jpg';
       bar.setAttribute('aria-hidden', on ? 'false' : 'true');
     }, { rootMargin: '-63px 0px 0px 0px' });
     bar.inert = true;
+    barIO.observe(document.getElementById('invoice-demo'));
     document.querySelectorAll('a.addslack').forEach(function(a){
       if (!bar.contains(a) && !a.closest('header')) barIO.observe(a);
     });
@@ -1865,8 +2214,8 @@ window.NOVA_AVATAR = 'img/nova-avatar.jpg';
   on('a.handoff', 'admin_handoff_click');
   on('a[href*="calendar.app.google"]', 'book_call_click');
   on('a[href^="mailto:founders@"]', 'email_click');
-  on('a[href*="demo-invoice-exceptions"]', 'demo_link_click');
-  on('a[href*="platform.mouline.co.uk"]', 'platform_link_click', function(){ return { location: 'platform_section' }; });
+  on('a[href*="demo-invoice-exceptions"],a[href="#invoice-demo"]', 'demo_link_click');
+  on('a[href*="products/platform/"]', 'platform_link_click', function(el){ return { location: el.dataset.loc || 'platform_section' }; });
   on('a[href*="linkedin.com/in/"]', 'linkedin_click', function(el){
     return { person: /nikita/i.test(el.href) ? 'nikita' : (/artsiom/i.test(el.href) ? 'artsiom' : 'other') };
   });
@@ -1927,21 +2276,22 @@ window.NOVA_AVATAR = 'img/nova-avatar.jpg';
 </script>
 
 <script>
-  // features: each time a card with buttons comes into view, the person presses one after a moment and Slack shows what happened
+  // The draft is a local example. Only a visitor choosing an action changes it.
   (function(){
-    var cards=[].slice.call(document.querySelectorAll('.sk-btns[data-done]')); if(!cards.length) return;
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    cards.forEach(function(el){ el._html=el.innerHTML; });
-    function reset(el){ clearTimeout(el._t1); clearTimeout(el._t2); el.innerHTML=el._html; }
-    function press(el){
-      el._t1=setTimeout(function(){
-        var b=el.children[+el.getAttribute('data-press')||0]; if(!b) return;
-        b.classList.add('pressed');
-        el._t2=setTimeout(function(){ var d=document.createElement('span'); d.className='sk-done'; d.textContent=el.getAttribute('data-done'); el.replaceChildren(d); },800);
-      },3200);
+    var send = document.getElementById('sample-send');
+    var cancel = document.getElementById('sample-cancel');
+    var reset = document.getElementById('sample-reset');
+    var status = document.querySelector('#mail-example [role="status"]');
+    var prompt = status.textContent;
+    function decide(message){
+      send.hidden = cancel.hidden = !!message;
+      reset.hidden = !message;
+      status.textContent = message || prompt;
+      (message ? reset : send).focus({preventScroll:true});
     }
-    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) press(e.target); else reset(e.target); }); },{threshold:1});
-    cards.forEach(function(c){ io.observe(c); });
+    send.addEventListener('click',function(){ decide('Demo · Sent by Ben'); });
+    cancel.addEventListener('click',function(){ decide('Demo · Cancelled by Ben'); });
+    reset.addEventListener('click',function(){ decide(''); });
   })();
 </script>
 <script>
@@ -1952,17 +2302,26 @@ window.NOVA_AVATAR = 'img/nova-avatar.jpg';
   })();
 </script>
 <script>
-  // the job in the heading changes every 2.8 s while on screen; hover or focus pauses it; it stops on the first job after three loops
+  // Only the visible job rotates. The accessible heading lists all four examples.
   (function(){
-    var rot=document.getElementById('jlRot'); if(!rot) return;
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var ps=[].slice.call(rot.querySelectorAll('.jl-p')), i=0, shown=0, t=null, vis=false, held=false, MAX=ps.length*3;
-    function stop(){ clearInterval(t); t=null; }
-    function next(){ ps[i].classList.remove('on'); i=(i+1)%ps.length; ps[i].classList.add('on'); shown++; if(shown>=MAX) stop(); }
-    function sync(){ var run=vis&&!held&&shown<MAX; if(run&&!t) t=setInterval(next,2800); if(!run) stop(); }
-    var h=document.getElementById('jobline');
-    h.addEventListener('mouseenter',function(){ held=true; sync(); }); h.addEventListener('mouseleave',function(){ held=false; sync(); });
-    new IntersectionObserver(function(es){ vis=es[0].isIntersecting; sync(); }).observe(h);
+    var lines = document.querySelectorAll('#jlRot .jl-p');
+    var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var current = 0, timer, visible = false;
+    function advance(){
+      lines[current].classList.remove('on');
+      current = (current + 1) % lines.length;
+      lines[current].classList.add('on');
+    }
+    function sync(){
+      clearInterval(timer);
+      if (visible && !motion.matches && !document.hidden) timer = setInterval(advance, 2800);
+    }
+    motion.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(function(entries){
+      visible = entries[entries.length-1].isIntersecting;
+      sync();
+    }).observe(document.getElementById('jobline'));
   })();
 </script>
 </body>

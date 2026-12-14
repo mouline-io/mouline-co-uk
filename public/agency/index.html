@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agency — Mouline</title>
+<meta name="description" content="Work with Mouline to find a useful role for AI, test it on real work and put it into daily use. Meet our team and explore client projects.">
+<link rel="canonical" href="https://mouline.co.uk/agency/">
+<meta property="og:title" content="Mouline Agency">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Work with Mouline to find a useful role for AI, test it on real work and put it into daily use. Meet our team and explore client projects.">
+<meta property="og:url" content="https://mouline.co.uk/agency/">
+<meta property="og:image" content="https://mouline.co.uk/agency/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../logo-mark-128.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-26MXN99LBQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-26MXN99LBQ');
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@400;500&family=Lato:wght@400;700;900&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2e9;
+  --paper-2:#efe9da;
+  --card:#fffdf7;
+  --ink:#1c1a16;
+  --ink-soft:#534e44;
+  --ink-faint:#8d877a;
+  --rule:#ddd5c2;
+  --rule-strong:#cfc6af;
+  --red:#bb3a2b;       /* incident / signal */
+  --red-bg:#f6e3df;
+  --amber:#9a6e15;
+  --green:#3c7a45;
+  --green-bg:#e2eee0;
+  --slack:#3f0e40;     /* slack aubergine, used sparingly for the mock only */
+  --serif:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --maxw:1140px;
+}
+:root{--sans:'Libre Franklin',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.055;letter-spacing:-.04em;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(52px,5.5vw,83px);line-height:1.01}
+h2{font-size:clamp(39px,4.25vw,66px)}
+h3{font-size:clamp(26px,2.35vw,36px)}
+h1 span,h2 span{color:var(--red)}
+a{color:inherit}
+main a{font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px}
+main a:hover{color:var(--red)}
+.frame{width:min(88%,1260px);margin:auto}
+.lead{display:grid;grid-template-columns:43% 57%;align-items:center;min-height:clamp(580px,48vw,735px);padding:58px 0 64px}
+.k{font:500 12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.k:before{content:'';width:36px;height:12px;background:repeating-linear-gradient(115deg,transparent 0 3px,var(--red) 3px 5px)}
+.intro{max-width:485px;color:var(--ink-soft);font-size:clamp(18px,1.45vw,22px);line-height:1.55;letter-spacing:-.015em;margin:25px 0 32px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+main .btn{font-size:15px;border-radius:11px;background:var(--ink);color:white;display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;min-height:52px;text-decoration:none}
+main .btn:hover{color:white;background:#403b33}
+main .alt{background:transparent;border:1px solid #a49c8d;color:var(--ink)}
+main .alt:hover{background:#ece5d6;color:var(--ink)}
+figure{position:relative;min-width:0}
+.view{position:relative;width:105%;margin-left:-1%;aspect-ratio:1.35}
+.view:before{content:'';position:absolute;inset:0;background:radial-gradient(#8c806579 .86px,transparent 1.1px) 0 0/18px 18px;mask-image:radial-gradient(ellipse,#000 38%,transparent 73%)}
+.view img,.view canvas{position:absolute;inset:0;height:100%;width:100%;object-fit:contain}
+.view canvas{visibility:hidden}
+.view canvas.ready{visibility:visible}
+.view canvas.ready+img{visibility:hidden}
+figcaption{text-align:center;margin:-1% auto 0;position:relative}
+.choices{display:inline-flex;gap:2px;max-width:100%;padding:4px;border:1px solid #d9d1bf;border-radius:14px;background:#ede8dc}
+.choices button{font:600 13px/1.18 var(--sans);border:none;background:none;padding:12px clamp(9px,1.05vw,17px);border-radius:10px;color:#4b463d;cursor:pointer}
+.choices button:hover{background:#dfd9c9}
+.choices button[aria-pressed=true]{background:#1c1a16;color:#fffdf7;box-shadow:0 2px 4px #211e1626}
+.readout{display:block;margin:15px auto 0;font-size:14px;color:#514c42;min-height:3.2em;text-wrap:balance;line-height:1.5}
+.readout a{white-space:nowrap;color:#9f3020}
+.block{padding:clamp(72px,8vw,124px) 0}
+.dark{background:#153a34;color:#fffdf7}
+.dark .k:before{--red:#ff6446}
+.dark h2 span{color:#ff6246}
+.split{display:grid;grid-template-columns:43% 51%;gap:6%;align-items:start}
+.steps{list-style:none;counter-reset:stage;margin:0;padding:0}
+.steps li{counter-increment:stage;position:relative;padding:26px 0 30px 60px;border-top:1px solid #ffffff45}
+.steps li:first-child{border:none;padding-top:0}
+.steps li:last-child{padding-bottom:0}
+.steps li:before{content:'0' counter(stage);position:absolute;left:0;line-height:1.3;font:500 19px var(--mono);color:#ff927d}
+.steps h3{font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.steps p{font-size:17px;color:#e1e6df;margin-top:10px}
+.dark a:hover{color:#ffad9a}
+.list{margin-top:60px;border-bottom:1px solid var(--rule-strong)}
+.row{display:grid;grid-template-columns:8% 32% 1fr auto;align-items:center;gap:14px;padding:36px 0;border-top:1px solid var(--rule-strong);text-decoration:none}
+.row b{font:500 14px var(--mono);color:var(--red)}
+.row p{font-weight:400;max-width:570px;color:var(--ink-soft)}
+.row i{font:400 30px var(--sans);transition:transform .2s}
+.row:hover i{transform:translateX(5px)}
+.end{padding:72px 0;background:#ebe5d8}
+.end .frame{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.end h2{font-size:clamp(34px,3.5vw,52px);max-width:800px}
+.end .btn{flex:none}
+.work,.people{display:grid;gap:36px 26px;grid-template-columns:repeat(2,1fr);margin-top:54px}
+.work article{border-top:1px solid var(--rule-strong);padding:32px 0 0}
+.work article p,.people p{color:var(--ink-soft);max-width:51ch;margin:16px 0 0}
+.work article a{display:inline-block;margin-top:24px}
+.sample{display:flex;flex-direction:column;justify-content:center;gap:10px;background:#e8e3d5;min-height:232px;margin-bottom:30px;padding:34px 10%;border-radius:18px}
+.sample>div{padding:16px 20px;background:var(--card);border-radius:9px;box-shadow:0 4px 8px #1c1a160b;font-size:15px}
+.sample strong{display:block;margin-bottom:6px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#a53221}
+.sample>div+div{margin-left:12%;border-left:4px solid #245d54}
+.sample>div+div strong{color:#18483f}
+.people{grid-template-columns:repeat(3,1fr)}
+.people img{width:100%;aspect-ratio:1.25;object-fit:cover;object-position:50% 34%;border-radius:18px;margin-bottom:18px}
+.people article{display:flex;flex-direction:column}
+.people h3{font-size:25px}
+.people a{display:inline-flex;align-items:center;width:fit-content;min-height:44px;margin-top:auto;font-size:15px}
+.people p{margin-top:7px}
+.team{border-top:1px solid var(--rule)}
+.team .more{display:inline-block;margin-top:34px}
+@media(max-width:1080px){
+ .frame{width:93%}
+ .lead{grid-template-columns:44% 56%}
+ .choices button{font-size:12px;padding:12px 8px}
+ main .btn{font-size:14px;padding:12px 16px}
+ .intro{max-width:380px}
+}
+@media(max-width:880px){
+ .frame{width:min(89%,670px)}
+ .lead,.split{display:block}
+ .lead{padding:55px 0 32px}
+ .intro{max-width:540px}
+ .view{margin:-1% auto 0;width:100%}
+ .choices button{min-height:44px}
+ .split h2{margin-bottom:44px}
+ .steps li{padding-left:42px}
+ .work,.people{gap:40px 18px}
+ .row{grid-template-columns:32px 1fr auto;padding:26px 0;gap:12px}
+ .row p{grid-row:2;grid-column:2/-1}
+ .sample{padding:18px}
+ .people h3{font-size:21px}
+ .end .frame{align-items:start;flex-direction:column}
+}
+@media(max-width:640px){
+ .lead{padding:40px 0 24px}
+ h1{font-size:clamp(40px,10.3vw,55px)}
+ h2{font-size:36px}
+ .k{font-size:11px;margin-bottom:18px}
+ .intro{margin:20px 0 23px;font-size:17px}
+ .ctas{gap:9px}
+ main .btn{min-height:46px;font-size:13px;padding:11px 13px}
+ .view{width:110%;margin:0 0 0 -5%}
+ .choices{gap:0;align-items:stretch}
+ .choices button{font-size:clamp(11px,3vw,13px);padding:8px clamp(5px,1.8vw,10px)}
+ .readout{font-size:13px}
+ .block{padding:58px 0}
+ .steps h3{font-size:21px}
+ .steps p,.row p{font-size:16px}
+ .list,.work,.people{margin-top:36px}
+ .work,.people{grid-template-columns:1fr}
+ .people article{display:grid;grid-template-columns:94px auto;column-gap:20px;align-items:end}
+ .people p{font-size:15px;align-self:start}
+ .people img{grid-row:1/4;align-self:start;aspect-ratio:1;margin:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.view{cursor:pointer}
+.view.detail{border-radius:18px;overflow:hidden}
+.brief{margin:44px 0 0;background:var(--card);color:var(--ink);border-radius:15px;padding:26px;max-width:455px}
+.brief img{float:left;width:45px;border-radius:9px;margin-right:12px}
+.brief b{font-size:16px}
+.brief small{display:block;font-size:13px;color:var(--ink-soft)}
+.brief p{margin:17px 0;font-size:16px}
+.brief a{color:#a32f21;font-size:15px}
+.brief a:hover{color:#651f15}
+.method .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:60px}
+.method .steps li{border-top:1px solid #ffffff40;padding:22px 0 0}
+.method .steps li:before{position:static;display:block;margin-bottom:32px}
+.method .steps h3{font-size:22px;min-height:2.5em}
+.sample>div+div{margin:0}
+.sample>div{line-height:1.5}
+.sample>div span{display:block;margin:3px 0}
+@media(max-width:1080px){.method .steps{grid-template-columns:1fr 1fr}.method .steps h3{min-height:auto}.method .steps li:before{margin-bottom:15px}}
+@media(max-width:880px){.view{margin-top:14px}.brief{margin:0 0 42px}}
+@media(max-width:640px){
+ .method .steps{display:block;margin-top:30px}
+ .method .steps li{padding:21px 0 24px 36px}
+ .method .steps li:before{position:absolute;top:22px;font-size:16px}
+ .brief{padding:20px}
+ .view{width:108%;margin-left:-4%}
+ figcaption{margin-top:10px}
+}
+</style>
+<style id="mouline-ui">
+.mn-head,.mn-foot{color:#1c1a16;background:#f6f2e9;font:500 14px/1.45 "Libre Franklin",Arial,sans-serif;letter-spacing:normal;text-align:left}
+.mn-head{position:sticky;top:0;z-index:100;border-bottom:1px solid #dcd6c9}
+.mn-head.mn-fixed{position:fixed;width:100%}
+html.embed .mn-head,html.embed .mn-foot{display:none}
+.mn-head *,.mn-foot *{box-sizing:border-box}
+.mn-head a,.mn-foot a,.mn-head summary,.mn-head button{color:inherit;text-decoration:none;font:inherit;cursor:pointer;white-space:nowrap}
+.mn-head a:hover,.mn-foot a:hover,.mn-head summary:hover,.mn-head [aria-current=page]{color:#ac3020}
+.mn-wrap{max-width:1316px;width:min(100%, calc(88% + 56px));padding:0 28px;margin:auto}
+.mn-head .mn-wrap,.mn-nav,.mn-logo,.mn-head summary,.mn-head a.mn-action{display:flex;align-items:center}
+.mn-head .mn-wrap{min-height:74px;gap:32px}
+.mn-head a.mn-logo,.mn-foot a.mn-logo{font:600 26px/1 Fraunces,Georgia,serif;letter-spacing:-1px;gap:8px;width:fit-content;color:#1c1a16}
+.mn-logo svg{width:35px;height:35px}
+.mn-nav{gap:28px;flex:auto}
+.mn-nav details:has([aria-current=page])>summary{color:#ac3020}
+.mn-head summary{padding:0;gap:9px;list-style:none;min-height:44px}
+.mn-head summary::-webkit-details-marker{display:none}
+.mn-head .mn-nav summary:after{content:"";color:currentColor;width:6px;height:6px;border:solid;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-4px 2px 0 0}
+.mn-nav details{position:relative;padding:0;border:0}
+.mn-nav details:last-child{margin-left:auto}
+.mn-panel{position:absolute;padding:8px;background:#fffdf7;border:1px solid #ddd5c2;border-radius:14px;box-shadow:0 12px 32px #2a20151c;left:-20px;min-width:154px}
+.mn-panel a{display:flex;gap:18px;align-items:center;padding:12px;border-radius:8px;font-weight:600}
+.mn-panel a:hover{background:#f4eee2}
+.mn-panel small{font:400 13px/1.4 "Libre Franklin",Arial,sans-serif;color:#676053;margin-left:auto}
+.mn-head a.mn-action{border-radius:10px;color:white;background:#1c1a16;padding:0 18px;min-height:44px;gap:9px;font-weight:600}
+.mn-action svg{width:18px;height:18px}
+.mn-head a.mn-action:hover{background:#403b33}
+.mn-head .mn-toggle{display:none;background:none;border:none;padding:10px;width:44px;height:44px}
+.mn-foot{border-top:1px solid #d8d1c1;padding:60px 0 30px}
+.mn-cols,.mn-legal{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+.mn-cols strong{display:block;margin-bottom:14px;font-weight:700}
+.mn-cols a:not(.mn-logo){display:block;line-height:2.25;width:fit-content;font-weight:400}
+.mn-legal{display:flex;border-top:1px solid #d8d1c1;margin-top:42px;padding-top:24px;color:#534e44;font-size:13px;flex-wrap:wrap}
+.mn-legal span{margin-right:auto}
+@media(max-width:1050px){
+ .mn-wrap{width:100%;padding:0 22px}
+ .mn-head .mn-wrap,.mn-nav{gap:20px}
+}
+@media(max-width:900px){
+ .mn-head .mn-wrap{min-height:64px;gap:8px}
+ .mn-head .mn-toggle{display:block;margin-right:-10px}
+ .mn-head .mn-action{margin-left:auto}
+ .mn-nav{display:none;position:absolute;inset:100% 0 auto;padding:12px 22px 22px;background:#fffdf7;box-shadow:0 16px 24px #34281618;max-height:calc(100dvh - 66px);overflow:auto}
+ .mn-head.mn-open .mn-nav{display:block}
+ .mn-panel{position:static;box-shadow:none;padding:0 6px;background:#f6f2e9}
+ .mn-nav>a,.mn-nav summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:600}
+ .mn-panel a{min-height:44px;white-space:normal}
+ .mn-cols{grid-template-columns:repeat(3,1fr)}
+ .mn-cols>.mn-logo{grid-column:1/-1}
+ .mn-cols a:not(.mn-logo){line-height:44px}
+}
+@media(max-width:640px){
+ .mn-cols{grid-template-columns:1fr 1fr;gap:22px 12px}
+ .mn-cols div:last-child{grid-column:1/-1}
+ .mn-cols strong{margin-bottom:4px}
+ .mn-head .mn-wrap{padding:0 15px;gap:4px}
+ .mn-head a.mn-logo{font-size:21px;gap:4px}
+ .mn-logo svg{width:29px;height:29px}
+ .mn-head a.mn-action{font-size:12px;padding:0 11px;gap:6px}
+ .mn-legal{gap:16px;margin-top:25px}
+ .mn-legal span{width:100%}
+}
+@media(max-width:362px){.mn-action svg{display:none}.mn-head a.mn-action{padding:0 8px}}
+</style>
+</head>
+<body>
+<header class="mn-head">
+  <div class="mn-wrap">
+    <a class="mn-logo" href="../" aria-label="Mouline home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg> Mouline</a>
+    <nav class="mn-nav" id="mn-nav" aria-label="Main">
+      <details><summary>Products</summary>
+        <div class="mn-panel">
+          <a href="../products/">All products</a>
+          <a href="../products/nova/">Nova <small>Ask in Slack or Teams</small></a>
+          <a href="../products/nova/#ft-muses">Muses <small>Run recurring jobs</small></a>
+          <a href="../products/forge/">Forge <small>Build a tool</small></a>
+          <a href="../products/tools/">Tools <small>Use a ready-made tool</small></a>
+          <a href="../products/platform/">Platform <small>Manage your agents</small></a>
+        </div>
+      </details>
+      <a href="../agency/" aria-current="page">Agency</a>
+      <a href="../agency/#cases">Case studies</a>
+      <a href="../team.html">Team</a>
+
+      <details><summary>Sign in</summary>
+        <div class="mn-panel"><a href="https://control.mouline.co.uk/login">Nova ↗</a><a href="https://forge.mouline.co.uk/">Forge ↗</a></div>
+      </details>
+    </nav>
+    <a class="mn-action" href="https://calendar.app.google/oUFUi6YCjYuzDyt58" data-loc="nav">Book a call ↗</a>
+    <button type="button" class="mn-toggle" aria-label="Menu" aria-controls="mn-nav" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+  </div>
+  <script>
+  (() => {
+    const head=document.currentScript.parentElement, toggle=head.querySelector('.mn-toggle'), nav=head.querySelector('nav');
+    function close(){
+      head.classList.remove('mn-open');
+      toggle.setAttribute('aria-expanded','false');
+      nav.querySelectorAll('details').forEach(d=>d.open=false);
+    }
+    toggle.onclick=()=>{
+      if(head.classList.contains('mn-open'))return close();
+      head.classList.add('mn-open');
+      toggle.setAttribute('aria-expanded','true');
+      nav.querySelector('summary').focus();
+    };
+    nav.addEventListener('click',e=>{
+      if(e.target.closest('a'))close();
+      if(e.target.closest('summary'))nav.querySelectorAll('details').forEach(d=>{if(!d.contains(e.target))d.open=false});
+    });
+    document.addEventListener('click',e=>{if(!head.contains(e.target))close()});
+    head.addEventListener('focusout',e=>{if(e.relatedTarget&&!head.contains(e.relatedTarget))close()});
+    head.addEventListener('keydown',e=>{
+      if(e.key!=='Escape')return;
+      const open=nav.querySelector('details[open]');
+      if(open){open.open=false;open.querySelector('summary').focus()}
+      else if(head.classList.contains('mn-open')){close();toggle.focus()}
+    });
+  })();
+  </script>
+</header>
+<main>
+<section class="frame lead">
+  <div>
+    <p class="k">Mouline Agency</p>
+    <h1>Bring us one<br>job that slows<br>you down<span>.</span></h1>
+    <p class="intro">We work alongside your team to find where AI can help, build a tool around the way you work and teach you to run it.</p>
+    <div class="ctas"><a class="btn" href="https://calendar.app.google/oUFUi6YCjYuzDyt58">Talk to a founder ↗</a><a class="btn alt" href="#cases">See our work ↓</a></div>
+  </div>
+  <figure>
+    <div class="view" role="img" aria-label="A blueprint of the GTM lead approval screen on a drafting board."><canvas aria-hidden="true"></canvas><img src="model.webp" alt="" fetchpriority="high"></div>
+    <figcaption>
+      <div class="choices" role="group" aria-label="Model views"><button type="button" aria-pressed="true">Blueprint</button><button type="button" aria-pressed="false">Working tool</button></div>
+      <div class="readout" aria-live="polite"><span>GTM · Decide who to contact before sending a message.</span><span hidden>GTM · Review the leads in the working interface. <a href="../products/tools/#reel">Watch demo →</a></span></div>
+    </figcaption>
+  </figure>
+</section>
+<section class="block dark method">
+  <div class="frame">
+    <div><p class="k">How we work</p><h2>From first test to handover<span>.</span></h2></div>
+    <ol class="steps">
+      <li><h3>Show us the work.</h3><p>Show us the messages, spreadsheets and decisions behind a recent job. Together we pick one bottleneck and agree how to measure progress.</p></li>
+      <li><h3>Try it with your team.</h3><p>We build a prototype in <a href="../products/forge/">Forge</a> and test it on past work. Your team shows us where it goes wrong and decides which actions need approval.</p></li>
+      <li><h3>Put it into daily use.</h3><p>We connect your systems, set access rules in <a href="../products/platform/">Platform</a> and run the new process alongside the old one. We compare time, errors and exceptions before expanding access.</p></li>
+      <li><h3>Hand it over.</h3><p>Your team gets a working tool, a named owner and a guide to running it. We teach you how to check an agent’s work, handle exceptions and request changes.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="block frame" id="cases">
+  <p class="k">Case studies · Preview</p>
+  <h2>Two jobs we’ve explored<span>.</span></h2>
+  <div class="work">
+    <article>
+      <div class="sample"><div><strong>Illustrative question</strong>Why is yesterday’s data missing?</div><div><strong>Sample finding</strong>Yesterday’s import stopped before the dashboard refreshed. The chart still shows Monday’s figures.</div></div>
+      <h3>Campaignswell</h3>
+      <p>When a client’s dashboard goes blank, the account manager needs to know whether the numbers are wrong or the data is late.</p>
+      <p>Nova investigates pipeline alerts from Slack and brings the evidence back to the thread. The account manager can explain what happened and see when an engineer needs to step in.</p>
+    </article>
+    <article>
+      <div class="sample"><div><strong>Illustrative question</strong>Can we close this job?</div><div><strong>Sample closeout check</strong><span>✓ &nbsp; Pressure test recorded.</span><span>○ &nbsp; Site supervisor to send the customer a copy.</span></div></div>
+      <h3>Excel Plumbing</h3>
+      <p>A job can look finished on site while a promise to the customer is still buried in the crew’s chat.</p>
+      <p>Our prototype turns the conversation into a closeout checklist. The supervisor can see what’s done, what’s outstanding and who agreed to follow up before signing off.</p>
+    </article>
+  </div>
+</section>
+<section class="block frame team" id="team">
+  <p class="k">The team</p><h2>Who you’ll work with<span>.</span></h2>
+  <div class="people">
+    <article>
+      <img src="../img/founder-artsiom.jpg" alt="Artsiom Mezin" loading="lazy">
+      <h3>Artsiom Mezin</h3><p>Co-founder</p>
+      <a href="https://www.linkedin.com/in/artsiommezin/" target="_blank" rel="noopener" aria-label="LinkedIn profile for Artsiom Mezin">LinkedIn ↗</a>
+    </article>
+    <article>
+      <img src="../img/founder-nikita.jpg" alt="Nikita Beletskii" loading="lazy">
+      <h3>Nikita Beletskii</h3><p>Co-founder</p>
+      <a href="https://www.linkedin.com/in/nikita-beletskii/" target="_blank" rel="noopener" aria-label="LinkedIn profile for Nikita Beletskii">LinkedIn ↗</a>
+    </article>
+    <article>
+      <img src="../img/team-kate.jpg" alt="Katherina Ringel" loading="lazy">
+      <h3>Katherina Ringel</h3><p>Head of Product &amp; Customer Research</p>
+      <a href="https://www.linkedin.com/in/katherinaringel/" target="_blank" rel="noopener" aria-label="LinkedIn profile for Katherina Ringel">LinkedIn ↗</a>
+    </article>
+  </div>
+  <script>
+    // Give both co-founders an equal chance of appearing first on each load.
+    if (Math.random() < 0.5) {
+      const people = document.querySelector('.people');
+      people.prepend(people.children[1]);
+    }
+  </script>
+  <a class="more" href="../team.html">Get to know us →</a>
+</section>
+<section class="end"><div class="frame"><h2>What would you like to take off your team’s plate<span>?</span></h2><div class="ctas"><a class="btn" href="https://calendar.app.google/oUFUi6YCjYuzDyt58">Book a call ↗</a><a class="btn alt" href="../products/">Our products →</a></div></div></section>
+</main>
+<footer class="mn-foot">
+  <div class="mn-wrap">
+    <div class="mn-cols">
+      <a class="mn-logo" href="../" aria-label="Mouline home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg> Mouline</a>
+      <div><strong>Products</strong>
+        <a href="../products/">All products</a>
+        <a href="../products/nova/">Nova</a>
+        <a href="../products/nova/#ft-muses">Muses</a>
+        <a href="../products/forge/">Forge</a>
+        <a href="../products/tools/">Tools</a>
+        <a href="../products/platform/">Platform</a>
+      </div>
+      <div><strong>Working with us</strong>
+        <a href="../agency/">Agency</a>
+        <a href="../agency/#cases">Case studies</a>
+        <a href="../team.html">Team</a>
+        <a href="https://calendar.app.google/oUFUi6YCjYuzDyt58" data-loc="footer">Book a call ↗</a>
+        <a href="mailto:founders@mouline.work" data-loc="footer">founders@mouline.work</a>
+      </div>
+      <div><strong>Get started</strong>
+        <a href="../demo-invoice-exceptions.html" data-loc="footer">Nova demo</a>
+        <a href="../get-started.html">Setup guide</a>
+        <a href="../products/nova/#engage">Nova pricing</a>
+        <a href="../products/nova/#security">Security</a>
+        <a href="https://control.mouline.co.uk/login">Nova sign in ↗</a>
+        <a href="https://forge.mouline.co.uk/">Forge sign in ↗</a>
+      </div>
+    </div>
+    <div class="mn-legal"><span>© 2026 Mouline</span><a href="../terms.html">Terms</a><a href="../refund.html">Refunds</a><a href="../privacy.html">Privacy</a></div>
+  </div>
+</footer>
+<script type="module">
+import {exhibit} from '../products/platform/scene/studio.js';
+const poses=[[-.32,.81,1.36,14.25,0,0,0],[-.07,1.08,1.37,12.3,0,0,1]];
+const build=async({scene,pi,group,object,paint,mat,box,bolt,cylinder,cable,anchoring,decal,batch,ivory,white,putty,black,red,pine,steel,chrome,brass,inside,rubber},T)=>{
+  const board=group(scene,0,1.61,0);
+  board.rotation.x=.271;
+  anchoring(scene,0,0,0,14.5,10.2,.47);
+  anchoring(scene,1,.002,-.68,16.5,11.3,.22);
+  // Tilted metal drafting desk with two hinged back supports.
+  for(const x of [-4.3,4.3]){
+    box(scene,pine,x,1.17,-3,.4,2.3,.4,.065);
+    box(scene,rubber,x,.13,0,.78,.25,6.64,.085);
+    cylinder(scene,chrome,x,1.91,-2.9,.3,.6,'x');
+  }
+  box(board,pine,0,-.24,0,10.9,.48,7.72,.2);
+  box(board,ivory,0,.027,0,10.84,.19,7.62,.094);
+  box(board,black,0,.144,0,9.55,.126,6.08,.055);
+  for(let x of [-5.16,5.16]) for(let z of [-3.48,3.48])bolt(board,x,.121,z,'y');
+  decal(board,-3.29,.128,3.45,2.74,.27,'M O U L I N E','#193731','bold 78px monospace','top');
+  // Aluminium scale and brass stops.
+  box(board,steel,-.35,.155,-3.42,9.29,.11,.57,.028);
+  for(let i=-45;i<46;i++){
+    const x=-.35+i/10;
+    box(board,black,x,.216,-3.25,.016,.008,i%5?.112:.23);
+    if(i%10===0)decal(board,x,.223,-3.512,.33,.216,''+(i+50),'#161616','bold 70px monospace','top');
+  }
+  for(let x of [-4.74,3.99])cylinder(board,brass,x,.216,-3.46,.105,.074);
+  // Lacquered hexagonal pencil on a raised tray.
+  const pencil=group(board,5.108,.37,.176);
+  pencil.rotation.y=-.022;
+  cylinder(pencil,red,0,0,0,.151,5.24,'z',6);
+  cylinder(pencil,brass,0,0,-2.7,.156,.43,'z');
+  cylinder(pencil,black,0,0,-3.02,.15,.226,'z');
+  for(let i=0;i<4;i++)cylinder(pencil,chrome,0,0,-2.8+.065*i,.162,.019,'z');
+  object(pencil,new T.CylinderGeometry(.039,.152,.535,12),mat(0xd6a271),0,0,2.885).rotation.x=pi/2;
+  object(pencil,new T.CylinderGeometry(.002,.039,.17,12),black,0,0,3.23).rotation.x=pi/2;
+  for(let z of [-2,2])box(board,brass,5,.17,z,.57,.1,.3,.024);
+  batch(pencil);batch(board);
+  const shot=new Image();shot.src='../products/tools/gtm-leads.png';await shot.decode();
+  // Keep the actual review controls legible on a narrow drawing board.
+  const screen=canvas.clientWidth<520 ? paint(540,338,c=>{
+    c.fillStyle='#f3f0e9';c.fillRect(0,0,540,338);
+    c.drawImage(shot,0,0,530,64,0,0,540,65);
+    c.drawImage(shot,76,338,244,267,7,69,244,267);
+    c.drawImage(shot,767,338,274,267,251,69,274,267);
+  }) : new T.CanvasTexture(shot);
+  screen.colorSpace=T.SRGBColorSpace;screen.anisotropy=8;
+  const ui=object(board,new T.PlaneGeometry(9.28,5.8),new T.MeshBasicMaterial({map:screen,toneMapped:false}),0,.22,0);
+  ui.rotation.x=-pi/2;
+  const plan=paint(1600,1000,(c,w,h)=>{
+    // Cyanotype paper, with a slightly uneven exposure and a fine dry grain.
+    const blue=c.createRadialGradient(540,400,35,660,420,1110);
+    blue.addColorStop(0,'#093b89');
+    blue.addColorStop(.68,'#062e79');
+    blue.addColorStop(1,'#03205f');
+    c.fillStyle=blue;c.fillRect(0,0,w,h);
+    const grain=c.getImageData(0,0,w,h);
+    let seed=413;
+    for(let i=0;i<grain.data.length;i+=4){
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      const delta=(seed>>>28)-7;
+      for(let channel=0;channel<3;channel++)grain.data[i+channel]+=delta;
+    }
+    c.putImageData(grain,0,0);
+    const white='#f4fcff',pale='#c3e3ff',guide='#a6d8ff88';
+    function pen(weight,colour=white,dash=[]){
+      c.strokeStyle=colour;c.lineWidth=weight;c.setLineDash(dash);
+    }
+    function line(x,y,X,Y){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
+    function rect(x,y,w,h,r=0){c.beginPath();c.roundRect(x,y,w,h,r);c.stroke()}
+    function circle(x,y,r){c.beginPath();c.arc(x,y,r,0,pi*2);c.stroke()}
+    function label(str,x,y,size,align='left',colour=white){
+      c.fillStyle=colour;c.textAlign=align;c.textBaseline='middle';
+      c.font=(size>=32?'bold ':'')+size+'px monospace';c.fillText(str,x,y);
+    }
+    // Orient the dimension line and both extension lines in the measured axis.
+    function dimension(x,y,length,offset,caption,vertical=false){
+      c.save();c.translate(x,y);if(vertical)c.rotate(-pi/2);
+      const center=length/2,half=caption.length*8+12;
+      pen(1.9,pale);
+      line(-14,0,center-half,0);line(center+half,0,length+14,0);
+      for(const i of [0,length]){
+        line(i,-Math.sign(offset)*16,i,offset);
+        pen(4);line(i-9,9,i+9,-9);pen(1.9,pale);
+      }
+      label(caption,center,0,24,'center');c.restore();
+    }
+    for(let i=0;i<Math.max(w,h);i+=25){
+      pen(i%100?1:1.6,i%100?'#97ceff28':'#a3dcff47');
+      line(i,0,i,h);line(0,i,w,i);
+    }
+    pen(3);rect(34,34,1490,932);
+    pen(1.5,pale);rect(46,46,1466,908);
+    for(const x of [40,779,1518])for(const y of [40,960]){
+      pen(2.5);line(x-22,y,x+22,y);line(x,y-22,x,y+22);
+    }
+    // Main view. The dimensions refer to the interface in pixels.
+    label('GTM / LEAD REVIEW',138,111,58);
+    dimension(140,187,864,49,'864');
+    dimension(91,744,504,40,'504',true);
+    pen(5);rect(140,240,864,504,12);
+    pen(3);line(140,324,1004,324);
+    label('LEAD',190,284,36);label('DECISION',582,284,36);
+    pen(1.8,guide,[25,7,5,7]);
+    line(215,307,215,768);line(692,308,692,768);
+    for(let i=0;i<3;i++){
+      const y=394+i*140;
+      pen(1.8,guide,[25,7,5,7]);line(118,y,1024,y);
+      pen(4);circle(215,y,33);
+      line(276,y-15,511-i*23,y-15);line(276,y+15,414+i*21,y+15);
+      rect(584,y-36,216,72,36);rect(814,y-36,164,72,36);
+      label('Approve',692,y,34,'center');label('Reject',896,y,32,'center');
+      if(i<2){pen(2.5,pale);line(140,y+70,1004,y+70)}
+    }
+    // Detail A enlarges the approval control to 150% of the main drawing.
+    pen(2.5,white,[12,8]);circle(692,394,64);
+    pen(2.5);line(737,349,957,117);line(957,117,1031,117);
+    circle(1060,117,29);label('A',1060,118,34,'center');
+    const cx=1260,cy=427;
+    pen(3.5);circle(cx,cy,213);
+    pen(1.8,guide,[28,8,5,8]);line(1024,cy,1496,cy);line(cx,192,cx,662);
+    dimension(cx-162,319,324,82,'216');
+    pen(5);rect(cx-162,cy-54,324,108,54);
+    label('Approve',cx,cy+1,51,'center');
+    pen(2,pale);line(1394,474,1320,562);line(1320,562,1264,562);
+    label('R36',1250,563,27,'right');
+    pen(3);circle(1156,707,29);label('A',1156,708,34,'center');
+    label('DETAIL',1210,707,36);
+    // Drawing register.
+    pen(3);line(46,808,1512,808);
+    for(const x of [634,1112,1294])line(x,808,x,954);
+    label('MOULINE',94,882,53);
+    for(let i=0;i<6;i++)line(452+i*22,909,484+i*22,855);
+    for(const [x,key,value] of [[666,'DRAWING','GTM / LEAD REVIEW'],[1138,'REV','01'],[1320,'SHEET','A–01']]){
+      label(key,x,849,24,'left',pale);label(value,x,905,36);
+    }
+  });
+  // Wind the blueprint around the moving roller while keeping the exposed sheet flat.
+  const roll=group(board,0,.489,0);
+  cylinder(roll,mat(0x062c70,.92,0),0,0,0,.242,6.05,'z',48);
+  for(let d of [-1,1]){
+    cylinder(roll,brass,0,0,d*3.084,.274,.16,'z',40);
+    cylinder(roll,red,0,0,d*3.232,.31,.184,'z',40);
+    cylinder(roll,chrome,0,0,d*3.34,.162,.055,'z');
+  }
+  const page=new T.PlaneGeometry(9.42,5.98,192,1);
+  const paper=object(board,page,mat(0xffffff,.98,0,{map:plan,side:T.DoubleSide}));
+  paper.frustumCulled=false;
+  const pos=page.attributes.position,uv=page.attributes.uv;
+  return phase=>{
+    const edge=4.72-phase*9.43;
+    roll.position.x=edge;
+    for(let i=0;i<pos.count;i++){
+      const x=9.42*(uv.getX(i)-.5),a=Math.max(0,(x-edge)/.25);
+      // Only the outer revolution is visible.
+      const t=Math.min(a,2*pi);
+      pos.setXYZ(i,Math.min(x,edge)+.25*Math.sin(t),.489-.25*Math.cos(t),5.98*(.5-uv.getY(i)));
+    }
+    pos.needsUpdate=true;page.computeVertexNormals();
+    paper.visible=phase<.999;
+  };
+};
+
+const buttons=[...document.querySelectorAll('.choices button')];
+const notes=document.querySelectorAll('.readout span');
+const view=document.querySelector('.view');
+const blueprintLabel=view.getAttribute('aria-label');
+const canvas=view.querySelector('canvas');
+const still=canvas.nextElementSibling;
+let select,current=0;
+buttons.forEach((button,i)=>button.onclick=()=>{
+  current=i;
+  view.setAttribute('aria-label',i?'GTM lead review screen with Approve and Reject controls.':blueprintLabel);
+  buttons.forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);notes[j].hidden=i!==j});
+  if(select)select(i);
+  else still.src=i?'model-'+i+'.webp':'model.webp';
+  const caption=button.closest('figcaption');
+  if(caption.getBoundingClientRect().bottom>innerHeight)caption.scrollIntoView({block:'nearest'});
+});
+view.onclick=()=>buttons[1-current].click();
+exhibit(canvas,poses,build).then(fn=>{select=fn;if(current)select(current)}).catch(error=>{ console.warn(error);
+  canvas.remove();
+});
+</script>
+</body>
+</html>

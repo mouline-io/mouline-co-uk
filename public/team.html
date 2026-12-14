@@ -25,7 +25,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
-<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="apple-touch-icon" href="logo-512.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23f6f2e9'/%3E%3Ccircle cx='20' cy='20' r='15.5' fill='none' stroke='%231c1a16' stroke-width='2'/%3E%3Cpath d='M8.4 9.6 Q24 16 31.2 31.4' fill='none' stroke='%231c1a16' stroke-width='1.7'/%3E%3Cpath d='M5.2 16.8 Q19 22 28.4 34' fill='none' stroke='%23bb3a2b' stroke-width='1.7'/%3E%3Cpath d='M8.4 30.4 Q24 24 31.2 8.6' fill='none' stroke='%231c1a16' stroke-width='1.7'/%3E%3Cpath d='M5.2 23.2 Q19 18 28.4 6' fill='none' stroke='%23bb3a2b' stroke-width='1.7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,23 +120,126 @@ footer.sitefoot{padding:56px 0 40px;background:var(--paper-2);border-top:1px sol
 .sitefoot li a:hover{color:var(--ink);text-decoration:underline}
 @media(min-width:860px){.sitefoot .wrap{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr}.sitefoot .about{grid-column:auto}}
 </style>
+<style id="mouline-ui">
+.mn-head,.mn-foot{color:#1c1a16;background:#f6f2e9;font:500 14px/1.45 "Libre Franklin",Arial,sans-serif;letter-spacing:normal;text-align:left}
+.mn-head{position:sticky;top:0;z-index:100;border-bottom:1px solid #dcd6c9}
+.mn-head.mn-fixed{position:fixed;width:100%}
+html.embed .mn-head,html.embed .mn-foot{display:none}
+.mn-head *,.mn-foot *{box-sizing:border-box}
+.mn-head a,.mn-foot a,.mn-head summary,.mn-head button{color:inherit;text-decoration:none;font:inherit;cursor:pointer;white-space:nowrap}
+.mn-head a:hover,.mn-foot a:hover,.mn-head summary:hover,.mn-head [aria-current=page]{color:#ac3020}
+.mn-wrap{max-width:1316px;width:min(100%, calc(88% + 56px));padding:0 28px;margin:auto}
+.mn-head .mn-wrap,.mn-nav,.mn-logo,.mn-head summary,.mn-head a.mn-action{display:flex;align-items:center}
+.mn-head .mn-wrap{min-height:74px;gap:32px}
+.mn-head a.mn-logo,.mn-foot a.mn-logo{font:600 26px/1 Fraunces,Georgia,serif;letter-spacing:-1px;gap:8px;width:fit-content;color:#1c1a16}
+.mn-logo svg{width:35px;height:35px}
+.mn-nav{gap:28px;flex:auto}
+.mn-nav details:has([aria-current=page])>summary{color:#ac3020}
+.mn-head summary{padding:0;gap:9px;list-style:none;min-height:44px}
+.mn-head summary::-webkit-details-marker{display:none}
+.mn-head .mn-nav summary:after{content:"";color:currentColor;width:6px;height:6px;border:solid;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-4px 2px 0 0}
+.mn-nav details{position:relative;padding:0;border:0}
+.mn-nav details:last-child{margin-left:auto}
+.mn-panel{position:absolute;padding:8px;background:#fffdf7;border:1px solid #ddd5c2;border-radius:14px;box-shadow:0 12px 32px #2a20151c;left:-20px;min-width:154px}
+.mn-panel a{display:flex;gap:18px;align-items:center;padding:12px;border-radius:8px;font-weight:600}
+.mn-panel a:hover{background:#f4eee2}
+.mn-panel small{font:400 13px/1.4 "Libre Franklin",Arial,sans-serif;color:#676053;margin-left:auto}
+.mn-head a.mn-action{border-radius:10px;color:white;background:#1c1a16;padding:0 18px;min-height:44px;gap:9px;font-weight:600}
+.mn-action svg{width:18px;height:18px}
+.mn-head a.mn-action:hover{background:#403b33}
+.mn-head .mn-toggle{display:none;background:none;border:none;padding:10px;width:44px;height:44px}
+.mn-foot{border-top:1px solid #d8d1c1;padding:60px 0 30px}
+.mn-cols,.mn-legal{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+.mn-cols strong{display:block;margin-bottom:14px;font-weight:700}
+.mn-cols a:not(.mn-logo){display:block;line-height:2.25;width:fit-content;font-weight:400}
+.mn-legal{display:flex;border-top:1px solid #d8d1c1;margin-top:42px;padding-top:24px;color:#534e44;font-size:13px;flex-wrap:wrap}
+.mn-legal span{margin-right:auto}
+@media(max-width:1050px){
+ .mn-wrap{width:100%;padding:0 22px}
+ .mn-head .mn-wrap,.mn-nav{gap:20px}
+}
+@media(max-width:900px){
+ .mn-head .mn-wrap{min-height:64px;gap:8px}
+ .mn-head .mn-toggle{display:block;margin-right:-10px}
+ .mn-head .mn-action{margin-left:auto}
+ .mn-nav{display:none;position:absolute;inset:100% 0 auto;padding:12px 22px 22px;background:#fffdf7;box-shadow:0 16px 24px #34281618;max-height:calc(100dvh - 66px);overflow:auto}
+ .mn-head.mn-open .mn-nav{display:block}
+ .mn-panel{position:static;box-shadow:none;padding:0 6px;background:#f6f2e9}
+ .mn-nav>a,.mn-nav summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:600}
+ .mn-panel a{min-height:44px;white-space:normal}
+ .mn-cols{grid-template-columns:repeat(3,1fr)}
+ .mn-cols>.mn-logo{grid-column:1/-1}
+ .mn-cols a:not(.mn-logo){line-height:44px}
+}
+@media(max-width:640px){
+ .mn-cols{grid-template-columns:1fr 1fr;gap:22px 12px}
+ .mn-cols div:last-child{grid-column:1/-1}
+ .mn-cols strong{margin-bottom:4px}
+ .mn-head .mn-wrap{padding:0 15px;gap:4px}
+ .mn-head a.mn-logo{font-size:21px;gap:4px}
+ .mn-logo svg{width:29px;height:29px}
+ .mn-head a.mn-action{font-size:12px;padding:0 11px;gap:6px}
+ .mn-legal{gap:16px;margin-top:25px}
+ .mn-legal span{width:100%}
+}
+@media(max-width:362px){.mn-action svg{display:none}.mn-head a.mn-action{padding:0 8px}}
+</style>
 </head>
 <body>
 
-<header class="top sitenav">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="Mouline home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg>Mouline <small>Nova</small></a>
-    <nav class="nav-links" id="site-menu" aria-label="Main">
-      <a href="./#how">How it works</a>
-      <a href="./#engage">Pricing</a>
-      <a href="get-started.html">Setup guide</a>
-      <a href="demo-invoice-exceptions.html">Demo</a>
-      <span class="sep" aria-hidden="true"></span>
-      <a href="https://control.mouline.co.uk/login">Sign in</a>
+<header class="mn-head">
+  <div class="mn-wrap">
+    <a class="mn-logo" href="./" aria-label="Mouline home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg> Mouline</a>
+    <nav class="mn-nav" id="mn-nav" aria-label="Main">
+      <details><summary>Products</summary>
+        <div class="mn-panel">
+          <a href="products/">All products</a>
+          <a href="products/nova/">Nova <small>Ask in Slack or Teams</small></a>
+          <a href="products/nova/#ft-muses">Muses <small>Run recurring jobs</small></a>
+          <a href="products/forge/">Forge <small>Build a tool</small></a>
+          <a href="products/tools/">Tools <small>Use a ready-made tool</small></a>
+          <a href="products/platform/">Platform <small>Manage your agents</small></a>
+        </div>
+      </details>
+      <a href="agency/">Agency</a>
+      <a href="agency/#cases">Case studies</a>
+      <a href="team.html" aria-current="page">Team</a>
+
+      <details><summary>Sign in</summary>
+        <div class="mn-panel"><a href="https://control.mouline.co.uk/login">Nova ↗</a><a href="https://forge.mouline.co.uk/">Forge ↗</a></div>
+      </details>
     </nav>
-    <a class="nav-cta" href="https://control.mouline.co.uk/install">Add Nova to Slack</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <a class="mn-action" href="https://calendar.app.google/oUFUi6YCjYuzDyt58" data-loc="nav">Book a call ↗</a>
+    <button type="button" class="mn-toggle" aria-label="Menu" aria-controls="mn-nav" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
   </div>
+  <script>
+  (() => {
+    const head=document.currentScript.parentElement, toggle=head.querySelector('.mn-toggle'), nav=head.querySelector('nav');
+    function close(){
+      head.classList.remove('mn-open');
+      toggle.setAttribute('aria-expanded','false');
+      nav.querySelectorAll('details').forEach(d=>d.open=false);
+    }
+    toggle.onclick=()=>{
+      if(head.classList.contains('mn-open'))return close();
+      head.classList.add('mn-open');
+      toggle.setAttribute('aria-expanded','true');
+      nav.querySelector('summary').focus();
+    };
+    nav.addEventListener('click',e=>{
+      if(e.target.closest('a'))close();
+      if(e.target.closest('summary'))nav.querySelectorAll('details').forEach(d=>{if(!d.contains(e.target))d.open=false});
+    });
+    document.addEventListener('click',e=>{if(!head.contains(e.target))close()});
+    head.addEventListener('focusout',e=>{if(e.relatedTarget&&!head.contains(e.relatedTarget))close()});
+    head.addEventListener('keydown',e=>{
+      if(e.key!=='Escape')return;
+      const open=nav.querySelector('details[open]');
+      if(open){open.open=false;open.querySelector('summary').focus()}
+      else if(head.classList.contains('mn-open')){close();toggle.focus()}
+    });
+  })();
+  </script>
 </header>
 
 <main class="doc">
@@ -156,70 +259,50 @@ footer.sitefoot{padding:56px 0 40px;background:var(--paper-2);border-top:1px sol
       <div><span class="fn">Katherina Ringel</span><span class="role">Head of Product &amp; Customer Research</span><a href="https://www.linkedin.com/in/katherinaringel/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
     </li>
   </ul>
+  <script>
+    // Give both co-founders an equal chance of appearing first on each load.
+    if (Math.random() < 0.5) {
+      const people = document.querySelector('.people');
+      people.prepend(people.children[1]);
+    }
+  </script>
 
   <h2>Talk to us</h2>
   <p>Write to <a href="mailto:founders@mouline.work">founders@mouline.work</a> or <a href="https://calendar.app.google/oUFUi6YCjYuzDyt58" target="_blank" rel="noopener">book a call</a>.</p>
 </main>
 
-<footer class="sitefoot">
-  <div class="wrap">
-    <div class="about">
-      <a class="brand" href="./" aria-label="Mouline home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg>Mouline <small>Nova</small></a>
-      <p>Nova, an AI agent that does your team's repetitive work in the tools you already use.</p>
+<footer class="mn-foot">
+  <div class="mn-wrap">
+    <div class="mn-cols">
+      <a class="mn-logo" href="./" aria-label="Mouline home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg> Mouline</a>
+      <div><strong>Products</strong>
+        <a href="products/">All products</a>
+        <a href="products/nova/">Nova</a>
+        <a href="products/nova/#ft-muses">Muses</a>
+        <a href="products/forge/">Forge</a>
+        <a href="products/tools/">Tools</a>
+        <a href="products/platform/">Platform</a>
+      </div>
+      <div><strong>Working with us</strong>
+        <a href="agency/">Agency</a>
+        <a href="agency/#cases">Case studies</a>
+        <a href="team.html">Team</a>
+        <a href="https://calendar.app.google/oUFUi6YCjYuzDyt58" data-loc="footer">Book a call ↗</a>
+        <a href="mailto:founders@mouline.work" data-loc="footer">founders@mouline.work</a>
+      </div>
+      <div><strong>Get started</strong>
+        <a href="demo-invoice-exceptions.html" data-loc="footer">Nova demo</a>
+        <a href="get-started.html">Setup guide</a>
+        <a href="products/nova/#engage">Nova pricing</a>
+        <a href="products/nova/#security">Security</a>
+        <a href="https://control.mouline.co.uk/login">Nova sign in ↗</a>
+        <a href="https://forge.mouline.co.uk/">Forge sign in ↗</a>
+      </div>
     </div>
-    <div>
-      <h4>Nova</h4>
-      <ul>
-        <li><a href="./#how">How it works</a></li>
-        <li><a href="./#engage">Pricing</a></li>
-        <li><a href="demo-invoice-exceptions.html">Live demo</a></li>
-        <li><a href="https://platform.mouline.co.uk/">Mouline Platform</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Get started</h4>
-      <ul>
-        <li><a href="get-started.html">Setup guide</a></li>
-        <li><a href="https://control.mouline.co.uk/install">Add Nova to Slack</a></li>
-        <li><a href="https://control.mouline.co.uk/login">Sign in</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Talk to us</h4>
-      <ul>
-        <li><a href="team.html" aria-current="page">Team</a></li>
-        <li><a href="mailto:founders@mouline.work">founders@mouline.work</a></li>
-        <li><a href="https://calendar.app.google/oUFUi6YCjYuzDyt58" target="_blank" rel="noopener">Book a call</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Legal</h4>
-      <ul>
-        <li><a href="terms.html">Terms</a></li>
-        <li><a href="refund.html">Refunds</a></li>
-        <li><a href="privacy.html">Privacy</a></li>
-      </ul>
-    </div>
+    <div class="mn-legal"><span>© 2026 Mouline</span><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="privacy.html">Privacy</a></div>
   </div>
 </footer>
 <script>
-/* Site menu: the toggle opens the link list below the header on narrow screens. */
-(function(){
-  var h = document.querySelector('header.sitenav'); if (!h) return;
-  var t = h.querySelector('.nav-toggle'), m = h.querySelector('.nav-links');
-  function set(open){ h.classList.toggle('open', open); t.setAttribute('aria-expanded', open ? 'true' : 'false'); t.setAttribute('aria-label', open ? 'Close menu' : 'Menu'); }
-  t.addEventListener('click', function(){ set(!h.classList.contains('open')); });
-  m.addEventListener('click', function(e){ if (e.target.closest('a')) set(false); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && h.classList.contains('open')) { set(false); t.focus(); } });
-  document.addEventListener('click', function(e){ if (h.classList.contains('open') && !h.contains(e.target)) set(false); });
-  /* On the home page, mark the section in view. */
-  var spy = [].slice.call(m.querySelectorAll('a[href^="#"]'));
-  if (!spy.length || !('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function(es){ es.forEach(function(e){
-    var a = m.querySelector('a[href="#' + e.target.id + '"]'); if (a) a.classList.toggle('on', e.isIntersecting);
-  }); }, { rootMargin: '-45% 0px -50% 0px' });
-  spy.forEach(function(a){ var s = document.getElementById(a.getAttribute('href').slice(1)); if (s) io.observe(s); });
-})();
 </script>
 
 

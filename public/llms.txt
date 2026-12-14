@@ -21,9 +21,12 @@ shared with an AI provider or used to train anyone's models.
 
 ## Pages
 
-- [Mouline: Nova](https://mouline.co.uk/): What Nova does, how it learns a team's
+- [Products](https://mouline.co.uk/products/): How Nova, Muses, Forge, Tools and Platform fit together.
+- [Agency](https://mouline.co.uk/agency/): Workflow design, implementation and handover.
+- [Forge](https://mouline.co.uk/products/forge/): Turn a request into a prototype, review changes and ship a tool.
+- [Mouline: Nova](https://mouline.co.uk/products/nova/): What Nova does, how it learns a team's
   work, how it is deployed, and how Mouline engages.
-- [Mouline Tools](https://mouline.co.uk/tools/) shows how a team uses GTM directly,
+- [Mouline Tools](https://mouline.co.uk/products/tools/) shows how a team uses GTM directly,
   asks Nova in Slack or previews a scheduled Muse briefing.
 - [Get started with Nova](https://mouline.co.uk/get-started.html): The setup
   guide: add Nova to Slack, add an Anthropic key, enable a channel, connect
@@ -32,7 +35,7 @@ shared with an AI provider or used to train anyone's models.
 - [Live demo: invoice.exceptions v3](https://mouline.co.uk/demo-invoice-exceptions.html):
   An interactive walkthrough of one recipe running across Gmail, NetSuite, a
   contract store and Slack, catching an invoice $2,400 over the contracted rate.
-- [Mouline Platform](https://platform.mouline.co.uk/): The self-hosted control plane
+- [Mouline Platform](https://mouline.co.uk/products/platform/): The self-hosted control plane
   Nova runs on: audit console, credential broker, prompt guardians, model routing
   and spend metering. Sold on its own to front any agent, and included at no extra
   cost with every Nova deployment.
