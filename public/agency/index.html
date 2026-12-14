@@ -602,5 +602,29 @@ exhibit(canvas,poses,build).then(fn=>{select=fn;if(current)select(current)}).cat
   canvas.remove();
 });
 </script>
+<script>
+(function(){
+  function track(name, params){
+    if (typeof gtag === 'function') gtag('event', name, params || {});
+  }
+  function all(selector){ return Array.prototype.slice.call(document.querySelectorAll(selector)); }
+  function loc(el){ return el.getAttribute('data-loc') || 'other'; }
+  function on(selector, name, params){
+    all(selector).forEach(function(el){
+      el.addEventListener('click', function(){ track(name, params ? params(el) : { location: loc(el) }); });
+    });
+  }
+
+  on('a[href^="https://control.mouline.co.uk/install"]', 'install_click');
+  on('a.handoff', 'admin_handoff_click');
+  on('a[href*="calendar.app.google"]', 'book_call_click');
+  on('a[href^="mailto:founders@"]', 'email_click');
+  on('a[href*="demo-invoice-exceptions"],a[href="#invoice-demo"]', 'demo_link_click');
+  on('a[href*="products/platform/"]', 'platform_link_click', function(el){ return { location: el.dataset.loc || 'platform_section' }; });
+  on('a[href*="linkedin.com/in/"]', 'linkedin_click', function(el){
+    return { person: /nikita/i.test(el.href) ? 'nikita' : (/artsiom/i.test(el.href) ? 'artsiom' : 'other') };
+  });
+})();
+</script>
 </body>
 </html>
