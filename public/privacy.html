@@ -176,15 +176,16 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 </header>
 <main>
 <h1>Privacy Policy</h1>
-<p><strong>Effective date:</strong> 3 October 2026</p>
-<p>This policy explains what personal data Mouline collects, why, and what you can do about it. It covers our website (mouline.co.uk), Nova — our AI agent for Slack — and its dashboard at control.mouline.co.uk, as we host them.</p>
+<p><strong>Effective date:</strong> 21 December 2026</p>
+<p>This policy explains what personal data Mouline collects, why, and what you can do about it. It covers our website (mouline.co.uk), Nova — our AI agent, which works in Slack, in Microsoft Teams and over WhatsApp — and its dashboard at control.mouline.co.uk, as we host them.</p>
 <h2>Who we are</h2>
 <p>Mouline is operated by <strong>Mouline, Ltd., a Delaware corporation, 24a Trolley Square #1186, Wilmington, DE 19806-3334, USA</strong> (&quot;Mouline&quot;, &quot;we&quot;, &quot;us&quot;).</p>
 <p>Questions or requests: <strong><a href="mailto:privacy@mouline.co.uk">privacy@mouline.co.uk</a></strong>.</p>
 <p>If your organisation runs Nova or the Shadow Broker on its own infrastructure (self-hosted), your organisation operates that deployment and decides what happens to the data in it; this policy covers only what Mouline itself hosts.</p>
 <h2>Our role</h2>
 <ul>
-<li>For the <strong>content of your Slack workspace</strong> that Nova handles — messages, files, connected data sources — the organisation that installed Nova is the controller and we process that content on its behalf, to provide the service.</li>
+<li>For the <strong>content Nova handles for your organisation</strong> — messages and files in your Slack workspace, your Microsoft Teams organisation or a WhatsApp number your organisation connects, and the data sources it connects — the organisation that set Nova up is the controller and we process that content on its behalf, to provide the service.</li>
+<li>If you <strong>message a WhatsApp number</strong> that an organisation runs with Nova, for example as one of its workers or customers, that organisation decides why your messages are processed. Ask it first about your data; we help it answer.</li>
 <li>For <strong>your account</strong> (signing in to the dashboard), <strong>website visitors</strong> and <strong>billing</strong>, we decide how the data is used and are the controller.</li>
 </ul>
 <h2>What we collect</h2>
@@ -193,6 +194,18 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 <li>Workspace ID and name, the person who installed Nova, and the bot&#39;s access token (stored encrypted).</li>
 <li>Slack user IDs, names and email addresses of people who sign in to the dashboard or whom an admin allows to use Nova.</li>
 <li>Messages that mention Nova or are posted in channels and threads Nova takes part in, files shared there when Nova opens them, and Nova&#39;s replies.</li>
+</ul>
+<p><strong>From Microsoft Teams, when your organisation adds Nova</strong></p>
+<ul>
+<li>Your organisation&#39;s Microsoft tenant ID, and the Teams user IDs, names and email addresses of people who talk to Nova or are in a chat or channel where Nova answers. Nova checks who is in a shared conversation before it answers there.</li>
+<li>Messages sent to Nova in a private chat, and messages that @mention Nova in a group chat or channel, with Nova&#39;s replies. Other messages in a chat or channel do not reach Nova.</li>
+<li>Files you attach for Nova in a private chat.</li>
+</ul>
+<p><strong>From WhatsApp, when your organisation connects a number</strong></p>
+<ul>
+<li>The phone number and WhatsApp profile name of each person who messages that number, their messages and the files they send (for example a photo of a receipt), and Nova&#39;s replies.</li>
+<li>Whether a reply could not be delivered. We do not keep delivered or read receipts.</li>
+<li>Messages reach us through Meta&#39;s WhatsApp Business Platform. Each incoming message is held encrypted until it reaches your workspace&#39;s Nova and is then deleted from that holding store; one that cannot be delivered is deleted after 7 days. A record that the message arrived, without its content, is kept for 30 days.</li>
 </ul>
 <p><strong>While Nova works</strong></p>
 <ul>
@@ -205,6 +218,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 <li>AI provider keys, OAuth tokens and data-source credentials, encrypted with Google Cloud Key Management Service. They are never shown back in the dashboard.</li>
 </ul>
 <p><strong>Google Drive, if you connect it</strong> — see &quot;Google user data&quot; below.</p>
+<p><strong>QuickBooks Online, if you connect it</strong> — see &quot;QuickBooks data&quot; below.</p>
 <p><strong>Website and contact</strong></p>
 <ul>
 <li>mouline.co.uk uses Google Analytics, which sets cookies and records pages viewed, approximate location, device and referrer. You can block it with your browser&#39;s settings or Google&#39;s opt-out add-on.</li>
@@ -235,6 +249,17 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 <li>We do not sell Google user data, use it for advertising, or use it to train AI or machine-learning models, and people at Mouline do not read it unless you ask us to, it is needed for security, or the law requires it.</li>
 </ul>
 <p>Mouline&#39;s use and transfer of information received from Google APIs to any other app adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<h2>QuickBooks data</h2>
+<p>An admin of your QuickBooks Online company can connect it to Nova. Intuit asks that admin to approve the connection and gives us a token for that one company, with Intuit&#39;s accounting permission (<code>com.intuit.quickbooks.accounting</code>). We do not ask for the payments or payroll permissions.</p>
+<p>What we do with it:</p>
+<ul>
+<li>Your workspace admin chooses which kinds of record (for example invoices, bills, vendors) and which reports Nova may read. Nova cannot read the others.</li>
+<li>Nova reads records and reports <strong>only when a request in your workspace needs it</strong>. What it reads is passed to the AI model provider to complete that request, and may appear in Nova&#39;s reply and conversation record. We do not keep a separate copy of your books.</li>
+<li>Tax identification numbers, dates of birth, card details, and download and payment links are withheld from Nova, whatever it is allowed to read.</li>
+<li>Nova makes no change to your books unless a person your organisation has chosen confirms that change.</li>
+<li>The QuickBooks token is stored encrypted in your workspace&#39;s broker. Removing the connection deletes it; an admin of the company can also disconnect Mouline inside QuickBooks at any time.</li>
+<li>We do not sell QuickBooks data, use it for advertising, or use it to train AI or machine-learning models, and people at Mouline do not read it unless you ask us to, it is needed for security, or the law requires it.</li>
+</ul>
 <h2>Who else processes data</h2>
 <table>
 <thead>
@@ -256,8 +281,18 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 </tr>
 <tr>
 <td>Slack (Salesforce)</td>
-<td>Where Nova runs</td>
+<td>Where Nova runs, if you use Slack</td>
 <td>Per your Slack plan</td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>Where Nova runs, if you use Teams: Teams and its bot service carry messages to and from Nova</td>
+<td>Per your Microsoft 365 plan</td>
+</tr>
+<tr>
+<td>Meta (WhatsApp Business Platform)</td>
+<td>Carries WhatsApp messages to and from Nova, if you connect a number</td>
+<td>Per Meta&#39;s terms for the WhatsApp Business Platform</td>
 </tr>
 <tr>
 <td>Cloudflare</td>
@@ -281,19 +316,22 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 </tr>
 </tbody></table>
 <p>Each is bound by a data processing agreement or equivalent terms.</p>
+<p>Services your organisation connects to Nova, such as Google Drive or Intuit QuickBooks, hold your data under your own agreement with them. Nova reaches them only with the access your admin gives.</p>
 <h2>International transfers</h2>
 <p>Our service runs in the United States. When we transfer personal data from the UK or the European Economic Area, we rely on the safeguards the law provides, such as the European Commission&#39;s Standard Contractual Clauses and the UK International Data Transfer Addendum.</p>
 <h2>How long we keep it</h2>
 <ul>
-<li><strong>Workspace data</strong> — conversations, memories, settings, audit records and stored credentials — is kept while Nova is installed, and <strong>deleted within 30 days</strong> after the workspace uninstalls Nova or asks us to delete its data.</li>
+<li><strong>Workspace data</strong> — conversations, memories, settings, audit records and stored credentials — is kept while Nova is installed, and <strong>deleted within 30 days</strong> after the organisation removes Nova or asks us to delete its data.</li>
 <li><strong>Google Drive access</strong> is deleted as soon as Drive is disconnected or Nova is uninstalled.</li>
+<li><strong>QuickBooks access</strong> is deleted as soon as the connection is removed or Nova is uninstalled.</li>
+<li><strong>WhatsApp messages waiting to reach Nova</strong> are deleted on delivery, or after 7 days if they cannot be delivered; the record that each arrived is deleted after 30 days. Once delivered, a conversation is workspace data, as above.</li>
 <li><strong>Billing records</strong> are kept as long as tax and accounting law requires.</li>
 <li><strong>Website analytics</strong> follow Google Analytics&#39; retention setting (14 months).</li>
 </ul>
 <h2>Security</h2>
 <p>Data is encrypted in transit (TLS) and credentials at rest with Google Cloud KMS. Each workspace gets its own database and its own isolated runtime; Nova&#39;s internet access goes through a filtering proxy under each workspace&#39;s rules; and access to production is limited to the people who operate it.</p>
 <h2>Your rights</h2>
-<p>Depending on where you live (for example under the UK or EU GDPR, or California law), you can ask to access, correct, delete or export your personal data, object to or restrict how we use it, and withdraw consent. Email <strong><a href="mailto:privacy@mouline.co.uk">privacy@mouline.co.uk</a></strong>; we answer within 30 days. For content in your Slack workspace, we may refer you to your workspace&#39;s admin, who controls it, and help them respond. You can also complain to your data protection authority.</p>
+<p>Depending on where you live (for example under the UK or EU GDPR, or California law), you can ask to access, correct, delete or export your personal data, object to or restrict how we use it, and withdraw consent. Email <strong><a href="mailto:privacy@mouline.co.uk">privacy@mouline.co.uk</a></strong>; we answer within 30 days. For content in your Slack workspace or Teams organisation, or messages you sent to an organisation&#39;s WhatsApp number, we may refer you to that organisation&#39;s admin, who controls it, and help them respond. You can also complain to your data protection authority.</p>
 <h2>Children</h2>
 <p>Nova is a workplace tool and is not meant for anyone under 16.</p>
 <h2>Changes</h2>
