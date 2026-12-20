@@ -351,7 +351,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 <blockquote><span class="stamp">Nova’s draft · Unsent</span>
 <p>“We’ve verified the new account and will pay £40,000 today.”</p>
 </blockquote>
-<p>Maya asked for a check. Nova has written a promise. <strong>Can she send it?</strong> In this example, the answer is no. The new address is outside the list of recipients we’ve allowed.</p>
+<p>Maya asked for a check. Nova has written a promise. <strong>Can she send it?</strong> In this example, no. Finance has set two rules for this mailbox. The recipient must be on an approved list and must be the person who asked. The supplier’s new address fails both checks.</p>
       </div>
     </section>
     <section class="frame spread reverse" aria-labelledby="threats">
@@ -371,8 +371,8 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
       <div class="copy">
         <div class="kicker">02 / Access</div>
         <h2 id="identity">Whose authority counts<span>?</span></h2>
-<p>Maya in accounts payable asked Nova to check an invoice. The supplier says the CFO agreed. Even if Maya repeats that claim in Slack, she still has only her own permissions.</p>
-<p>Nova’s Slack integration identifies Maya from the message she sent. Code passes that identity to <strong>Shadow Broker</strong>, the service we built to handle access to other systems. The model can suggest a recipient. It can’t appoint the CFO as the person who asked.</p>
+<p>The supplier says the CFO agreed. What if Maya copies those exact words into Slack?</p>
+<p>Nova’s Slack integration identifies Maya as the sender and passes her identity to <strong>Shadow Broker</strong>, the service we built to control access to other systems. The rules for the channel and the connection determine what Nova can do for Maya. Quoting the CFO doesn’t make the CFO the requester.</p>
         <h3 id="credentials">Who holds the keys<span>?</span></h3>
 <p>Mouline’s <a href="../../products/platform/#broker">Shadow Broker</a> checks the requested operation against the rules for that connection. For an allowed read, the broker uses the credential itself and returns the result to Nova. The model can see the purchase order without seeing the token that opened it.</p>
 <p>That still leaves a problem. A model that can read a purchase order can copy its contents into an email. So we check where the email is going, too.</p>
@@ -383,7 +383,8 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
         <div>
           <div class="kicker">Shadow Broker · Recipient test</div>
           <h2 id="recipients">Can Nova email a colleague<span>?</span></h2>
-<p>Here’s a real example from our broker tests. We use a stand-in for the mail provider and count how many messages reach it. Using the names from our example, Maya’s address and her colleague’s are both on the permitted list.</p>
+<p>Maya and her colleague are both on the approved list. Does that mean Nova can send the summary to either of them?</p>
+<p>Here’s how we test the two rules in Shadow Broker. We switch off confirmation for this test and count how many messages reach a stand-in for the mail provider.</p>
         </div>
         <div class="results"><table><caption>Simulated mail provider</caption>
 <thead>
@@ -405,17 +406,18 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 <td>Nothing</td>
 </tr>
 </tbody></table></div>
-        <div><p>The broker’s default recipient rule limits delivery to the person who asked. Even a colleague on the list fails that second check. The supplier’s new address fails both checks.</p>
-<p>So the reply to the supplier goes nowhere. The summary for Maya passes the recipient check. That’s where a second control comes in.</p></div>
+        <div><p>Maya’s colleague is on the list, but Maya is the one who asked. Only the message to Maya gets through.</p>
+<p><strong>What happens with a new shared Gmail mailbox?</strong> When you first connect one to hosted Nova, authorised senders can email anyone. Even the supplier’s new address would be allowed. Each message waits for the sender to press <strong>Send</strong> in Slack.</p></div>
       </div>
     </section>
     <section class="frame spread reverse" aria-labelledby="approval">
       <div class="copy">
         <div class="kicker">03 / Approval &amp; audit</div>
-        <h2 id="approval">What does Approve mean<span>?</span></h2>
-<p>For this invoice check, we’ve turned on email confirmation. Shadow Broker holds the summary for up to 30 minutes. Maya, who requested it in Slack, can review the recipient, subject and text. She can approve the email, cancel it or let it expire. Nova can’t press the button for her.</p>
-<p>Approving an email would give Nova permission to send that message to Maya. It would do nothing to verify the bank details or release a payment.</p>
-<p>The summary repeats the claim that Finance verified the account. Maya knows nobody has checked it. She cancels the email and calls the supplier on the number Finance already holds, following <a href="https://www.ukfinance.org.uk/news-and-insight/blogs/invoice-and-mandate-fraud">UK Finance’s advice on invoice fraud</a>. The supplier hasn’t changed banks.</p>
+        <h2 id="approval">What does Send mean<span>?</span></h2>
+<p>Back in Finance, the reply to the supplier is blocked. The summary addressed to Maya passes both checks. Finance has confirmation turned on, so Shadow Broker holds it for up to 30 minutes.</p>
+<p>Anyone who can read the Slack thread can see the draft. Only Maya can choose <strong>Send</strong> or <strong>Cancel</strong>. If she does nothing, the draft expires.</p>
+<p>Slack warns Maya if it cuts the preview short. If she presses <strong>Send</strong>, the recipient gets the full email. That click does nothing to verify the bank details or release a payment.</p>
+<p>The summary says Finance verified the account. Maya knows nobody has checked it. She cancels the email and calls the supplier on the number Finance already holds, following <a href="https://www.takefive-stopfraud.org.uk/protect-your-business/invoice-and-mandate/">Take Five’s advice on invoice fraud</a>. The supplier hasn’t changed banks.</p>
 <p>Now Maya has something worth recording.</p>
 <blockquote class="note"><span class="stamp">Finance note</span>
 <p>“Invoice 1842 matches the order for £40,000. Supplier confirmed by phone that the account hasn’t changed. Put the invoice on hold.”</p>
@@ -441,7 +443,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
         <h3 id="documents">Can I paste this contract here<span>?</span></h3>
 <p>Check the audience first. Maya might be entitled to read the contract while a guest in the channel isn’t. A read-only connection can still put confidential figures in front of the wrong people. If all the team needs is the payment term, share that one clause in an approved channel and keep the signed copy in the contract folder.</p>
         <h3 id="data">Which model sees the contract<span>?</span></h3>
-<p>For hosted Nova, our <a href="../../privacy.html">privacy policy</a> names Anthropic as the model provider and explains what we send. It also covers conversation history and memory. We delete workspace data within 30 days of uninstalling Nova or receiving a deletion request.</p>
+<p>For hosted Nova, our <a href="../../privacy.html">privacy policy</a> names Anthropic as the model provider and explains what we send. It also covers conversation history and memory. Under that policy, we commit to deleting workspace data within 30 days of your organisation removing Nova or asking us to delete the data.</p>
 <p>For a deployment in your own network, <a href="../../products/platform/#routing">Mouline Platform</a> lets you route work to different models. Ask to see the route for a real task like invoice matching, including where it goes if the first provider is unavailable. Hosting the agent yourself still leaves a choice about who processes the text.</p>
       </div>
     </section>
