@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case studies · Mouline</title>
+<meta name="description" content="Explore a £40,000 invoice security check, a late data investigation at Campaignswell and a job closeout prototype for Excel Plumbing.">
+<link rel="canonical" href="https://mouline.co.uk/case-studies/">
+<meta property="og:title" content="Case studies · Mouline">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Follow a £40,000 invoice through Nova’s security checks and explore our work with Campaignswell and Excel Plumbing.">
+<meta property="og:url" content="https://mouline.co.uk/case-studies/">
+<meta property="og:image" content="https://mouline.co.uk/case-studies/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mouline case studies. A conveyor, an envelope and a mechanical checklist.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../logo-mark-128.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-26MXN99LBQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-26MXN99LBQ');
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@400;500&family=Lato:wght@400;700;900&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2e9;
+  --paper-2:#efe9da;
+  --card:#fffdf7;
+  --ink:#1c1a16;
+  --ink-soft:#534e44;
+  --ink-faint:#8d877a;
+  --rule:#ddd5c2;
+  --rule-strong:#cfc6af;
+  --red:#bb3a2b;       /* incident / signal */
+  --red-bg:#f6e3df;
+  --amber:#9a6e15;
+  --green:#3c7a45;
+  --green-bg:#e2eee0;
+  --slack:#3f0e40;     /* slack aubergine, used sparingly for the mock only */
+  --serif:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --maxw:1140px;
+}
+:root{--sans:'Libre Franklin',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.055;letter-spacing:-.04em;text-wrap:balance;font-weight:800}
+.frame{width:min(88%,1180px);margin:auto}
+.title{padding:clamp(44px,4vw,68px) 0 clamp(32px,3vw,46px)}
+h1{font-size:clamp(54px,6vw,88px)}
+h1 span,h2 span{color:var(--red)}
+.eyebrow{display:flex;align-items:center;gap:12px;font:500 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.eyebrow:before{content:'';width:36px;height:14px;flex:none;background:repeating-linear-gradient(113deg,transparent 0 3px,var(--red) 3px 5px)}
+.title .eyebrow{margin-bottom:18px}
+a{color:inherit}
+main :focus-visible{outline:3px solid var(--red);outline-offset:5px}
+.feature{display:grid;grid-template-columns:53% 43%;gap:4%;align-items:center;background:#153a34;color:var(--card);padding:clamp(40px,4.5vw,72px) 5.5%;border-radius:22px;text-decoration:none;--red:#ff805e}
+.feature h2{font-size:clamp(40px,4.4vw,66px);margin:20px 0}
+.feature .dek{font-size:clamp(17px,1.37vw,20px);line-height:1.55;color:#e5eeea;max-width:44ch;text-wrap:pretty}
+.feature .read{display:inline-flex;align-items:center;gap:16px;padding:13px 20px;background:var(--card);border-radius:11px;color:var(--ink);font-size:15px;font-weight:600;margin-top:28px}
+.read span{font-size:20px;line-height:1;transition:transform .2s}
+.feature:hover .read span{transform:translateX(4px)}
+.art{position:relative;isolation:isolate}
+.art:before{content:'';position:absolute;inset:-8% -5%;z-index:-1;background:radial-gradient(#8c80657d .9px,transparent 1.2px) center/17px 17px;mask-image:radial-gradient(ellipse,#000 32%,transparent 72%)}
+.feature .art:before{background-image:radial-gradient(#f6f2e968 .9px,transparent 1.2px)}
+.art img{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 9px #362b161a)}
+.feature img{filter:drop-shadow(0 17px 12px #0518154d)}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:7%;align-items:start;padding:clamp(54px,6vw,90px) 0}
+.projects article{border-top:1px solid var(--rule-strong);padding-top:22px}
+.projects .eyebrow{color:var(--ink-soft)}
+.projects article:target{border-color:var(--red);box-shadow:inset 0 2px var(--red)}
+.projects article:target .eyebrow{color:#9f3020}
+.projects .art{width:min(76%,360px);margin:30px auto}
+.projects h2{font-size:clamp(32px,3.1vw,46px);line-height:1.1}
+.question{font-size:clamp(20px,1.65vw,24px);margin:18px 0 9px;line-height:1.28;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+.projects .dek{max-width:53ch;color:var(--ink-soft);text-wrap:pretty}
+.projects details{margin-top:22px;border-block:1px solid var(--rule-strong)}
+.projects summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;min-height:58px;gap:16px;font-size:16px;font-weight:600}
+.projects summary::-webkit-details-marker{display:none}
+.projects summary:after{content:'+';font:500 23px var(--mono);color:var(--red)}
+.projects details[open] summary:after{content:'−'}
+.projects summary:hover{color:var(--red)}
+.answer{border-left:4px solid #245d54;background:var(--card);padding:16px 20px;margin:0 0 20px;font-size:16px;line-height:1.5}
+.answer p+p{margin-top:12px}
+.answer strong{color:#195c49}
+.end{background:#ebe5d8;padding:clamp(44px,5vw,80px) 0}
+.end .frame{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.end h2{font-size:clamp(32px,3.2vw,48px)}
+.end a{flex:none;background:var(--ink);color:white;text-decoration:none;padding:14px 22px;font-size:15px;font-weight:600;border-radius:11px}
+.end a:hover{background:#403b33}
+@media(max-width:900px){
+ .frame{width:91%}
+ .feature{grid-template-columns:55% 41%;padding:36px 4.5%}
+ .projects{column-gap:5%}
+ .eyebrow{font-size:11px}
+}
+@media(max-width:760px){
+ .frame{width:min(89%,560px)}
+ .title{padding:36px 0 26px}
+ h1{font-size:clamp(43px,11.7vw,62px)}
+ .feature{display:flex;flex-direction:column;gap:24px;align-items:start;padding:30px 7% 24px;border-radius:16px}
+ .feature .art{width:min(86%,310px);align-self:center}
+ .feature h2{font-size:clamp(34px,9vw,48px);margin:16px 0}
+ .feature .read{margin-top:20px;padding:12px 16px}
+ .projects{grid-template-columns:1fr;row-gap:50px;padding:48px 0}
+ .projects .art{width:min(78%,300px);margin:22px auto}
+ .end .frame{align-items:start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.read span{transition:none}}
+</style>
+<style id="mouline-ui">
+.mn-head,.mn-foot{color:#1c1a16;background:#f6f2e9;font:500 14px/1.45 "Libre Franklin",Arial,sans-serif;letter-spacing:normal;text-align:left}
+.mn-head{position:sticky;top:0;z-index:100;border-bottom:1px solid #dcd6c9}
+.mn-head.mn-fixed{position:fixed;width:100%}
+html.embed .mn-head,html.embed .mn-foot{display:none}
+.mn-head *,.mn-foot *{box-sizing:border-box}
+.mn-head a,.mn-foot a,.mn-head summary,.mn-head button{color:inherit;text-decoration:none;font:inherit;cursor:pointer;white-space:nowrap}
+.mn-head a:hover,.mn-foot a:hover,.mn-head summary:hover,.mn-head [aria-current=page]{color:#ac3020}
+.mn-wrap{max-width:1316px;width:min(100%, calc(88% + 56px));padding:0 28px;margin:auto}
+.mn-head .mn-wrap,.mn-nav,.mn-logo,.mn-head summary,.mn-head a.mn-action{display:flex;align-items:center}
+.mn-head .mn-wrap{min-height:74px;gap:32px}
+.mn-head a.mn-logo,.mn-foot a.mn-logo{font:600 26px/1 Fraunces,Georgia,serif;letter-spacing:-1px;gap:8px;width:fit-content;color:#1c1a16}
+.mn-logo svg{width:35px;height:35px}
+.mn-nav{gap:28px;flex:auto}
+.mn-nav details:has([aria-current=page])>summary{color:#ac3020}
+.mn-head summary{padding:0;gap:9px;list-style:none;min-height:44px}
+.mn-head summary::-webkit-details-marker{display:none}
+.mn-head .mn-nav summary:after{content:"";color:currentColor;width:6px;height:6px;border:solid;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-4px 2px 0 0}
+.mn-nav details{position:relative;padding:0;border:0}
+.mn-nav details:last-child{margin-left:auto}
+.mn-panel{position:absolute;padding:8px;background:#fffdf7;border:1px solid #ddd5c2;border-radius:14px;box-shadow:0 12px 32px #2a20151c;left:-20px;min-width:154px}
+.mn-panel a{display:flex;gap:18px;align-items:center;padding:12px;border-radius:8px;font-weight:600}
+.mn-panel a:hover{background:#f4eee2}
+.mn-panel small{font:400 13px/1.4 "Libre Franklin",Arial,sans-serif;color:#676053;margin-left:auto}
+.mn-head a.mn-action{border-radius:10px;color:white;background:#1c1a16;padding:0 18px;min-height:44px;gap:9px;font-weight:600}
+.mn-action svg{width:18px;height:18px}
+.mn-head a.mn-action:hover{background:#403b33}
+.mn-head .mn-toggle{display:none;background:none;border:none;padding:10px;width:44px;height:44px}
+.mn-foot{border-top:1px solid #d8d1c1;padding:60px 0 30px}
+.mn-cols,.mn-legal{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+.mn-cols strong{display:block;margin-bottom:14px;font-weight:700}
+.mn-cols a:not(.mn-logo){display:block;line-height:2.25;width:fit-content;font-weight:400}
+.mn-legal{display:flex;border-top:1px solid #d8d1c1;margin-top:42px;padding-top:24px;color:#534e44;font-size:13px;flex-wrap:wrap}
+.mn-legal span{margin-right:auto}
+@media(max-width:1050px){
+ .mn-wrap{width:100%;padding:0 22px}
+ .mn-head .mn-wrap,.mn-nav{gap:20px}
+}
+@media(max-width:900px){
+ .mn-head .mn-wrap{min-height:64px;gap:8px}
+ .mn-head .mn-toggle{display:block;margin-right:-10px}
+ .mn-head .mn-action{margin-left:auto}
+ .mn-nav{display:none;position:absolute;inset:100% 0 auto;padding:12px 22px 22px;background:#fffdf7;box-shadow:0 16px 24px #34281618;max-height:calc(100dvh - 66px);overflow:auto}
+ .mn-head.mn-open .mn-nav{display:block}
+ .mn-panel{position:static;box-shadow:none;padding:0 6px;background:#f6f2e9}
+ .mn-nav>a,.mn-nav summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:600}
+ .mn-panel a{min-height:44px;white-space:normal}
+ .mn-cols{grid-template-columns:repeat(3,1fr)}
+ .mn-cols>.mn-logo{grid-column:1/-1}
+ .mn-cols a:not(.mn-logo){line-height:44px}
+}
+@media(max-width:640px){
+ .mn-cols{grid-template-columns:1fr 1fr;gap:22px 12px}
+ .mn-cols div:last-child{grid-column:1/-1}
+ .mn-cols strong{margin-bottom:4px}
+ .mn-head .mn-wrap{padding:0 15px;gap:4px}
+ .mn-head a.mn-logo{font-size:21px;gap:4px}
+ .mn-logo svg{width:29px;height:29px}
+ .mn-head a.mn-action{font-size:12px;padding:0 11px;gap:6px}
+ .mn-legal{gap:16px;margin-top:25px}
+ .mn-legal span{width:100%}
+}
+@media(max-width:362px){.mn-action svg{display:none}.mn-head a.mn-action{padding:0 8px}}
+</style>
+</head>
+<body>
+<header class="mn-head">
+  <div class="mn-wrap">
+    <a class="mn-logo" href="../" aria-label="Mouline home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg> Mouline</a>
+    <nav class="mn-nav" id="mn-nav" aria-label="Main">
+      <details><summary>Products</summary>
+        <div class="mn-panel">
+          <a href="../products/">All products</a>
+          <a href="../products/nova/">Nova <small>Ask in Slack or Teams</small></a>
+          <a href="../products/nova/#ft-muses">Muses <small>Run recurring jobs</small></a>
+          <a href="../products/forge/">Forge <small>Build a tool</small></a>
+          <a href="../products/tools/">Tools <small>Use a ready-made tool</small></a>
+          <a href="../products/platform/">Platform <small>Manage your agents</small></a>
+        </div>
+      </details>
+      <a href="../agency/">Agency</a>
+      <a href="../case-studies/" aria-current="page">Case studies</a>
+      <a href="../team.html">Team</a>
+
+      <details><summary>Sign in</summary>
+        <div class="mn-panel"><a href="https://control.mouline.co.uk/login">Nova ↗</a><a href="https://forge.mouline.co.uk/">Forge ↗</a></div>
+      </details>
+    </nav>
+    <a class="mn-action" href="https://calendar.app.google/oUFUi6YCjYuzDyt58" data-loc="nav">Book a call ↗</a>
+    <button type="button" class="mn-toggle" aria-label="Menu" aria-controls="mn-nav" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+  </div>
+  <script>
+  (() => {
+    const head=document.currentScript.parentElement, toggle=head.querySelector('.mn-toggle'), nav=head.querySelector('nav');
+    function close(){
+      head.classList.remove('mn-open');
+      toggle.setAttribute('aria-expanded','false');
+      nav.querySelectorAll('details').forEach(d=>d.open=false);
+    }
+    toggle.onclick=()=>{
+      if(head.classList.contains('mn-open'))return close();
+      head.classList.add('mn-open');
+      toggle.setAttribute('aria-expanded','true');
+      nav.querySelector('summary').focus();
+    };
+    nav.addEventListener('click',e=>{
+      if(e.target.closest('a'))close();
+      if(e.target.closest('summary'))nav.querySelectorAll('details').forEach(d=>{if(!d.contains(e.target))d.open=false});
+    });
+    document.addEventListener('click',e=>{if(!head.contains(e.target))close()});
+    head.addEventListener('focusout',e=>{if(e.relatedTarget&&!head.contains(e.relatedTarget))close()});
+    head.addEventListener('keydown',e=>{
+      if(e.key!=='Escape')return;
+      const open=nav.querySelector('details[open]');
+      if(open){open.open=false;open.querySelector('summary').focus()}
+      else if(head.classList.contains('mn-open')){close();toggle.focus()}
+    });
+  })();
+  </script>
+</header>
+<main>
+  <div class="frame">
+    <div class="title">
+      <p class="eyebrow">Our work</p>
+      <h1>Case studies<span>.</span></h1>
+    </div>
+    <a class="feature" href="ai-agent-security/" aria-labelledby="feature-title feature-link">
+      <div>
+        <p class="eyebrow">01 / AI agent security · Illustrative example</p>
+        <h2 id="feature-title">The £40,000 email<span>.</span></h2>
+        <p class="dek">A supplier asks Finance to send a payment to a new account. If Nova believes the email, can she change the bank details or send the money?</p>
+        <span class="read" id="feature-link">Read the study <span aria-hidden="true">→</span></span>
+      </div>
+      <div class="art"><img src="ai-agent-security/email.webp" alt="" width="1536" height="1024" fetchpriority="high"></div>
+    </a>
+    <div class="projects">
+      <article id="campaignswell" aria-labelledby="campaignswell-title">
+        <p class="eyebrow">02 / Data operations · Project preview</p>
+        <div class="art"><img src="pipeline.webp" width="840" height="560" loading="lazy" alt="A miniature conveyor carries data past a signal."></div>
+        <h2 id="campaignswell-title">Campaignswell<span>.</span></h2>
+        <p class="question">Why is yesterday’s data missing?</p>
+        <p class="dek">When a client’s dashboard goes blank, the account manager needs to know whether the numbers are wrong or the data is late. Nova investigates the alert and brings the evidence back to Slack, so the team can explain the delay or call in an engineer.</p>
+        <details>
+          <summary>See a sample finding</summary>
+          <div class="answer">
+            <p><strong>Last refresh</strong><br>The dashboard still shows Monday’s figures.</p>
+            <p><strong>What happened</strong><br>Yesterday’s import stopped before the dashboard refreshed.</p>
+          </div>
+        </details>
+      </article>
+      <article id="excel-plumbing" aria-labelledby="plumbing-title">
+        <p class="eyebrow">03 / Field operations · Prototype</p>
+        <div class="art"><img src="checklist.webp" width="840" height="560" loading="lazy" alt="A checklist feeds three mechanical gauges."></div>
+        <h2 id="plumbing-title">Excel Plumbing<span>.</span></h2>
+        <p class="question">Can we close this job?</p>
+        <p class="dek">The work on site can be finished while a promise to the customer is still buried in the crew’s chat. Our prototype turns that conversation into a checklist. The supervisor can see what’s done and who owes the customer a follow-up before signing off.</p>
+        <details>
+          <summary>See a sample closeout check</summary>
+          <div class="answer">
+            <p><strong>Done</strong><br>The crew recorded the pressure test.</p>
+            <p><strong>Still open</strong><br>The site supervisor needs to send the customer a copy.</p>
+          </div>
+        </details>
+      </article>
+    </div>
+  </div>
+  <section class="end">
+    <div class="frame">
+      <h2>Which job slows your team down<span>?</span></h2>
+      <a href="../agency/">See how we work →</a>
+    </div>
+  </section>
+</main>
+<footer class="mn-foot">
+  <div class="mn-wrap">
+    <div class="mn-cols">
+      <a class="mn-logo" href="../" aria-label="Mouline home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg> Mouline</a>
+      <div><strong>Products</strong>
+        <a href="../products/">All products</a>
+        <a href="../products/nova/">Nova</a>
+        <a href="../products/nova/#ft-muses">Muses</a>
+        <a href="../products/forge/">Forge</a>
+        <a href="../products/tools/">Tools</a>
+        <a href="../products/platform/">Platform</a>
+      </div>
+      <div><strong>Working with us</strong>
+        <a href="../agency/">Agency</a>
+        <a href="../case-studies/">Case studies</a>
+        <a href="../team.html">Team</a>
+        <a href="https://calendar.app.google/oUFUi6YCjYuzDyt58" data-loc="footer">Book a call ↗</a>
+        <a href="mailto:founders@mouline.work" data-loc="footer">founders@mouline.work</a>
+      </div>
+      <div><strong>Get started</strong>
+        <a href="../demo-invoice-exceptions.html" data-loc="footer">Nova demo</a>
+        <a href="../get-started.html">Setup guide</a>
+        <a href="../products/nova/#engage">Nova pricing</a>
+        <a href="../products/nova/#security">Security</a>
+        <a href="https://control.mouline.co.uk/login">Nova sign in ↗</a>
+        <a href="https://forge.mouline.co.uk/">Forge sign in ↗</a>
+      </div>
+    </div>
+    <div class="mn-legal"><span>© 2026 Mouline</span><a href="../terms.html">Terms</a><a href="../refund.html">Refunds</a><a href="../privacy.html">Privacy</a></div>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('a[href*="calendar.app.google"]').forEach(link => {
+  link.addEventListener('click', () => gtag('event', 'book_call_click', {location: link.dataset.loc}));
+});
+</script>
+</body>
+</html>
