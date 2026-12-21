@@ -1864,16 +1864,12 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
     </div>
     <div class="team" id="team">
       <div class="founders">
-        <a class="founder" href="https://www.linkedin.com/in/artsiommezin/" target="_blank" rel="noopener">
-          <img src="../../img/founder-artsiom.jpg" width="112" height="112" alt="Artsiom Mezin" loading="lazy">
-          <span class="fn">Artsiom Mezin</span><span class="role">Co-founder · LinkedIn ↗</span>
-        </a>
         <a class="founder" href="https://www.linkedin.com/in/nikita-beletskii/" target="_blank" rel="noopener">
           <img src="../../img/founder-nikita.jpg" width="112" height="112" alt="Nikita Beletskii" loading="lazy">
           <span class="fn">Nikita Beletskii</span><span class="role">Co-founder · LinkedIn ↗</span>
         </a>
       </div>
-      <p class="team-note">We're the two founders, engineers in the UK and Canada. We ran enterprise AI systems at Deutsche Bank, Behavox, SAP and Lightspeed, with hundreds of agents on billions of LLM tokens a month. Write to us at <a href="mailto:founders@mouline.work" data-loc="closing">founders@mouline.work</a>.</p>
+      <p class="team-note">Write to us at <a href="mailto:founders@mouline.work" data-loc="closing">founders@mouline.work</a>.</p>
     </div>
   </div>
 </section>
@@ -2051,9 +2047,6 @@ window.NOVA_AVATAR = '../../img/nova-agent.png';
     preview.addEventListener('click',function(e){ if(e.target === preview) preview.close(); });
   }
 
-  /* the two founders swap places at random, the same way in every place they appear */
-  if (Math.random() < 0.5) document.querySelectorAll('.faces, .final .founders').forEach(function(g){ g.appendChild(g.children[0]); });
-
   /* ---- security figure: three requests go through the broker, one is refused ---- */
   (function(){
     var st = document.getElementById('bkStage'); if (!st) return;
@@ -2217,7 +2210,7 @@ window.NOVA_AVATAR = '../../img/nova-agent.png';
   on('a[href*="demo-invoice-exceptions"],a[href="#invoice-demo"]', 'demo_link_click');
   on('a[href*="../../products/platform/"]', 'platform_link_click', function(el){ return { location: el.dataset.loc || 'platform_section' }; });
   on('a[href*="linkedin.com/in/"]', 'linkedin_click', function(el){
-    return { person: /nikita/i.test(el.href) ? 'nikita' : (/artsiom/i.test(el.href) ? 'artsiom' : 'other') };
+    return { person: /nikita/i.test(el.href) ? 'nikita' : 'other' };
   });
 })();
 </script>

@@ -1079,7 +1079,7 @@ draw();sync();
   on('a[href*="demo-invoice-exceptions"],a[href="#invoice-demo"]', 'demo_link_click');
   on('a[href*="products/platform/"]', 'platform_link_click', function(el){ return { location: el.dataset.loc || 'platform_section' }; });
   on('a[href*="linkedin.com/in/"]', 'linkedin_click', function(el){
-    return { person: /nikita/i.test(el.href) ? 'nikita' : (/artsiom/i.test(el.href) ? 'artsiom' : 'other') };
+    return { person: /nikita/i.test(el.href) ? 'nikita' : 'other' };
   });
 })();
 </script>

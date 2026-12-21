@@ -12,7 +12,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Team — Mouline</title>
-<meta name="description" content="The people behind Mouline and Nova: Artsiom Mezin and Nikita Beletskii, co-founders, and Katherina Ringel, Head of Product &amp; Customer Research.">
+<meta name="description" content="The people behind Mouline and Nova: Nikita Beletskii, co-founder, and Katherina Ringel, Head of Product &amp; Customer Research.">
 <link rel="canonical" href="https://mouline.co.uk/team.html">
 
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://mouline.co.uk/team.html">
 <meta property="og:title" content="The Mouline team">
-<meta property="og:description" content="The people behind Mouline and Nova: Artsiom Mezin and Nikita Beletskii, co-founders, and Katherina Ringel, Head of Product &amp; Customer Research.">
+<meta property="og:description" content="The people behind Mouline and Nova: Nikita Beletskii, co-founder, and Katherina Ringel, Head of Product &amp; Customer Research.">
 <meta property="og:image" content="https://mouline.co.uk/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -247,10 +247,6 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
   <p class="updated">The people who build Nova and talk to the teams who use her.</p>
   <ul class="people">
     <li class="person">
-      <img src="img/founder-artsiom.jpg" width="96" height="96" alt="Artsiom Mezin">
-      <div><span class="fn">Artsiom Mezin</span><span class="role">Co-founder</span><a href="https://www.linkedin.com/in/artsiommezin/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
-    </li>
-    <li class="person">
       <img src="img/founder-nikita.jpg" width="96" height="96" alt="Nikita Beletskii">
       <div><span class="fn">Nikita Beletskii</span><span class="role">Co-founder</span><a href="https://www.linkedin.com/in/nikita-beletskii/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
     </li>
@@ -259,13 +255,6 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
       <div><span class="fn">Katherina Ringel</span><span class="role">Head of Product &amp; Customer Research</span><a href="https://www.linkedin.com/in/katherinaringel/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
     </li>
   </ul>
-  <script>
-    // Give both co-founders an equal chance of appearing first on each load.
-    if (Math.random() < 0.5) {
-      const people = document.querySelector('.people');
-      people.prepend(people.children[1]);
-    }
-  </script>
 
   <h2>Talk to us</h2>
   <p>Write to <a href="mailto:founders@mouline.work">founders@mouline.work</a> or <a href="https://calendar.app.google/oUFUi6YCjYuzDyt58" target="_blank" rel="noopener">book a call</a>.</p>
@@ -326,7 +315,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
   on('a[href*="demo-invoice-exceptions"],a[href="#invoice-demo"]', 'demo_link_click');
   on('a[href*="products/platform/"]', 'platform_link_click', function(el){ return { location: el.dataset.loc || 'platform_section' }; });
   on('a[href*="linkedin.com/in/"]', 'linkedin_click', function(el){
-    return { person: /nikita/i.test(el.href) ? 'nikita' : (/artsiom/i.test(el.href) ? 'artsiom' : 'other') };
+    return { person: /nikita/i.test(el.href) ? 'nikita' : 'other' };
   });
 })();
 </script>
