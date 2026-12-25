@@ -26,19 +26,124 @@
 <link rel="icon" href="../../logo-mark-128.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Mouline design · generated -->
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@400;500&family=Lato:wght@400;700;900&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="mouline-design">
+:root{
+  --ml-paper:#f6f2e9;
+  --ml-inset:#efe9da;
+  --ml-card:#fffdf7;
+  --ml-ink:#1c1a16;
+  --ml-soft:#534e44;
+  --ml-muted:#6c665b;
+  --ml-rule:#ddd5c2;
+  --ml-edge:#cfc6af;
+  --ml-line:#d9d3c5;
+  --ml-brick:#bb3a2b;
+  --ml-oxide:#c73922;
+  --ml-heat:#ec4021;
+  --ml-pine:#153a34;
+  --ml-teal:#14675e;
+  --ml-mint:#d6e9df;
+  --ml-blush:#f6e3df;
+  --ml-amber:#845610;
+  --ml-wheat:#fbeed2;
+  --ml-night:#100e0a;
+  --ml-coal:#24211b;
+  --ml-ash:#bdb5a3;
+  --ml-coral:#ff967e;
+  --ml-sans:'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --ml-wordmark:'Fraunces', Georgia, serif;
+  --ml-mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ml-display:clamp(2.75rem, 5.5vw, 5.1875rem);
+  --ml-heading:clamp(2rem, 4.25vw, 4.125rem);
+  --ml-lead:clamp(1.125rem, 1.45vw, 1.375rem);
+  --ml-body:1.0625rem;
+  --ml-ui:0.875rem;
+  --ml-label:0.75rem;
+  --ml-space-1:4px;
+  --ml-space-2:8px;
+  --ml-space-3:12px;
+  --ml-space-4:16px;
+  --ml-space-6:24px;
+  --ml-space-8:32px;
+  --ml-space-12:48px;
+  --ml-space-16:64px;
+  --ml-frame:min(88%, 1260px);
+  --ml-measure:66ch;
+  --ml-section:clamp(56px, 7vw, 108px);
+  --ml-radius:9px;
+  --ml-panel-radius:14px;
+  --ml-control:44px;
+  --ml-cta:58px;
+  --ml-quick:150ms;
+  --ml-canvas:var(--ml-paper);
+  --ml-surface:var(--ml-card);
+  --ml-text:var(--ml-ink);
+  --ml-secondary:var(--ml-soft);
+  --ml-action:var(--ml-ink);
+  --ml-on-action:var(--ml-paper);
+  --ml-link:var(--ml-brick);
+  --ml-focus:var(--ml-brick);
+  --ml-positive:var(--ml-teal);
+  --ml-positive-bg:var(--ml-mint);
+  --ml-pending:var(--ml-amber);
+  --ml-pending-bg:var(--ml-wheat);
+  --ml-negative:var(--ml-brick);
+  --ml-negative-bg:var(--ml-blush);
+}
+/* Opt in at the page or component level. Keep embedded UI in its own type system. */
+.ml-page,.ml-page *,.ml-page *::before,.ml-page *::after{box-sizing:border-box}
+.ml-page{margin:0;background:var(--ml-canvas);color:var(--ml-text);font:400 var(--ml-body)/1.6 var(--ml-sans);-webkit-font-smoothing:antialiased}
+.ml-page :where(h1,h2,h3,p,figure){margin:0}
+.ml-page :where(a){color:var(--ml-link);text-underline-offset:.22em}
+.ml-page :where(button,input,select,textarea){font:inherit;color:inherit}
+.ml-page button{cursor:pointer}
+.ml-page :focus-visible,.mn-head :focus-visible,.mn-foot :focus-visible,.ml-button:focus-visible{outline:3px solid var(--ml-focus);outline-offset:4px}
+.ml-frame{width:var(--ml-frame);margin-inline:auto}
+.ml-section{padding-block:var(--ml-section);border-top:1px solid var(--ml-rule)}
+.ml-stack{display:grid;gap:var(--ml-space-6);justify-items:start}
+.ml-brand{display:inline-flex;align-items:center;gap:var(--ml-space-2);font:600 26px/1 var(--ml-wordmark);letter-spacing:-.04em;text-decoration:none;color:var(--ml-ink)}
+.ml-brand svg{width:1.35em;height:1.35em;flex:none}
+.ml-display,.ml-heading{font:800 var(--ml-display)/1.01 var(--ml-sans);letter-spacing:-.04em;text-wrap:balance}
+.ml-heading{font-size:var(--ml-heading);line-height:1.055}
+.ml-stop{color:var(--ml-heat)}
+.ml-lead{font-size:var(--ml-lead);line-height:1.55;letter-spacing:-.015em;color:var(--ml-secondary);max-width:44ch}
+.ml-label{display:flex;align-items:center;gap:13px;font:500 var(--ml-label)/1.4 var(--ml-mono);letter-spacing:.105em;text-transform:uppercase}
+.ml-label .ml-stripes{display:inline-block;flex:none;width:35px;height:17px;transform:skew(-18deg);background:repeating-linear-gradient(90deg,var(--ml-heat) 0 5px,transparent 5px 8px);margin-left:3px}
+.ml-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.ml-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--ml-space-2);padding:14px 26px;min-height:var(--ml-cta);font:500 1rem/1.55 var(--ml-sans);border:1px solid var(--ml-action);border-radius:var(--ml-radius);background:var(--ml-action);color:var(--ml-on-action);cursor:pointer;text-decoration:none;transition:transform .12s ease,background var(--ml-quick)}
+.ml-button:hover{background:#000;transform:translateY(-1px)}
+.ml-button:active{transform:none}
+.ml-button.ml-outline{color:var(--ml-text);background:transparent;border-color:var(--ml-edge)}
+.ml-button.ml-outline:hover{background:var(--ml-inset);border-color:var(--ml-text);transform:none}
+.ml-button.ml-small{min-height:var(--ml-control);font-size:var(--ml-ui);padding:8px 16px;font-weight:600}
+.ml-page :disabled,.ml-button:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.ml-panel{padding:var(--ml-space-6);border:1px solid var(--ml-rule);border-radius:var(--ml-panel-radius);background:var(--ml-surface);color:var(--ml-text)}
+.ml-field{display:grid;gap:var(--ml-space-2);font:600 var(--ml-ui)/1.4 var(--ml-sans);min-width:0}
+.ml-input{font:400 1rem/1.4 var(--ml-sans);color:var(--ml-text);background:var(--ml-surface);border:1px solid var(--ml-muted);border-radius:var(--ml-radius);min-height:var(--ml-control);padding:8px 12px;width:100%;min-width:0}
+.ml-input[aria-invalid=true]{border-color:var(--ml-negative)}
+.ml-error{color:var(--ml-negative);font-size:var(--ml-ui)}
+.ml-status{display:inline-flex;align-items:center;gap:6px;font:600 .8125rem/1.5 var(--ml-sans);background:var(--ml-inset);color:var(--ml-text);padding:4px 10px;border-radius:99px}
+.ml-status[data-tone=positive]{color:var(--ml-positive);background:var(--ml-positive-bg)}
+.ml-status[data-tone=pending]{color:var(--ml-pending);background:var(--ml-pending-bg)}
+.ml-status[data-tone=negative]{color:var(--ml-negative);background:var(--ml-negative-bg)}
+@media(max-width:640px){.ml-button{font-size:15px;min-height:50px;padding:12px 17px}.ml-panel{padding:var(--ml-space-4)}}
+@media(prefers-reduced-motion:reduce){.ml-button,.ml-button:hover{transition:none;transform:none}}
+</style>
+<!-- /Mouline design -->
 <style>
 
 :root {
-  --paper:#f6f2e9;
-  --card:#fffdf7;
-  --ink:#1c1a16;
-  --soft:#534e44;
-  --line:#d9d3c5;
-  --red:#c73922;
-  --heat:#ec4021;
-  --sans:'Libre Franklin',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-  --mono:'JetBrains Mono',monospace;
+  --paper:var(--ml-paper);
+  --card:var(--ml-card);
+  --ink:var(--ml-ink);
+  --soft:var(--ml-soft);
+  --line:var(--ml-line);
+  --red:var(--ml-oxide);
+  --heat:var(--ml-heat);
+  --sans:var(--ml-sans);
+  --mono:var(--ml-mono);
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -50,9 +155,9 @@ a{text-decoration:none;color:inherit}
 button,input{font:inherit}
 button{padding:0;cursor:pointer;color:inherit;border:0;background:none}
 :focus-visible{outline:3px solid #c34329;outline-offset:5px}
-.wrap{width:min(88%,1260px);margin:auto}
+.wrap{width:var(--ml-frame);margin:auto}
 .sitenav{background:#f6f2e9f2;backdrop-filter:blur(16px);position:sticky;top:0;z-index:8;border-bottom:1px solid var(--line)}
-.sitenav .wrap,.brand,.nav-links,.primary,.text-link,.actions,.eyeline,.legend{display:flex;align-items:center}
+.sitenav .wrap,.brand,.nav-links,.text-link,.actions,.eyeline,.legend{display:flex;align-items:center}
 .sitenav .wrap{height:74px;gap:40px}
 .brand{font:600 27px/1 'Fraunces',Georgia,serif;gap:10px;letter-spacing:-.04em}
 .brand .mark{width:33px}
@@ -62,22 +167,14 @@ button{padding:0;cursor:pointer;color:inherit;border:0;background:none}
 .nav-links [aria-current]:after{content:"";position:absolute;height:2px;bottom:-6px;background:var(--heat);left:0;right:0}
 .nav-links .login{border-left:1px solid var(--line);padding-left:30px}
 .nav-toggle{display:none}
-.nav-cta,.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500;border:1px solid var(--ink);border-radius:9px;background:var(--ink);color:var(--paper);transition:transform .12s ease,background .15s}
 .nav-cta{padding:7px 16px 7px 7px;font-size:14.5px;gap:11px;font-weight:600;border-radius:7px;line-height:1.2;white-space:nowrap}
 .nav-cta .sl{width:28px;height:28px;border-radius:5px;background:white;display:grid;place-items:center}
 .sl svg{width:17px}
-.primary{padding:14px 26px;min-height:58px;font-size:16px}
-.primary:hover,.nav-cta:hover{background:#000;transform:translateY(-1px)}
-.primary:active{transform:none}
-.primary.ghost{color:var(--ink);background:transparent;border-color:#cfc6af}
-.primary.ghost:hover{background:#efe9da;border-color:var(--ink);transform:none}
 .hero{position:relative;overflow:hidden;isolation:isolate}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#9d958470 .8px,transparent 1px);background-size:20px 20px;mask-image:radial-gradient(ellipse 47% 75% at 79% 41%,black,transparent)}
 .stage{display:grid;grid-template-columns:46% 54%;align-items:center;padding:clamp(36px,4vw,68px) 0 clamp(46px,5vw,88px)}
 .intro{position:relative;z-index:2;padding-bottom:14px;pointer-events:none}
 .intro>*{pointer-events:auto;width:fit-content}
-.eyeline{font:500 12px/1.4 var(--mono);letter-spacing:.105em;text-transform:uppercase;gap:13px}
-.bars{display:inline-block;width:35px;height:17px;transform:skew(-18deg);background:repeating-linear-gradient(90deg,var(--heat) 0 5px,transparent 5px 8px);margin-left:3px}
 h1{font-size:clamp(56px,5.8vw,84px);line-height:.99;font-weight:800;letter-spacing:-.033em;word-spacing:.02em;margin:29px 0 27px}
 h1 span{color:var(--heat)}
 .intro p,.lead{font-size:clamp(18px,1.46vw,21px);letter-spacing:-.013em;line-height:1.53;color:var(--soft);max-width:39ch;text-wrap:pretty}
@@ -595,7 +692,7 @@ body:has(#viewer[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.cassette img{transition:none}}
 </style>
 <style id="mouline-ui">
-.mn-head,.mn-foot{color:#1c1a16;background:#f6f2e9;font:500 14px/1.45 "Libre Franklin",Arial,sans-serif;letter-spacing:normal;text-align:left}
+.mn-head,.mn-foot{color:var(--ml-ink);background:var(--ml-paper);font:500 14px/1.45 var(--ml-sans);letter-spacing:normal;text-align:left}
 .mn-head{position:sticky;top:0;z-index:100;border-bottom:1px solid #dcd6c9}
 .mn-head.mn-fixed{position:fixed;width:100%}
 html.embed .mn-head,html.embed .mn-foot{display:none}
@@ -605,20 +702,20 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 .mn-wrap{max-width:1316px;width:min(100%, calc(88% + 56px));padding:0 28px;margin:auto}
 .mn-head .mn-wrap,.mn-nav,.mn-logo,.mn-head summary,.mn-head a.mn-action{display:flex;align-items:center}
 .mn-head .mn-wrap{min-height:74px;gap:32px}
-.mn-head a.mn-logo,.mn-foot a.mn-logo{font:600 26px/1 Fraunces,Georgia,serif;letter-spacing:-1px;gap:8px;width:fit-content;color:#1c1a16}
+.mn-head a.mn-logo,.mn-foot a.mn-logo{font:600 26px/1 var(--ml-wordmark);letter-spacing:-1px;gap:8px;width:fit-content;color:var(--ml-ink)}
 .mn-logo svg{width:35px;height:35px}
 .mn-nav{gap:28px;flex:auto}
 .mn-nav details:has([aria-current=page])>summary{color:#ac3020}
-.mn-head summary{padding:0;gap:9px;list-style:none;min-height:44px}
+.mn-head summary{padding:0;gap:9px;list-style:none;min-height:var(--ml-control)}
 .mn-head summary::-webkit-details-marker{display:none}
 .mn-head .mn-nav summary:after{content:"";color:currentColor;width:6px;height:6px;border:solid;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-4px 2px 0 0}
 .mn-nav details{position:relative;padding:0;border:0}
 .mn-nav details:last-child{margin-left:auto}
-.mn-panel{position:absolute;padding:8px;background:#fffdf7;border:1px solid #ddd5c2;border-radius:14px;box-shadow:0 12px 32px #2a20151c;left:-20px;min-width:154px}
+.mn-panel{position:absolute;padding:8px;background:var(--ml-card);border:1px solid var(--ml-rule);border-radius:var(--ml-panel-radius);box-shadow:0 12px 32px #2a20151c;left:-20px;min-width:154px}
 .mn-panel a{display:flex;gap:18px;align-items:center;padding:12px;border-radius:8px;font-weight:600}
 .mn-panel a:hover{background:#f4eee2}
-.mn-panel small{font:400 13px/1.4 "Libre Franklin",Arial,sans-serif;color:#676053;margin-left:auto}
-.mn-head a.mn-action{border-radius:10px;color:white;background:#1c1a16;padding:0 18px;min-height:44px;gap:9px;font-weight:600}
+.mn-panel small{font:400 13px/1.4 var(--ml-sans);color:#676053;margin-left:auto}
+.mn-head a.mn-action{border-radius:var(--ml-radius);color:white;background:var(--ml-ink);padding:0 18px;min-height:var(--ml-control);gap:9px;font-weight:600}
 .mn-action svg{width:18px;height:18px}
 .mn-head a.mn-action:hover{background:#403b33}
 .mn-head .mn-toggle{display:none;background:none;border:none;padding:10px;width:44px;height:44px}
@@ -626,7 +723,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 .mn-cols,.mn-legal{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
 .mn-cols strong{display:block;margin-bottom:14px;font-weight:700}
 .mn-cols a:not(.mn-logo){display:block;line-height:2.25;width:fit-content;font-weight:400}
-.mn-legal{display:flex;border-top:1px solid #d8d1c1;margin-top:42px;padding-top:24px;color:#534e44;font-size:13px;flex-wrap:wrap}
+.mn-legal{display:flex;border-top:1px solid #d8d1c1;margin-top:42px;padding-top:24px;color:var(--ml-soft);font-size:13px;flex-wrap:wrap}
 .mn-legal span{margin-right:auto}
 @media(max-width:1050px){
  .mn-wrap{width:100%;padding:0 22px}
@@ -636,11 +733,11 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
  .mn-head .mn-wrap{min-height:64px;gap:8px}
  .mn-head .mn-toggle{display:block;margin-right:-10px}
  .mn-head .mn-action{margin-left:auto}
- .mn-nav{display:none;position:absolute;inset:100% 0 auto;padding:12px 22px 22px;background:#fffdf7;box-shadow:0 16px 24px #34281618;max-height:calc(100dvh - 66px);overflow:auto}
+ .mn-nav{display:none;position:absolute;inset:100% 0 auto;padding:12px 22px 22px;background:var(--ml-card);box-shadow:0 16px 24px #34281618;max-height:calc(100dvh - 66px);overflow:auto}
  .mn-head.mn-open .mn-nav{display:block}
- .mn-panel{position:static;box-shadow:none;padding:0 6px;background:#f6f2e9}
+ .mn-panel{position:static;box-shadow:none;padding:0 6px;background:var(--ml-paper)}
  .mn-nav>a,.mn-nav summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:600}
- .mn-panel a{min-height:44px;white-space:normal}
+ .mn-panel a{min-height:var(--ml-control);white-space:normal}
  .mn-cols{grid-template-columns:repeat(3,1fr)}
  .mn-cols>.mn-logo{grid-column:1/-1}
  .mn-cols a:not(.mn-logo){line-height:44px}
@@ -662,7 +759,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 <body>
 <header class="mn-head">
   <div class="mn-wrap">
-    <a class="mn-logo" href="../../" aria-label="Mouline home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg> Mouline</a>
+    <a class="mn-logo" href="../../" aria-label="Mouline home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg> Mouline</a>
     <nav class="mn-nav" id="mn-nav" aria-label="Main">
       <details><summary>Products</summary>
         <div class="mn-panel">
@@ -719,29 +816,29 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 <section class="hero" aria-labelledby="title">
   <div class="wrap stage">
     <div class="intro">
-      <div class="eyeline"><i class="bars" aria-hidden="true"></i>Mouline Tools</div>
+      <div class="eyeline ml-label"><i class="bars ml-stripes" aria-hidden="true"></i>Mouline Tools</div>
       <div id="gtm-intro">
        <h1 id="title">Outreach,<br>three ways<span>.</span></h1>
        <p>We built GTM, our outreach tool, in <a href="../forge/">Forge</a>. Use the app, ask <a href="../nova/">Nova</a> in Slack or preview a daily briefing from a <a href="../nova/#ft-muses">Muse</a>.</p>
        <div class="actions">
-         <a class="primary" href="#reel" id="demo"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2Q3 .4 4.5 1.3L14 7Q15.5 8 14 9L4.5 14.7Q3 15.6 3 14Z"/></svg>Watch the demo</a>
-         <a class="primary ghost" href="#gtm">Try it <span>↓</span></a>
+         <a class="primary ml-button" href="#reel" id="demo"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2Q3 .4 4.5 1.3L14 7Q15.5 8 14 9L4.5 14.7Q3 15.6 3 14Z"/></svg>Watch the demo</a>
+         <a class="primary ghost ml-button ml-outline" href="#gtm">Try it <span>↓</span></a>
        </div>
       </div>
       <div id="asr-intro" hidden>
        <h1 id="asr-title">From call<br>to text<span>.</span></h1>
        <p>Give <a href="../nova/">Nova</a> a call recording. She uses ASR, our speech recognition tool, to transcribe it. Ask what you agreed and she’ll point to the exact words.</p>
        <div class="actions">
-        <a class="primary" href="#call" id="ask-call">Ask Nova ↓</a>
-        <a class="primary ghost" href="#call-notes">Read transcript ↓</a>
+        <a class="primary ml-button" href="#call" id="ask-call">Ask Nova ↓</a>
+        <a class="primary ghost ml-button ml-outline" href="#call-notes">Read transcript ↓</a>
        </div>
       </div>
       <div id="forge-intro" hidden>
        <h1 id="forge-tool-title">Your tool,<br>built to fit<span>.</span></h1>
        <p>What does your team still do by hand? Tell <a href="../nova/">Nova</a> how it works. <a href="../forge/">Forge</a> can build a tool around your process, from the first step to the final sign-off.</p>
        <div class="actions">
-        <a class="primary" href="#blueprint">Try a blueprint ↓</a>
-        <a class="primary ghost" href="../forge/">Explore Forge ↗</a>
+        <a class="primary ml-button" href="#blueprint">Try a blueprint ↓</a>
+        <a class="primary ghost ml-button ml-outline" href="../forge/">Explore Forge ↗</a>
        </div>
       </div>
     </div>
@@ -795,7 +892,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 <section id="reel" aria-label="Product demonstration">
  <div class="wrap">
   <div>
-   <div class="eyeline"><i class="bars"></i>GTM &nbsp;/&nbsp; 35-second demo</div>
+   <div class="eyeline ml-label"><i class="bars ml-stripes"></i>GTM &nbsp;/&nbsp; 35-second demo</div>
    <h2>From setup<br>to first reply.</h2>
    <p class="lead">Northline is hiring a growth analyst. Watch us choose who to contact, launch a LinkedIn campaign and review the reply.</p>
    <p class="credit">GTM app · Simulated campaign</p>
@@ -830,7 +927,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
    <button id="dial" aria-label="Next discovery stage"></button>
   </div>
   <div class="signal-copy">
-   <div class="eyeline"><i class="bars"></i>01 &nbsp;/&nbsp; Discovery</div>
+   <div class="eyeline ml-label"><i class="bars ml-stripes"></i>01 &nbsp;/&nbsp; Discovery</div>
    <h2 id="signal">Who’s hiring?</h2>
    <p class="lead">Scout uses your browser to find leads. Here’s how one campaign went from Telegram job posts to a LinkedIn shortlist.</p>
    <div class="metrics" role="group" aria-label="Campaign stages">
@@ -857,7 +954,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 <section class="example" id="gtm" aria-labelledby="gtm-title">
  <div class="wrap example-grid">
   <div class="demo-copy">
-   <div class="eyeline"><i class="bars"></i>02 &nbsp;/&nbsp; Lead review</div>
+   <div class="eyeline ml-label"><i class="bars ml-stripes"></i>02 &nbsp;/&nbsp; Lead review</div>
    <h2 id="gtm-title">Who should<br>you contact?</h2>
    <p class="lead">Northline’s vacancy led to two profiles. Choose a contact in the app, then ask Nova about the match or preview the morning briefing.</p>
    <div class="choices" role="group" aria-label="Choose how to use GTM">
@@ -890,14 +987,14 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 <section class="outreach" id="outreach">
  <div class="wrap">
   <div>
-   <div class="eyeline"><i class="bars"></i>03 &nbsp;/&nbsp; LinkedIn outreach</div>
+   <div class="eyeline ml-label"><i class="bars ml-stripes"></i>03 &nbsp;/&nbsp; LinkedIn outreach</div>
    <h2>You take over<br>at the first reply.</h2>
    <p class="lead">Approve the draft and Scout handles the LinkedIn invitation and follow-ups. Once someone replies, GTM stops the sequence.</p>
    <div class="contacts" role="group" aria-label="Choose a sample contact">
     <button data-person="0">Lea Park</button>
     <button data-person="1">Jon Bell</button>
    </div>
-   <button class="primary" id="advance">Simulate approval →</button>
+   <button class="primary ml-button" id="advance">Simulate approval →</button>
   </div>
   <div class="printer">
    <div class="housing"><i></i>GTM &nbsp; / &nbsp; OUTBOX <span>●</span></div>
@@ -920,7 +1017,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
    <div class="keymap"><span>Team</span><span>Likely scanners</span><span>Outside</span></div>
   </div>
   <div>
-   <div class="eyeline"><i class="bars"></i>04 &nbsp;/&nbsp; Nova + GA4</div>
+   <div class="eyeline ml-label"><i class="bars ml-stripes"></i>04 &nbsp;/&nbsp; Nova + GA4</div>
    <h2 id="sessions">Did anyone<br>visit the site?</h2>
    <p class="lead">GTM tracks replies. <a href="../nova/#ask">Ask Nova</a> to compare outreach with Google Analytics 4. In this separate weekly report, she filtered out team visits and likely link scans.</p>
    <div class="filters" role="group" aria-label="Filter weekly sessions">
@@ -937,7 +1034,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
  <section class="recording" id="call" aria-labelledby="call-title">
   <div class="wrap call-layout">
    <div>
-    <div class="eyeline"><i class="bars"></i>ASR &nbsp;/&nbsp; Sample call</div>
+    <div class="eyeline ml-label"><i class="bars ml-stripes"></i>ASR &nbsp;/&nbsp; Sample call</div>
     <h2 id="call-title">What did<br>we agree?</h2>
     <p class="lead">A delivery time changed on a call. Pick a question to see where Nova found the answer.</p>
     <div class="questions" role="group" aria-label="Sample questions and handover">
@@ -974,7 +1071,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
  <section id="blueprint" aria-labelledby="brief-title">
   <div class="wrap call-layout">
    <div>
-    <div class="eyeline"><i class="bars"></i>Forge &nbsp;/&nbsp; Sample blueprints</div>
+    <div class="eyeline ml-label"><i class="bars ml-stripes"></i>Forge &nbsp;/&nbsp; Sample blueprints</div>
     <h2 id="brief-title">Start with<br>a job.</h2>
     <p class="lead">Choose an example, then decide where a person needs to sign off. See how that changes the tool.</p>
     <div class="job-list" role="group" aria-label="Choose a job">
@@ -992,7 +1089,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
       <button type="button" data-view="muse" aria-pressed="false">Muses</button>
      </div>
      <div class="proto-body" aria-live="polite" aria-atomic="true">
-      <div class="eyeline" id="source-label"></div>
+      <div class="eyeline ml-label" id="source-label"></div>
       <h3 id="proto-title"></h3>
       <p id="proto-input"></p>
       <div class="change-row"><span id="before-value"></span><span>→</span><strong id="after-value"></strong></div>
@@ -1002,7 +1099,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
       </div>
       <p id="proto-result"></p>
       <button type="button" class="text-link" id="open-example" hidden>Open in app →</button>
-      <button type="button" class="primary" id="approve"></button>
+      <button type="button" class="primary ml-button" id="approve"></button>
      </div>
     </div>
     <div class="drawing-label"><span>Forge &nbsp; / &nbsp; Example prototype</span><span id="figure"></span></div>
@@ -1013,13 +1110,13 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 <section class="forge" id="forge" aria-labelledby="forge-title">
   <div class="wrap build-grid">
     <div class="build-copy">
-      <div class="eyeline"><i class="bars" aria-hidden="true"></i>Made in Forge</div>
+      <div class="eyeline ml-label"><i class="bars ml-stripes" aria-hidden="true"></i>Made in Forge</div>
       <h2 id="forge-title">What would<br>you build?</h2>
       <p class="lead"><span id="forge-example">We used to build shortlists by hand.</span> Describe the result you want to <a href="../nova/">Nova</a>. Forge can build a prototype for you to try.</p>
       <p class="lead">You choose what needs approval, what Nova can do on request and what a Muse runs on schedule.</p>
       <a class="text-link" href="../forge/">Explore Forge <span>↗</span></a>
       <a class="text-link" href="../nova/">Meet Nova <span>↗</span></a>
-      <div><a class="primary" href="https://calendar.app.google/oUFUi6YCjYuzDyt58">Book a call ↗</a></div>
+      <div><a class="primary ml-button" href="https://calendar.app.google/oUFUi6YCjYuzDyt58">Book a call ↗</a></div>
       <button type="button" id="change-tool">Switch to ASR call transcription ↑</button>
     </div>
     <div class="explorer">
@@ -1041,7 +1138,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 <footer class="mn-foot">
   <div class="mn-wrap">
     <div class="mn-cols">
-      <a class="mn-logo" href="../../" aria-label="Mouline home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg> Mouline</a>
+      <a class="mn-logo" href="../../" aria-label="Mouline home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="#fffdf7" stroke="#1c1a16" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="1.6"><path d="M8.4 9.6 Q24 16 31.2 31.4" stroke="#1c1a16"/><path d="M5.2 16.8 Q19 22 28.4 34" stroke="#bb3a2b"/><path d="M13.6 6 Q29 13 34.6 24.6" stroke="#1c1a16"/><path d="M8.4 30.4 Q24 24 31.2 8.6" stroke="#1c1a16"/><path d="M5.2 23.2 Q19 18 28.4 6" stroke="#bb3a2b"/><path d="M13.6 34 Q29 27 34.6 15.4" stroke="#1c1a16"/></g></svg> Mouline</a>
       <div><strong>Products</strong>
         <a href="../../products/">All products</a>
         <a href="../../products/nova/">Nova</a>
