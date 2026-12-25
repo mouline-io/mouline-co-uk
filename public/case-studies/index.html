@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Case studies · Mouline</title>
-<meta name="description" content="Explore a £40,000 invoice security check, a late data investigation at Campaignswell and a job closeout prototype for Excel Plumbing.">
+<meta name="description" content="Explore a £40,000 invoice security check, how Campaignswell uses Nova in daily operations and a job closeout prototype for Excel Plumbing.">
 <link rel="canonical" href="https://mouline.co.uk/case-studies/">
 <meta property="og:title" content="Case studies · Mouline">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Follow a £40,000 invoice through Nova’s security checks and explore our work with Campaignswell and Excel Plumbing.">
+<meta property="og:description" content="Follow a £40,000 invoice through Nova’s security checks and explore how Campaignswell uses Nova and what we prototyped for Excel Plumbing.">
 <meta property="og:url" content="https://mouline.co.uk/case-studies/">
 <meta property="og:image" content="https://mouline.co.uk/case-studies/og.png">
 <meta property="og:image:width" content="1200">
@@ -181,10 +181,22 @@ main :focus-visible{outline:3px solid var(--red);outline-offset:5px}
 .projects .eyebrow{color:var(--ink-soft)}
 .projects article:target{border-color:var(--red);box-shadow:inset 0 2px var(--red)}
 .projects article:target .eyebrow{color:#9f3020}
-.projects .art{width:min(76%,360px);margin:30px auto}
+.projects .art{width:min(76%,360px);margin:30px auto;aspect-ratio:3/2}
 .projects h2{font-size:clamp(32px,3.1vw,46px);line-height:1.1}
 .question{font-size:clamp(20px,1.65vw,24px);margin:18px 0 9px;line-height:1.28;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
 .projects .dek{max-width:53ch;color:var(--ink-soft);text-wrap:pretty}
+.projects img{height:100%;object-fit:contain}
+#campaignswell{position:relative}
+#campaignswell img{transform:scale(1.1)}
+@media(min-width:761px){
+ .projects article{display:grid;grid-template-rows:subgrid;grid-row:span 6}
+ .projects .read{align-self:start}
+}
+.projects .read{display:flex;align-items:center;justify-content:space-between;min-height:60px;border-block:1px solid var(--rule-strong);margin-top:22px;font-weight:600;font-size:16px;text-decoration:none}
+.projects .read::after{content:"";position:absolute;inset:0}
+.projects .read span{color:var(--red)}
+.projects .read:hover{color:var(--ml-link)}
+.projects .read:hover span{transform:translateX(4px)}
 .projects details{margin-top:22px;border-block:1px solid var(--rule-strong)}
 .projects summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;min-height:58px;gap:16px;font-size:16px;font-weight:600}
 .projects summary::-webkit-details-marker{display:none}
@@ -356,18 +368,12 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
     </a>
     <div class="projects">
       <article id="campaignswell" aria-labelledby="campaignswell-title">
-        <p class="eyebrow">02 / Data operations · Project preview</p>
-        <div class="art"><img src="pipeline.webp" width="840" height="560" loading="lazy" alt="A miniature conveyor carries data past a signal."></div>
+        <p class="eyebrow">02 / Data operations · Case study</p>
+        <div class="art"><img src="nova-operations/time-clock.webp" width="1600" height="1280" loading="lazy" alt=""></div>
         <h2 id="campaignswell-title">Campaignswell<span>.</span></h2>
-        <p class="question">Why is yesterday’s data missing?</p>
-        <p class="dek">A client’s dashboard still shows Monday’s figures. Are the numbers wrong or is the data late? In this example, Nova investigates the alert and shares the evidence in Slack so the account manager can explain the delay or call in an engineer.</p>
-        <details>
-          <summary>See a sample finding</summary>
-          <div class="answer">
-            <p><strong>Last refresh</strong><br>The dashboard still shows Monday’s figures.</p>
-            <p><strong>What happened</strong><br>Yesterday’s import stopped before the dashboard refreshed.</p>
-          </div>
-        </details>
+        <p class="question">How much time did Nova save in November?</p>
+        <p class="dek">We estimate that Nova saved the team 130 hours. Follow four jobs, from explaining a discrepancy in ad spend to finding a slow import, and try the calculation with your own numbers.</p>
+        <a class="read" href="nova-operations/" aria-labelledby="campaignswell-title ops-read" id="ops-read">Read the study <span aria-hidden="true">→</span></a>
       </article>
       <article id="excel-plumbing" aria-labelledby="plumbing-title">
         <p class="eyebrow">03 / Field operations · Prototype</p>
