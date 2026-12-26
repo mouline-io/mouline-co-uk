@@ -357,6 +357,9 @@ section { position: relative; }
 .story{z-index:1;position:relative}
 .eyeline{color:#40372f}
 #trace span{font-size:22px;line-height:1}
+#trace.nudge{position:relative;animation:nudge 9s 3}
+@keyframes nudge{0%,13.4%,26.8%{box-shadow:0 0 0 0 #c73922}13.3%,26.7%,40.2%,100%{box-shadow:0 0 0 14px #c7392200}}
+@media(prefers-reduced-motion:reduce){#trace.nudge:after{content:"Try it";position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:8px;white-space:nowrap;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}}
 .chapter{max-width:480px;padding:18px 0 22px}
 .chapter h2{font-size:clamp(38px,4.32vw,64px);line-height:1.01;letter-spacing:-.04em;margin:23px 0;font-weight:800}
 .chapter p,.case{color:var(--soft);font-size:clamp(16px,1.3vw,19px);line-height:1.52;text-wrap:pretty}
@@ -1246,6 +1249,21 @@ const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
   tabs.forEach((tab,i)=>tab.onclick=()=>update(i));
   rules.forEach((rule,i)=>rule.onclick=()=>{policy=i;update(1,false)});
   $('#trace').onclick=()=>update(1);
+  // Point at the widget's next control soon after it comes into sight, on every load until the visitor uses the widget.
+  const heroNudge=(widget,target)=>{
+    let timer;
+    const io=new IntersectionObserver(([e])=>{
+      clearTimeout(timer);target.classList.remove('nudge');
+      if(e.isIntersecting)timer=setTimeout(()=>target.classList.add('nudge'),1200);
+    },{threshold:.5});
+    const done=()=>{
+      io.disconnect();clearTimeout(timer);target.classList.remove('nudge');
+    };
+    io.observe(target);
+    widget.addEventListener('pointerdown',done,{once:true});
+    widget.addEventListener('keydown',done,{once:true});
+  };
+  heroNudge($('#model'),$('#trace'));
   $('#follow').onclick=()=>update(2);
   $('#approve').onclick=()=>{decision=0; update(2)};
   $('#decline').onclick=()=>{decision=2; update(2)};

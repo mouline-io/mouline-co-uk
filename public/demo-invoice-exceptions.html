@@ -238,8 +238,8 @@ header.sitenav{position:sticky;top:0;z-index:70;background:rgba(246,242,233,.97)
 .surface.mini{transform:translate(calc(66% - 14px),calc(66% - 14px)) scale(.34);z-index:45;pointer-events:none}
 .surface.mini .win{box-shadow:0 34px 80px -26px rgba(20,15,5,.6)}
 /* caption pinned above the docked window; clickable, like the window */
-.mini-badge{position:absolute;right:14px;bottom:calc(34% + 22px);z-index:46;display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:16px;font-weight:500;color:var(--ink-soft);background:var(--card);border:1px solid var(--rule-strong);border-radius:7px;padding:6px 13px;box-shadow:0 10px 26px -14px rgba(40,30,10,.45);transition:opacity .4s var(--ease),border-color .2s var(--ease);cursor:pointer}
-.mini-badge .mb-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}
+.mini-badge{position:absolute;right:14px;bottom:calc(34% + 22px);z-index:46;display:flex;align-items:center;gap:6px;font-family:var(--sans);font-size:13px;font-weight:500;color:var(--ink-soft);background:var(--card);border:1px solid var(--rule-strong);border-radius:6px;padding:3px 9px;box-shadow:0 10px 26px -14px rgba(40,30,10,.45);transition:opacity .4s var(--ease),border-color .2s var(--ease);cursor:pointer}
+.mini-badge .mb-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex:none}
 .mini-badge.nova .mb-dot{background:var(--red)}
 .mini-badge .mb-swap{color:var(--ink-faint);line-height:1;margin-left:2px}
 @keyframes mbpulse{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
@@ -285,7 +285,7 @@ header.sitenav{position:sticky;top:0;z-index:70;background:rgba(246,242,233,.97)
 .idleshade .in-chip{font-family:var(--sans);font-size:16px;font-weight:500;color:var(--ink-soft);background:var(--card);border:1px solid var(--rule-strong);border-radius:7px;padding:9px 16px;box-shadow:0 10px 30px -14px rgba(40,30,10,.4)}
 
 /* dark frosted glass: every scene behind it is light */
-.vctl{position:absolute;left:16px;bottom:16px;z-index:47;appearance:none;margin:0;font:inherit;cursor:pointer;
+.vctl{position:absolute;left:16px;bottom:72px;z-index:47;appearance:none;margin:0;font:inherit;cursor:pointer;
       height:44px;width:44px;padding:0;gap:0;
       display:flex;align-items:center;justify-content:center;border-radius:999px;color:#fff;
       background:rgba(22,20,17,.8);border:1px solid rgba(255,255,255,.14);
@@ -304,13 +304,17 @@ header.sitenav{position:sticky;top:0;z-index:70;background:rgba(246,242,233,.97)
 .vctl.named .vlbl{display:block}
 .vctl.named .g-play{margin-left:0}
 /* a run in progress is worth watching, so the control steps back until asked for */
-.vctl.playing{opacity:.55;bottom:72px}
+.vctl.playing{opacity:.55}
 .stagebox:hover .vctl.playing,.stage-fit:hover .vctl.playing{opacity:1}
 .vctl:hover,.vctl:focus-visible{opacity:1;background:rgba(22,20,17,.92);border-color:rgba(255,255,255,.26);transform:scale(1.04)}
 /* over Slack's dark sidebar corner the same glass inverts */
 .vctl.on-dark{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.44);box-shadow:0 12px 36px -12px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.3)}
 .vctl.on-dark:hover,.vctl.on-dark:focus-visible{background:rgba(255,255,255,.4);border-color:rgba(255,255,255,.66)}
 .vctl.hide{opacity:0;visibility:hidden;pointer-events:none}
+.vctl.named.nudge{animation:nudge 3.6s 2}
+.vctl.named.on-dark.nudge{animation-name:nudge-dark}
+@keyframes nudge-dark{0%,50%{box-shadow:0 12px 36px -12px rgba(0,0,0,.6),0 0 0 0 rgba(187,58,43,.75)}49.9%,100%{box-shadow:0 12px 36px -12px rgba(0,0,0,.6),0 0 0 10px rgba(187,58,43,0)}}
+@keyframes nudge{0%,50%{box-shadow:0 12px 36px -12px rgba(20,16,10,.55),0 0 0 0 rgba(187,58,43,.75)}49.9%,100%{box-shadow:0 12px 36px -12px rgba(20,16,10,.55),0 0 0 10px rgba(187,58,43,0)}}
 @media(hover:none){ .vctl.playing{opacity:1} }
 
 /* actor cursors: Nova (red) in the systems window, Dana (blue) in Slack */
@@ -1872,6 +1876,22 @@ vctl.addEventListener('click', function(){
   if(!running){ track('demo_play',{via:'transport'}); startFrom(0); }
   else { setPaused(!ctl.paused); track('demo_pause',{state: ctl.paused ? 'paused' : 'playing'}); }
 });
+/* Point at the play control soon after it comes into sight, on every load until the visitor uses the player. */
+function heroNudge(widget, target){
+  var timer;
+  var io = new IntersectionObserver(function(es){
+    clearTimeout(timer); target.classList.remove('nudge');
+    if(es[0].isIntersecting) timer = setTimeout(function(){ target.classList.add('nudge'); }, 1200);
+  }, {threshold:.5});
+  function done(){
+    io.disconnect(); clearTimeout(timer); target.classList.remove('nudge');
+  }
+  io.observe(target);
+  widget.addEventListener('pointerdown', done, {once:true});
+  widget.addEventListener('keydown', done, {once:true});
+}
+/* the landing embeds this player, and it carries no nudges */
+if(!reduced && !document.documentElement.classList.contains('embed')) heroNudge(stageFit, vctl);
 /* The docked window is a viewer control too: click it (or its badge) to swap
    which window is in front. The run's scripted swaps still happen at scene
    boundaries; this is a peek in the meantime. */

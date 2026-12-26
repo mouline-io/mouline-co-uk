@@ -217,6 +217,11 @@ small,.caption,figcaption{font-size:14px;color:var(--soft)}
 .running .beacon{animation:blink .5s infinite alternate;filter:drop-shadow(0 0 25px #ff7800)}
 .start{fill:transparent}
 .rig:hover .start{stroke:#ffead0;stroke-width:2px}
+.rig.nudge .start{animation:nudge 9s 3}
+@keyframes nudge{0%,13.4%,26.8%{stroke:var(--heat);stroke-width:3px;stroke-opacity:1}13.3%,26.7%,40.2%,100%{stroke:var(--heat);stroke-width:22px;stroke-opacity:0}}
+.hint{position:absolute;left:58.9%;top:100%;transform:translateX(-50%);font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red);white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
+.rig.nudge~.hint{opacity:1}
+@media(prefers-reduced-motion:reduce){.rig.nudge .start{stroke:var(--heat);stroke-width:3px}}
 @keyframes blink{to{opacity:.58}}
 .readout i{width:8px;height:8px;background:var(--heat);border-radius:50%;display:inline-block}
 .watch:hover{color:var(--red);text-decoration:underline;text-underline-offset:5px}
@@ -533,6 +538,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
      <ellipse class="start" cx="589" cy="689" rx="26" ry="27"/>
     </svg>
    </button>
+   <span class="hint" aria-hidden="true">Press start ↑</span>
    <span class="sr" id="press-note" role="status"></span>
   </div>
  </div>
@@ -1014,6 +1020,21 @@ function cycle(){
  if(reduced.matches)frame(start);else requestAnimationFrame(frame);
 }
 rig.onclick=cycle;
+// Point at the widget's next control soon after it comes into sight, on every load until the visitor uses the widget.
+const heroNudge=(widget,target)=>{
+  let timer;
+  const io=new IntersectionObserver(([e])=>{
+    clearTimeout(timer);target.classList.remove('nudge');
+    if(e.isIntersecting)timer=setTimeout(()=>target.classList.add('nudge'),1200);
+  },{threshold:.5});
+  const done=()=>{
+    io.disconnect();clearTimeout(timer);target.classList.remove('nudge');
+  };
+  io.observe(target);
+  widget.addEventListener('pointerdown',done,{once:true});
+  widget.addEventListener('keydown',done,{once:true});
+};
+heroNudge($('.machine'),rig);
 lights('READY',4);
 // Prototype walkthrough
 const views=[

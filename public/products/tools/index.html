@@ -334,6 +334,17 @@ h2{font-size:clamp(40px,4.28vw,62px);letter-spacing:-.035em;font-weight:800;line
   @keyframes float{50%{transform:translateY(-1.1%)}}
 }
 @media(prefers-reduced-motion:reduce){.bar{animation:none}}
+/* Until a key is pressed, the keys and their unlit lamps glow in turn, dimmer than a selected mode */
+.device.nudge .lamp{animation:attract 9s 3}
+.device.nudge .key{animation:attract-key 9s 3}
+.device.nudge .nova-led,.device.nudge .nova-key{animation-delay:.3s}
+.device.nudge .muse-led,.device.nudge .muse-key{animation-delay:.6s}
+@keyframes attract{0%,6%,13.4%,19.4%,26.8%,32.8%,100%{stroke:transparent}2.5%,15.9%,29.3%{stroke:#ffb48a}}
+@keyframes attract-key{0%,6%,13.4%,19.4%,26.8%,32.8%,100%{box-shadow:none}2.5%,15.9%,29.3%{box-shadow:0 0 0 3px #bb3a2bcc,0 0 20px 8px #ff773b80}}
+.key-hint{position:absolute;left:50%;bottom:100%;margin-bottom:5px;transform:translateX(-50%);font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red);white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
+.device.nudge~.legend .key-hint{opacity:1}
+@media(prefers-reduced-motion:reduce){.device.nudge .lamp{stroke:#ffb48a99}.device.nudge .key{outline:2px solid #bb3a2b99;outline-offset:2px}}
+.console[data-mode]:not([data-mode=""]) .device.nudge *{animation:none}
 .volume path{transition:transform .35s ease}
 .audible .volume path{transform:rotate(112deg)}
 .choices{scroll-margin-top:16px}
@@ -878,6 +889,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
         <button type="button" title="Toggle console clicks" class="zone dial" aria-label="Console clicks" aria-pressed="false"></button>
       </div>
       <div class="legend">
+        <span class="key-hint" aria-hidden="true">Press a console key ↑</span>
         <div class="tool-picker" role="group" aria-label="Choose a tool">
           <button type="button" data-tool="gtm" aria-pressed="true"><b>GTM</b> <small>Outreach</small></button>
           <button type="button" data-tool="asr" aria-pressed="false"><b>ASR</b> <small>Calls</small></button>
@@ -1434,6 +1446,21 @@ function run(value){
  },reduced.matches?0:700);
 }
 ['app','nova','muse'].forEach(m=>$('.'+m+'-key').onclick=()=>run(m));
+// Point at the widget's next control soon after it comes into sight, on every load until the visitor uses the widget.
+const heroNudge=(widget,target)=>{
+  let timer;
+  const io=new IntersectionObserver(([e])=>{
+    clearTimeout(timer);target.classList.remove('nudge');
+    if(e.isIntersecting)timer=setTimeout(()=>target.classList.add('nudge'),1200);
+  },{threshold:.5});
+  const done=()=>{
+    io.disconnect();clearTimeout(timer);target.classList.remove('nudge');
+  };
+  io.observe(target);
+  widget.addEventListener('pointerdown',done,{once:true});
+  widget.addEventListener('keydown',done,{once:true});
+};
+heroNudge(machine,$('.device'));
 
 controls.forEach(btn=>btn.onclick=()=>mode(btn.dataset.run));
 $('#ask').onclick=()=>{mode('nova');$('[data-run=nova]').focus({preventScroll:true});$('#output').scrollIntoView({block:'nearest'})};
@@ -1486,7 +1513,10 @@ function updatePrint(){
   clickSound(240);
   picks.add(id);
   progressByPerson[id]=(step+1)%3;
+  // Keep the button under the pointer: the drafts above and the ticket beside it change height, and Safari has no scroll anchoring.
+  const button=$('#advance'),top=button.getBoundingClientRect().top;
   refresh();
+  scrollBy(0,button.getBoundingClientRect().top-top);
   if(!reduced.matches)$('#ticket').animate([{transform:'translateY(-55%)'},{transform:'none'}],{duration:480,easing:'ease-out'});
  };
 }

@@ -182,6 +182,8 @@ figcaption{text-align:center;margin:-1% auto 0;position:relative}
 .choices button{font:600 13px/1.18 var(--sans);border:none;background:none;padding:12px clamp(9px,1.05vw,17px);border-radius:10px;color:#4b463d;cursor:pointer}
 .choices button:hover{background:#dfd9c9}
 .choices button[aria-pressed=true]{background:#1c1a16;color:#fffdf7;box-shadow:0 2px 4px #211e1626}
+.choices button.nudge{position:relative;animation:nudge 9s 3}
+@keyframes nudge{0%,13.4%,26.8%{box-shadow:0 0 0 0 #bb3a2bb3}13.3%,26.7%,40.2%,100%{box-shadow:0 0 0 12px #bb3a2b00}}
 .readout{display:block;margin:15px auto 0;font-size:14px;color:#514c42;min-height:3.2em;text-wrap:balance;line-height:1.5}
 .readout a{white-space:nowrap;color:#9f3020}
 .block{padding:clamp(72px,8vw,124px) 0}
@@ -283,6 +285,8 @@ figcaption{text-align:center;margin:-1% auto 0;position:relative}
  .people img{grid-row:1/4;align-self:start;aspect-ratio:1;margin:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.choices button.nudge{animation:none}}
+.choices button.nudge:after{content:"Try it";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:9px;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red);white-space:nowrap}
 .view{cursor:pointer}
 .view.detail{border-radius:18px;overflow:hidden}
 .brief{margin:44px 0 0;background:var(--card);color:var(--ink);border-radius:15px;padding:26px;max-width:455px}
@@ -713,6 +717,21 @@ buttons.forEach((button,i)=>button.onclick=()=>{
   if(caption.getBoundingClientRect().bottom>innerHeight)caption.scrollIntoView({block:'nearest'});
 });
 view.onclick=()=>buttons[1-current].click();
+// Point at the widget's next control soon after it comes into sight, on every load until the visitor uses the widget.
+const heroNudge=(widget,target)=>{
+  let timer;
+  const io=new IntersectionObserver(([e])=>{
+    clearTimeout(timer);target.classList.remove('nudge');
+    if(e.isIntersecting)timer=setTimeout(()=>target.classList.add('nudge'),1200);
+  },{threshold:.5});
+  const done=()=>{
+    io.disconnect();clearTimeout(timer);target.classList.remove('nudge');
+  };
+  io.observe(target);
+  widget.addEventListener('pointerdown',done,{once:true});
+  widget.addEventListener('keydown',done,{once:true});
+};
+heroNudge(view.closest('figure'),buttons[1]);
 exhibit(canvas,poses,build).then(fn=>{select=fn;if(current)select(current)}).catch(error=>{ console.warn(error);
   canvas.remove();
 });
