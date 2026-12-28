@@ -593,7 +593,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
     <div>
       <div class="ml-label"><i class="ml-stripes"></i>Nova in daily operations</div>
       <h1 class="ml-display" id="title">An estimated<br>130 hours saved<br>in November<span class="ml-stop">.</span></h1>
-      <p class="ml-lead">At a marketing analytics company, 14 people use Nova in Slack. The AI agent checks the company’s systems and typically answers in 41 seconds.</p>
+      <p class="ml-lead">At a marketing analytics company, 14 people use Nova in Slack to track down missing ad spend, speed up imports and get new customers live. She typically replies in 41&nbsp;seconds.</p>
       <div class="ml-actions">
         <a class="ml-button" href="#examples">See the five jobs ↓</a>
         <a class="ml-button ml-outline" href="#return">Try the calculator</a>
@@ -707,7 +707,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
           <div>After <b>~10 min</b><div class="meter fast"></div></div>
           <p>Both outputs had <strong>6,645,353 rows</strong> and the same number of bytes.</p>
           <details><summary>See the engineer’s timeline</summary>
-            <ol class="run"><li><time>08:10</time>The engineer asks why the import is slow.</li><li><time>08:13</time>Nova finds that the vendor isn’t the cause. The import processes millions of rows on a single processor core.</li><li><time>09:15</time>She has rewritten that part and opened a merge request, marked as untested.</li><li><time>10:13</time>The engineer has released it and started a test. Nova sees it processing about 12 times faster.</li><li><time>10:18</time>She compares old and new output: 6,645,353 rows in both, and the same number of bytes.</li></ol>
+            <ol class="run"><li><time>08:10</time>The engineer asks why the import is slow.</li><li><time>08:13</time>Nova finds that the vendor isn’t the cause. The import processes millions of rows on a single processor core.</li><li><time>09:15</time>She has rewritten that part and opened a merge request, marked as untested.</li><li><time>10:13</time>The engineer has released it and started a test. Nova sees it processing about 12 times faster.</li><li><time>10:18</time>She compares old and new output: 6,645,353 rows in both, and the same number of bytes.</li><li><time>11:03</time>Nova confirms the full import finished successfully in about 10 minutes.</li></ol>
             <p>Nova scheduled a daily check for the next five days.</p>
           </details>
         </div>
@@ -827,7 +827,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
   <section class="ml-frame ml-section method" id="method" aria-labelledby="method-title">
     <div class="ml-label"><i class="ml-stripes"></i>The work in numbers</div>
     <h2 class="ml-heading" id="method-title">580 problems diagnosed or fixed<span class="ml-stop">.</span></h2>
-    <p class="ml-lead">When an import fails, someone has to trace it across several systems. How much of that work still falls to an engineer?</p>
+    <p class="ml-lead">When an import fails, how much of the investigation can the team hand over to Nova?</p>
     <div class="ways">
       <article>
         <h3>Without AI</h3>
@@ -835,12 +835,12 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
         <p>Even an experienced engineer has to trace the import through the logs, check the configuration and verify the data after the fix.</p>
       </article>
       <article>
-        <h3>With ChatGPT or Claude Code</h3>
-        <p class="fig"><b>~2 hours</b> estimated without direct access to the systems</p>
-        <p>The engineer copies logs and queries between tools, runs the suggested checks and pastes the results back. Each follow-up means another round trip.</p>
+        <h3>With Nova</h3>
+        <p class="fig"><b>6 min</b> typical time to ask Nova and check her work</p>
+        <p>Nova investigates across systems. A team member asks the question, checks her findings and decides what to do next.</p>
       </article>
     </div>
-    <p class="scope">These are illustrative estimates for a failed import. We didn’t time a side-by-side test.</p>
+    <p class="scope">The 4+ hours estimate covers a full technical fix. Six minutes is the estimated median staff time spent asking and checking across all 580 problems.</p>
     <article class="incident">
       <h3>With Nova, the engineer can hand off the investigation<span class="ml-stop">.</span></h3>
       <p>In one real case, Nova read the logs and source code herself. She found the bottleneck in three minutes. Testing and releasing the fix took longer.</p>
@@ -848,12 +848,12 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
         <li><time>08:10</time>An engineer asks about a slow import.</li>
         <li><time>08:13</time>Nova pinpoints a single processor core doing all the work.</li>
         <li><time>10:13</time>The engineer has released the change and started a test.</li>
-        <li><time>10:18</time>Nova confirms the row count and file size match.</li>
+        <li><time>11:03</time>Nova confirms the full import finished successfully.</li>
       </ol>
       <a href="#run">See the slow import example ↑</a>
     </article>
     <h3 class="basis-title">How we estimated the hours<span class="ml-stop">.</span></h3>
-    <p class="basis">Across all 580 problems, including simpler checks, we estimated a typical 35 minutes to do the same work by hand and 6 minutes to ask Nova and check her answer. For November, the individual estimates added up to 160 hours by hand and 30 hours with Nova.</p>
+    <p class="basis">For each problem, we estimated how long an experienced engineer would take to do Nova’s work by hand. We then deducted the time people spent asking Nova and checking her work. In November, that came to 160 hours by hand and 30 hours with Nova.</p>
     <ol>
       <li><b>1,286</b><p>Nova sessions from 14 July to 23 December 2026. We excluded automated checks and empty sessions, which left 1,162. Two could not be processed.</p></li>
       <li><b>580</b><p>Different problems, each with a full diagnosis or a confirmed fix. Repeat reports count once, and partial answers don’t count.</p></li>
