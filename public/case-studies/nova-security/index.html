@@ -278,6 +278,7 @@ h3{font-size:clamp(23px,2vw,32px);letter-spacing:-.03em;line-height:1.16;text-wr
 .chapters code{font:500 .88em var(--ml-mono);overflow-wrap:anywhere}
 .chapters p code,.decisions code{background:var(--ml-inset);padding:2px 5px}
 .note{background:var(--ml-inset);border-left:4px solid var(--ml-heat);margin:26px 0;padding:20px 24px}
+#work .note{text-wrap:balance}
 .ownership{display:grid;grid-template-columns:25% 1fr;font-size:16px;margin:18px 0 0}
 .ownership dt,.ownership dd{margin:0;border-top:1px solid var(--ml-edge);padding:15px 12px 15px 0}
 .ownership dt,.findings dt{font-weight:700}
@@ -795,10 +796,10 @@ gcloud iam service-accounts create shadow-broker</code></pre>
 
       <section id="work">
         <h2 class="ml-heading">The 06:00 health check<span class="ml-stop">.</span></h2>
-        <p>On the night of 9 November, we deployed a large update. Nova scheduled a check for the following morning. At 06:00 UTC she posted the results in Slack.</p>
-        <p>All 14 Airflow instances were healthy. Loki and VictoriaMetrics answered, as did every tool behind the broker. One ClickHouse instance was down.</p>
-        <p>It was the same question the team had faced in August, only this time the supplier was us. Had our release caused the outage?</p>
-        <p>Nova compared the timestamps. By 06:00, the instance had been down for about 19 hours. It had already been offline for ten hours when our upgrade began.</p>
+        <p>On the night of 9 November, we shipped a major upgrade. Nova scheduled a health check for the next morning and posted the results in Slack at 06:00 UTC.</p>
+        <p>All 14 Airflow instances were healthy. Loki, VictoriaMetrics and every tool behind Shadow Broker responded.</p>
+        <p>One ClickHouse instance was down. Had our upgrade caused the outage?</p>
+        <p class="note">Nova’s report ruled out our release. The instance had gone offline <strong>about ten hours before we deployed</strong>.</p>
       </section>
 
       <section id="rollout">
