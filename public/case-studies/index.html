@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Case studies · Mouline</title>
-<meta name="description" content="Explore a £40,000 invoice security check, how Campaignswell uses Nova in daily operations and a job closeout prototype for Excel Plumbing.">
+<meta name="description" content="See how Campaignswell uses Nova in daily operations and controls production access. Explore an illustrative invoice check and an Excel Plumbing prototype.">
 <link rel="canonical" href="https://mouline.co.uk/case-studies/">
 <meta property="og:title" content="Case studies · Mouline">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Follow a £40,000 invoice through Nova’s security checks and explore how Campaignswell uses Nova and what we prototyped for Excel Plumbing.">
+<meta property="og:description" content="See how Campaignswell uses Nova in daily operations and controls production access. Explore an illustrative invoice check and an Excel Plumbing prototype.">
 <meta property="og:url" content="https://mouline.co.uk/case-studies/">
-<meta property="og:image" content="https://mouline.co.uk/case-studies/og.png">
+<meta property="og:image" content="https://mouline.co.uk/case-studies/og.png?v=20261229">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mouline case studies. A conveyor, an envelope and a mechanical checklist.">
+<meta property="og:image:alt" content="Mouline case studies. A time clock, Shadow Broker, an envelope and a mechanical checklist.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../logo-mark-128.png">
 <!-- Google tag (gtag.js) -->
@@ -168,9 +168,16 @@ main :focus-visible{outline:3px solid var(--red);outline-offset:5px}
 .feature{display:grid;grid-template-columns:53% 43%;gap:4%;align-items:center;background:#153a34;color:var(--card);padding:clamp(40px,4.5vw,72px) 5.5%;border-radius:22px;text-decoration:none;--red:#ff805e}
 .feature h2{font-size:clamp(40px,4.4vw,66px);margin:20px 0}
 .feature .dek{font-size:clamp(17px,1.37vw,20px);line-height:1.55;color:#e5eeea;max-width:44ch;text-wrap:pretty}
-.feature .read{display:inline-flex;align-items:center;gap:16px;padding:13px 20px;background:var(--card);border-radius:11px;color:var(--ink);font-size:15px;font-weight:600;margin-top:28px}
+.feature .ml-actions{margin-top:28px;gap:12px}
+.feature .ml-button{background:var(--card);color:var(--ink);border-color:var(--card);min-height:50px;padding:12px 18px;font-weight:600}
+.feature .ml-button:hover{background:var(--ml-inset)}
+.feature .ml-outline{background:transparent;color:var(--card);border-color:var(--ml-ash)}
+.feature .ml-outline:hover{background:#ffffff15}
+.feature .ml-button:focus-visible{outline-color:var(--ml-coral)}
+.pair{aspect-ratio:1.14}
+.feature .pair img{position:absolute;width:82%;left:-7%;top:-5%}
+.feature .pair img+img{left:30%;top:34%;width:80%}
 .read span{font-size:20px;line-height:1;transition:transform .2s}
-.feature:hover .read span{transform:translateX(4px)}
 .art{position:relative;isolation:isolate}
 .art:before{content:'';position:absolute;inset:-8% -5%;z-index:-1;background:radial-gradient(#8c80657d .9px,transparent 1.2px) center/17px 17px;mask-image:radial-gradient(ellipse,#000 32%,transparent 72%)}
 .feature .art:before{background-image:radial-gradient(#f6f2e968 .9px,transparent 1.2px)}
@@ -186,8 +193,7 @@ main :focus-visible{outline:3px solid var(--red);outline-offset:5px}
 .question{font-size:clamp(20px,1.65vw,24px);margin:18px 0 9px;line-height:1.28;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
 .projects .dek{max-width:53ch;color:var(--ink-soft);text-wrap:pretty}
 .projects img{height:100%;object-fit:contain}
-#campaignswell{position:relative}
-#campaignswell img{transform:scale(1.1)}
+.projects article{position:relative}
 @media(min-width:761px){
  .projects article{display:grid;grid-template-rows:subgrid;grid-row:span 6}
  .projects .read{align-self:start}
@@ -224,7 +230,11 @@ main :focus-visible{outline:3px solid var(--red);outline-offset:5px}
  .feature{display:flex;flex-direction:column;gap:24px;align-items:start;padding:30px 7% 24px;border-radius:16px}
  .feature .art{width:min(86%,310px);align-self:center}
  .feature h2{font-size:clamp(34px,9vw,48px);margin:16px 0}
- .feature .read{margin-top:20px;padding:12px 16px}
+ .feature .ml-actions{margin-top:20px;gap:8px}
+ .feature .ml-button{padding:10px 12px;font-size:14px}
+ .feature .pair{width:min(76%,280px)}
+ .feature .pair img{left:-12%}
+ .feature .pair img+img{left:25%}
  .projects{grid-template-columns:1fr;row-gap:50px;padding:48px 0}
  .projects .art{width:min(78%,300px);margin:22px auto}
  .end .frame{align-items:start;flex-direction:column}
@@ -357,23 +367,29 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
       <p class="eyebrow">Our work</p>
       <h1>Case studies<span>.</span></h1>
     </div>
-    <a class="feature" href="ai-agent-security/" aria-labelledby="feature-title feature-link">
+    <section class="feature" id="campaignswell" aria-labelledby="campaignswell-title">
       <div>
-        <p class="eyebrow">01 / AI agent security · Illustrative example</p>
-        <h2 id="feature-title">The £40,000 email<span>.</span></h2>
-        <p class="dek">A supplier asks Finance to send a payment to a new account. If Nova believes the email, can she change the bank details or send the money?</p>
-        <span class="read" id="feature-link">Read the study <span aria-hidden="true">→</span></span>
-      </div>
-      <div class="art"><img src="ai-agent-security/email.webp" alt="" width="1536" height="1024" fetchpriority="high"></div>
-    </a>
-    <div class="projects">
-      <article id="campaignswell" aria-labelledby="campaignswell-title">
-        <p class="eyebrow">02 / Data operations · Case study</p>
-        <div class="art"><img src="nova-operations/time-clock.webp" width="1600" height="1280" loading="lazy" alt=""></div>
+        <p class="eyebrow">01 / Case study in two parts</p>
         <h2 id="campaignswell-title">Campaignswell<span>.</span></h2>
-        <p class="question">How much time did Nova save in November?</p>
-        <p class="dek">We estimate that Nova saved the team 130 hours. Follow five jobs, from onboarding a new customer to finding a slow import, and try the calculation with your own numbers.</p>
-        <a class="read" href="nova-operations/" aria-labelledby="campaignswell-title ops-read" id="ops-read">Read the study <span aria-hidden="true">→</span></a>
+        <p class="dek">Nova helped the team onboard customers and investigate failed imports, saving an estimated 130 hours in November. How did she check production logs while the team kept control of the credentials?</p>
+        <div class="ml-actions">
+          <a class="ml-button" href="nova-operations/" id="ops-read">Operations <span aria-hidden="true">→</span></a>
+          <a class="ml-button ml-outline" href="nova-security/">Security <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="art pair">
+        <img src="nova-operations/time-clock.webp" alt="" width="1600" height="1280" fetchpriority="high">
+        <img src="nova-security/broker.webp" alt="" width="1600" height="1280" fetchpriority="high">
+      </div>
+    </section>
+    <div class="projects">
+      <article id="email" aria-labelledby="email-title">
+        <p class="eyebrow">02 / AI agent security · Illustrative example</p>
+        <div class="art"><img src="ai-agent-security/email.webp" alt="" width="1536" height="1024" loading="lazy"></div>
+        <h2 id="email-title">The £40,000 email<span>.</span></h2>
+        <p class="question">Can an email redirect a payment?</p>
+        <p class="dek">A supplier asks Finance to send a payment to a new account. If Nova believes the email, can she change the bank details or send the money?</p>
+        <a class="read" href="ai-agent-security/" aria-labelledby="email-title feature-link" id="feature-link">Read the example <span aria-hidden="true">→</span></a>
       </article>
       <article id="excel-plumbing" aria-labelledby="plumbing-title">
         <p class="eyebrow">03 / Field operations · Prototype</p>

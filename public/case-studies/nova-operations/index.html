@@ -128,6 +128,15 @@
 </style>
 <!-- /Mouline design -->
 <style>
+.study-parts{display:flex;align-items:center;gap:clamp(16px,2vw,30px);border-bottom:1px solid var(--ml-edge);font-size:14px;font-weight:600}
+.study-parts a{min-height:52px;display:flex;align-items:center;text-decoration:none;color:var(--ml-soft);gap:8px}
+.study-parts a:first-child{margin-right:auto}
+.study-parts a[aria-current]{color:var(--ml-ink);border-bottom:2px solid var(--ml-heat);margin-bottom:-2px}
+.study-parts a:hover,.study-parts a[aria-current] span{color:var(--ml-brick)}
+.study-parts span{font:500 12px var(--ml-mono)}
+@media(max-width:550px){.study-parts{font-size:13px;gap:14px}.study-parts a{gap:5px}.study-parts span{display:none}}
+@media(max-width:365px){.study-parts{font-size:12px;gap:9px}}
+@media print{.study-parts{display:none}}
 html{scroll-padding-top:92px}
 [hidden]{display:none!important}
 .cap,.jobs,.choices,.dial figcaption{display:flex;align-items:center}
@@ -589,6 +598,11 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
   </script>
 </header>
 <main>
+  <nav class="ml-frame study-parts" aria-label="Case study parts">
+    <a href="../">← Case studies</a>
+    <a href="../nova-operations/" aria-current="page"><span>01</span> Operations</a>
+    <a href="../nova-security/"><span>02</span> Security</a>
+  </nav>
   <section class="ml-frame hero" aria-labelledby="title">
     <div>
       <div class="ml-label"><i class="ml-stripes"></i>Nova in daily operations</div>
@@ -814,7 +828,8 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
         <h2 class="ml-heading">Who has the keys<span class="ml-stop">?</span></h2>
         <p>We take security seriously. Nova runs in the customer’s cloud account. A <a href="../../products/platform/#broker">separate broker</a> holds the passwords, checks each request against the customer’s rules and gives Nova only the result.</p>
         <p>Nova submits code changes for review. In these examples, no production changes went live without human approval.</p>
-        <p><a class="security-link" href="../ai-agent-security/">Read the security case study →</a></p>
+        <p><a class="security-link" href="../nova-security/">Part 2 · How this team controls access →</a></p>
+        <p>For an example from Finance, see <a href="../ai-agent-security/">The £40,000 email</a>.</p>
       </div>
       <img src="broker.webp" alt="A key stays locked inside the broker while a checked slip comes out." width="1536" height="1024" loading="lazy">
     </div>
