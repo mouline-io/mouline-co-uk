@@ -492,6 +492,11 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
   <p class="k">The team</p><h2>Who you’ll work with<span>.</span></h2>
   <div class="people">
     <article>
+      <img src="../img/founder-artsiom.jpg" alt="Artsiom Mezin" loading="lazy">
+      <h3>Artsiom Mezin</h3><p>Co-founder</p>
+      <a href="https://www.linkedin.com/in/artsiommezin/" target="_blank" rel="noopener" aria-label="LinkedIn profile for Artsiom Mezin">LinkedIn ↗</a>
+    </article>
+    <article>
       <img src="../img/founder-nikita.jpg" alt="Nikita Beletskii" loading="lazy">
       <h3>Nikita Beletskii</h3><p>Co-founder</p>
       <a href="https://www.linkedin.com/in/nikita-beletskii/" target="_blank" rel="noopener" aria-label="LinkedIn profile for Nikita Beletskii">LinkedIn ↗</a>
@@ -502,6 +507,13 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
       <a href="https://www.linkedin.com/in/katherinaringel/" target="_blank" rel="noopener" aria-label="LinkedIn profile for Katherina Ringel">LinkedIn ↗</a>
     </article>
   </div>
+  <script>
+    // Give both co-founders an equal chance of appearing first on each load.
+    if (Math.random() < 0.5) {
+      const people = document.querySelector('.people');
+      people.prepend(people.children[1]);
+    }
+  </script>
   <a class="more" href="../team.html">Get to know us →</a>
 </section>
 <section class="end"><div class="frame"><h2>What would you like to take off your team’s plate<span>?</span></h2><div class="ctas"><a class="btn" href="https://calendar.app.google/oUFUi6YCjYuzDyt58">Book a call ↗</a><a class="btn alt" href="../products/">Our products →</a></div></div></section>
@@ -756,7 +768,7 @@ exhibit(canvas,poses,build).then(fn=>{select=fn;if(current)select(current)}).cat
   on('a[href*="demo-invoice-exceptions"],a[href="#invoice-demo"]', 'demo_link_click');
   on('a[href*="products/platform/"]', 'platform_link_click', function(el){ return { location: el.dataset.loc || 'platform_section' }; });
   on('a[href*="linkedin.com/in/"]', 'linkedin_click', function(el){
-    return { person: /nikita/i.test(el.href) ? 'nikita' : 'other' };
+    return { person: /nikita/i.test(el.href) ? 'nikita' : (/artsiom/i.test(el.href) ? 'artsiom' : 'other') };
   });
 })();
 </script>
