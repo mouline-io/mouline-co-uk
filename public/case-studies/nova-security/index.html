@@ -14,9 +14,9 @@
 <link rel="canonical" href="https://mouline.co.uk/case-studies/nova-security/">
 <meta property="og:url" content="https://mouline.co.uk/case-studies/nova-security/">
 <meta name="twitter:card" content="summary_large_image">
-<title>How Nova accesses production systems | Technical case study</title>
-<meta name="description" content="Inside a Nova deployment on Google Cloud. Follow the Slack and model traffic, inspect broker permissions and read the findings from a customer’s security review.">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Mouline"><meta property="og:title" content="How Nova accesses production systems | Technical case study"><meta property="og:description" content="Inside a Nova deployment on Google Cloud. Follow the Slack and model traffic, inspect broker permissions and read the findings from a customer’s security review."><meta property="og:image" content="https://mouline.co.uk/case-studies/nova-security/og.png">
+<title>Nova implementation and security | Mouline case study</title>
+<meta name="description" content="How a marketing analytics team deployed Nova in its own cloud, kept control of production keys and recovered a failed import of 6.47 million events.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Mouline"><meta property="og:title" content="Nova implementation and security | Mouline case study"><meta property="og:description" content="How a marketing analytics team deployed Nova in its own cloud, kept control of production keys and recovered a failed import of 6.47 million events."><meta property="og:image" content="https://mouline.co.uk/case-studies/nova-security/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A key stays inside Shadow Broker as it returns the result of a log check.">
@@ -159,9 +159,78 @@ h3{font-size:clamp(23px,2vw,32px);letter-spacing:-.03em;line-height:1.16;text-wr
 .band{padding-block:var(--ml-section)}
 #deployment{container:deployment / inline-size;scroll-margin-top:calc(16px - var(--ml-section));border-top:1px solid var(--ml-edge);padding-bottom:clamp(42px,5vw,70px)}
 #deployment .ml-heading{margin-block:14px 16px}
+/* Case narrative and illustrative Slack exchange */
+.alert-story{display:grid;grid-template-columns:44% 51%;gap:5%;align-items:start}
+.alert-story .ml-lead+.ml-lead{margin-top:16px}
+.alert-story h3{font-size:clamp(22px,2cqi,28px);line-height:1.25;margin:26px 0 10px}
+.alert-story h3+p{font-size:clamp(16px,1.57cqi,19px);line-height:1.55;color:var(--ml-soft)}
+.hero .ml-lead strong{color:var(--ml-ink);white-space:nowrap}
+.slack-example{--pad:clamp(16px,2cqi,26px);--face:36px;background:white;border:1px solid var(--ml-edge);border-radius:var(--ml-panel-radius);overflow:hidden;color:#1d1c1d;font:400 16px/1.4 Lato,Arial,sans-serif;break-inside:avoid}
+.slack-example figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid #ddd;padding:13px var(--pad);font-weight:900;font-size:18px}
+.slack-example figcaption span{font:600 12px/1.45 var(--ml-sans);color:var(--ml-teal);background:var(--ml-mint);padding:3px 8px;border-radius:5px}
+.slack-example ol{list-style:none;margin:0;padding:18px var(--pad) 22px}
+.slack-example li{display:grid;grid-template-columns:var(--face) 1fr;gap:0 10px}
+.slack-example li+li{margin-top:16px}
+.slack-example .face{width:var(--face);height:var(--face);border-radius:8px;margin-top:2px}
+.slack-example strong{display:block;font-weight:900}
+.slack-example small{vertical-align:2px;background:#f0f0f0;color:#515051;font-size:10px;font-weight:700;padding:2px 4px;border-radius:3px;margin-left:4px}
+.slack-example .mention{color:#0064a3;background:#e5f4ff;border-radius:3px;padding:1px 3px}
+.slack-example .divider{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:13px;color:#616061;margin-bottom:12px}
+.slack-example .divider:after{content:"";height:1px;background:#ddd;flex:1}
+.release{display:grid;grid-template-columns:44% 51%;gap:5%;align-items:center;margin-top:clamp(30px,4cqi,52px)}
+.release h3{margin-bottom:14px}
+.release p,.verification,.flow-intro p{font-size:clamp(16px,1.58cqi,19px);line-height:1.55;color:var(--ml-soft)}
+.release p+p{margin-top:14px}
+.run-record{background:var(--ml-pine);color:var(--ml-paper);border-radius:var(--ml-panel-radius);overflow:hidden;break-inside:avoid;container:record / inline-size}
+.run-record figcaption,.readings>div,.run-summary dl>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.run-record figcaption{padding:14px 4%;font-size:15px;border-bottom:1px solid #ffffff35;font-weight:600}
+.run-done{display:flex;align-items:center;gap:7px;color:var(--ml-mint);font:500 12px var(--ml-mono)}
+.run-done:before{content:"";width:8px;height:8px;background:#8ce7bf;border-radius:50%}
+.run-body{display:grid;grid-template-columns:42% 51%;gap:7%;padding:4%;align-items:center}
+.run-summary{font-size:15px}
+.run-summary strong{display:block;font-size:clamp(30px,7.2cqi,44px);line-height:1.12;letter-spacing:-.05em;font-weight:700}
+.run-summary dl{font-size:13px;margin:18px 0 0}
+.run-summary dl>div{border-top:1px solid #ffffff40;padding:6px 0}
+.run-summary dd{font-weight:600;margin:0}
+.readings{font:400 12px/1.6 var(--ml-mono)}
+.readings>div{color:var(--ml-mint);margin-bottom:6px}
+.readings ol{margin:0;padding:0;list-style:none}
+.readings li{display:grid;grid-template-columns:auto 1fr 5ch;align-items:center;gap:10px;padding:2px 0;text-align:right}
+.readings i{display:block;background:#ffffff18;height:9px}
+.readings i:before{content:"";display:block;width:var(--read);min-width:2px;height:100%;background:#a4dac5}
+.readings li:last-child i:before{background:#ffab76}
+@container record (max-width:495px){
+ .run-body{display:block;padding:18px 6%}
+ .run-summary strong{font-size:38px}
+ .run-summary dl{margin-top:10px}
+ .readings{margin-top:16px}
+ .run-record figcaption{font-size:13px;flex-wrap:wrap;padding-inline:6%}
+}
+.verification{margin:24px 0 0;max-width:78ch}
+.flow-intro{margin-top:clamp(40px,6cqi,78px);border-top:1px solid var(--ml-edge);padding-top:clamp(20px,3cqi,42px)}
+.flow-intro p{max-width:76ch}
+.incident-clock{border-left:3px solid var(--ml-heat);padding-left:14px;font-size:16px;line-height:1.5;max-width:46ch;margin-top:20px}
+.incident-clock span{display:block;color:var(--ml-teal);text-transform:uppercase;font:500 13px/1.5 var(--ml-mono);letter-spacing:.06em;margin-bottom:4px}
+.slack-example figcaption em{font-size:14px;font-weight:500;color:#616061;font-style:normal;margin-left:5px}
+.slack-example time{color:#616061;font-size:12px;font-weight:400;margin-left:5px}
+.slack-example .slack-quote{border-left:4px solid #ddd;display:block;padding-left:11px;margin:7px 0 1px}
+.mr-preview b{display:flex;align-items:center;gap:6px}
+.mr-preview svg{width:18px;height:18px}
+.mr-preview a{display:block;font-weight:700;color:#1264a3;text-decoration:none}
+.mr-preview a:hover{text-decoration:underline}
+.slack-example .mr-preview small{display:block;font-weight:400;font-size:13px;color:#616061;margin:2px 0 0;padding:0;background:none}
+@media(max-width:620px){
+ .study-parts{gap:14px}
+ .study-parts a:last-child{max-width:15ch;text-align:right;line-height:1.25}
+ .study-parts span{display:none}
+ .incident-clock{font-size:15px}
+}
+@media(max-width:380px){
+ .study-parts{gap:8px;font-size:12px}
+ .study-parts a:first-child{white-space:nowrap}
+ .slack-example figcaption em{display:none}
+}
 .explorer{margin-top:18px}
-#deployment .ml-lead{max-width:76ch}
-#deployment .ml-lead+.ml-lead{margin-top:14px}
 .switch{display:flex;gap:10px;flex-wrap:wrap;position:sticky;top:75px;z-index:3;padding:6px 0;background:var(--ml-paper)}
 @media(max-width:900px){.switch{top:65px}}
 .switch .ml-button.ml-outline[aria-pressed=true]{color:var(--ml-paper);background:var(--ml-pine);border-color:var(--ml-pine)}
@@ -193,7 +262,7 @@ h3{font-size:clamp(23px,2vw,32px);letter-spacing:-.03em;line-height:1.16;text-wr
 .zone{width:20%;top:10%;color:var(--ml-soft)}
 .slack-zone,.claude-zone{left:0}
 .claude-zone{top:55%}
-.systems-zone{right:0}
+.systems-zone{right:0;top:6%}
 .node,.pin{left:calc(var(--x) / 1200 * 100%);top:calc(var(--y) / 420 * 100%);transform:translate(-50%,-50%)}
 .node{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.34em;
  width:calc(var(--w,166) / 1200 * 100%);height:calc(var(--h,108) / 420 * 100%);
@@ -236,22 +305,24 @@ h3{font-size:clamp(23px,2vw,32px);letter-spacing:-.03em;line-height:1.16;text-wr
  .switch:not([hidden])+.atlas .trace[hidden]{display:block!important}
  .trace h3{margin-bottom:8px}
  .trace p{font-size:15px}
- .atlas,.switch,#deployment>.ml-lead,#deployment>.ml-label,#deployment>.ml-heading{max-width:560px;margin-inline:auto}
- .plan{height:660px;font-size:16px}
+ .atlas,.switch,.alert-story,.release,.verification,.flow-intro{max-width:560px;margin-inline:auto}
+ .alert-story,.release{display:block}
+ .slack-example,.run-record{margin-top:24px}
+ .plan{height:690px;font-size:16px}
  .wires.desktop,.zone,.pin{display:none}
  .wires.phone{display:block}
- .enclosure{inset:13.55% 3% 41%}
- .cloud-title{font-size:11px;padding:11px 3% 0;align-items:center;height:39px}
+ .enclosure{inset:11.8% 3% 37%}
+ .cloud-title{font-size:11px;padding:7px 3% 0;align-items:center;height:36px}
  .cloud-title i{display:none}
  .cloud-title b,.cloud-title span{width:42%;letter-spacing:0;text-transform:none;text-wrap:balance}
- .node{left:calc(var(--mx) / 360 * 100%);top:calc(var(--my) / 660 * 100%);
-   width:calc(var(--mw,140) / 360 * 100%);height:var(--mh,66px);gap:4px}
+ .node{left:calc(var(--mx) / 360 * 100%);top:calc(var(--my) / 760 * 100%);
+   width:calc(var(--mw,140) / 360 * 100%);height:calc(var(--mh,66px) * 600 / 660);gap:3px}
  .node svg{display:none}
  .node small{font-size:12px}
  .node.holds strong{font-size:15px}
  .node.gateway{width:64%}
  .node.claude svg{display:block}
- .node.claude{height:110px;top:calc(470 / 660 * 100%)}
+ .node.claude{height:70px;top:calc(553 / 760 * 100%)}
  .node.claude small{max-width:15ch}
 }
 @container deployment (max-width:334px){
@@ -259,7 +330,65 @@ h3{font-size:clamp(23px,2vw,32px);letter-spacing:-.03em;line-height:1.16;text-wr
  .node small{font-size:11px}
  .cloud-title{font-size:10.5px}
 }
-.map-note{color:var(--ml-soft);max-width:95ch;font-size:14px;line-height:1.5;margin:16px 0 0}
+.node.read svg{display:none}
+.node.ticket{font-size:.96em}
+@container deployment (min-width:881px){
+ .node.write{height:16%}
+ .node.read{height:14%}
+ .node.ticket{height:14%}
+}
+.node.kms,.node.access:not(.unused){background:var(--ml-mint);border-color:var(--ml-teal)}
+.node.kms{box-shadow:0 3px 0 #081e18}
+.plan .vault path{stroke-dasharray:4 5}
+.plan[data-case=ticket] .node.ticket{background:var(--ml-blush);border-color:var(--ml-brick);box-shadow:none;color:var(--ml-brick)}
+.wires g.ticket.unused{display:none}
+.wires g.ticket path{stroke-dasharray:5 4;stroke:var(--wire)}
+.denial{display:none;position:absolute;place-items:center;left:80.9%;top:42.62%;transform:translate(-50%,-50%);width:23px;height:23px;border-radius:50%;background:var(--ml-brick);color:white;font:600 19px/1 var(--ml-sans)}
+.plan[data-case=ticket] .denial{display:grid}
+.operators{display:grid;grid-template-columns:2fr 3fr;border-top:1px solid var(--ml-edge);font-size:15px;line-height:1.5}
+.operators div{padding:20px clamp(16px,2.5cqi,32px)}
+.operators div+div{border-left:1px solid var(--ml-edge);background:var(--ml-mint)}
+.operators strong{display:block;letter-spacing:-.015em;font-size:17px;margin-bottom:4px}
+@container deployment (max-width:880px){
+ .node.ticket{font-size:inherit}
+ .node.kms strong{font-size:13px}
+ .node.kms small{font-size:11px}
+ .plan[data-case=ticket] .wires.phone .write{display:none}
+ .denial{left:50%;top:83.82%;width:19px;height:19px}
+ .operators{grid-template-columns:1fr;font-size:14px}
+ .operators div{padding:14px 5%}
+ .operators div+div{border:0;border-top:1px solid var(--ml-edge)}
+ .operators strong{font-size:16px}
+}
+.map-note{padding:13px 3%;font-size:14px;color:var(--ml-soft);line-height:1.5;background:var(--ml-inset);border-top:1px solid var(--ml-edge)}
+.map-note span{font-weight:650;color:var(--ml-pine)}
+.plan button.node{padding:0;appearance:none;scroll-margin-top:115px}
+.plan button.node:disabled{opacity:1;cursor:default}
+.plan button.node:enabled::after{
+ content:'+';position:absolute;display:grid;place-items:center;top:5px;right:5px;width:21px;height:21px;
+ border-radius:50%;background:var(--ml-pine);color:var(--ml-card);font:500 16px/1 var(--ml-mono)}
+.plan .node.agent:enabled::after{background:var(--ml-paper);color:var(--ml-brick)}
+.plan button.node:enabled:hover,.plan button.node[aria-expanded=true]{box-shadow:0 0 0 3px var(--ml-coral)}
+.plan button.node[aria-expanded=true]::after{content:'−';background:var(--ml-ink);color:var(--ml-card)}
+.plan button.node:focus-visible{z-index:1;outline:3px solid var(--ml-card);outline-offset:5px}
+.component-cards{position:relative;scroll-margin-bottom:16px}
+.component-info{display:grid;grid-template-columns:26% 1fr;gap:4%;padding:26px 64px 26px 3%;border-top:1px solid var(--ml-edge);font-size:16px}
+.component-info h4{font-size:clamp(22px,2vw,29px);letter-spacing:-.035em;line-height:1.2;margin:6px 0 0}
+.component-info .ml-label{color:var(--ml-teal)}
+.component-info .limit{margin-top:10px;border-left:3px solid var(--ml-heat);padding-left:14px}
+.close-info{display:grid;place-items:center;position:absolute;top:12px;right:10px;width:44px;height:44px;font-size:25px;background:transparent;border:1px solid var(--ml-edge);border-radius:var(--ml-radius)}
+.close-info:hover{background:var(--ml-inset)}
+@container deployment (max-width:880px){
+ .map-note{padding:14px 5%}
+ .plan button.node:enabled::after{width:18px;height:18px;font-size:14px;right:2px;top:-8px;border:1px solid var(--ml-card)}
+ .component-info{display:block;padding:18px 5%;font-size:15px}
+ .component-info h4{margin-bottom:16px}
+ .component-info div:first-child{padding-right:48px}
+}
+@media print{
+ .component-info[hidden]{display:block!important}
+ .close-info,.plan button.node::after,.map-note span{display:none!important}
+}
 .manual{display:grid;grid-template-columns:23% minmax(0,1fr);gap:6%;align-items:start;padding-bottom:var(--ml-section)}
 .contents{position:sticky;top:100px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;font-size:14px}
 .contents div{margin-block:6px 20px}
@@ -310,6 +439,45 @@ h3{font-size:clamp(23px,2vw,32px);letter-spacing:-.03em;line-height:1.16;text-wr
 .findings{margin:26px 0 0}
 .findings dt{font-size:20px;letter-spacing:-.02em;line-height:1.3;border-top:1px solid var(--ml-edge);padding-top:21px}
 .findings dd{margin:10px 0 24px}
+.findings dt{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.findings .ml-status,.incident .ml-status{white-space:normal;letter-spacing:normal}
+.incident{scroll-margin-top:16px;margin-top:24px}
+.incident time{color:var(--ml-teal)}
+.incident h3{margin:10px 0 22px}
+.incident dl{display:grid;grid-template-columns:minmax(150px,23%) 1fr;margin:0;font-size:16px}
+.incident :is(dt,dd){border-top:1px solid var(--ml-rule);padding:14px 12px;margin:0}
+.incident dt{font-weight:600;color:var(--ml-soft);font-size:15px}
+.incident .fix,.incident .fix+dd{background:var(--ml-inset);color:var(--ml-ink);font-weight:650;border-color:transparent}
+.incident .fix{border-left:4px solid var(--ml-heat);padding-left:8px}
+.incident dt:last-of-type,.incident dd:last-of-type{padding-bottom:0;border:0}
+@media(max-width:680px){
+ .incident dl{grid-template-columns:1fr}
+ .incident dt{padding:12px 10px 3px}
+ .incident dd{border:0;padding:0 10px 14px}
+ .incident .fix+dd{border-left:4px solid var(--ml-heat);padding-left:8px}
+ .incident .fix{padding-left:8px}
+ .incident dd:last-of-type{padding-top:4px}
+}
+@media print{.incident{break-inside:avoid}}
+.console{margin:26px 0 30px;border-radius:var(--ml-panel-radius);border:1px solid var(--ml-edge);overflow:hidden;background:var(--ml-card);break-inside:avoid}
+.console a{display:block;position:relative;cursor:zoom-in}
+.console a:focus-visible{outline-offset:-4px}
+.console img{display:block;max-width:100%;height:auto}
+.console a span{position:absolute;bottom:12px;right:12px;color:var(--ml-ink);background:var(--ml-paper);font-size:13px;font-weight:600;border-radius:6px;padding:6px 10px}
+.console figcaption{padding:16px 20px;font-size:15px;line-height:1.5;color:var(--ml-soft)}
+.console b{display:block;color:var(--ml-ink);margin-bottom:5px}
+@media(max-width:600px){
+ .console a span{position:static;display:block;border-radius:0;padding:8px 16px;color:var(--ml-brick)}
+ .console figcaption{font-size:14px;padding:12px 16px}
+}
+.viewer{width:min(96vw,1320px);max-width:none;max-height:94dvh;margin:auto;padding:0;border:1px solid var(--ml-edge);border-radius:var(--ml-panel-radius);background:var(--ml-paper);color:var(--ml-ink)}
+.viewer::backdrop{background:#141813cc}
+.viewer form{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 10px 6px 18px;font-size:15px;line-height:1.35}
+.viewer button{background:var(--ml-card);border:1px solid var(--ml-edge);border-radius:9px;width:44px;height:44px;flex:none;font-size:24px}
+.viewer div{max-height:calc(94dvh - 92px);overflow:auto;overscroll-behavior:contain}
+.viewer div:focus-visible{outline-offset:-4px}
+.viewer img{display:block;min-width:960px;width:100%;height:auto}
+html:has(.viewer[open]){overflow:hidden}
 .handover{margin-top:22px;padding-left:21px}
 .handover li::marker{color:var(--ml-brick)}
 @media(max-width:1100px){
@@ -364,9 +532,12 @@ h3{font-size:clamp(23px,2vw,32px);letter-spacing:-.03em;line-height:1.16;text-wr
 }
 @media(max-width:520px){
  .hero .ml-button{padding:10px;font-size:13px}
- .switch{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+ .switch{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
  .switch .ml-button{padding:7px 4px;font-size:13px;text-wrap:balance}
- .hero .ml-lead{font-size:17px}
+ .hero .ml-lead,.alert-story .ml-lead{font-size:17px}
+ .slack-example{--pad:13px;--face:30px;font-size:15px}
+ .slack-example figcaption{font-size:16px}
+ .slack-example li{column-gap:8px}
  .ml-heading{font-size:clamp(32px,8.6vw,42px)}
 }
 @media print{
@@ -507,15 +678,19 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
   <nav class="ml-frame study-parts" aria-label="Case study parts">
     <a href="../">← Case studies</a>
     <a href="../nova-operations/"><span>01</span> Operations</a>
-    <a href="../nova-security/" aria-current="page"><span>02</span> Security</a>
+    <a href="../nova-security/" aria-current="page"><span>02</span> Implementation and security</a>
   </nav>
   <section class="ml-frame hero" aria-labelledby="title">
     <div>
-      <div class="ml-label"><i class="ml-stripes"></i>Technical case study · 2026</div>
-      <h1 class="ml-display" id="title">Nova reads the logs. The team keeps the keys<span class="ml-stop">.</span></h1>
-      <p class="ml-lead">On 15 August, a marketing analytics team’s Slack channel filled with alerts. Several Airbyte imports had failed at once. Was the fault in their pipelines or at a supplier?</p>
+      <div class="ml-label"><i class="ml-stripes"></i>Technical case study · Part 2</div>
+      <h1 class="ml-display" id="title">From zero records to 6.47&nbsp;million events<span class="ml-stop">.</span></h1>
+      <p class="ml-lead">Two attempts to import a month of client data failed. Nova found the fault and wrote the fix. An engineer released it without giving Nova the production keys.</p>
+      <div class="incident-clock">
+        <span>23–24 November 2026</span>
+        <strong>Just over 3 hours</strong> from the first question at 08:54 to a successful import at 11:57 UTC on 24 November.
+      </div>
       <div class="ml-actions">
-        <a class="ml-button" href="#deployment">Follow the alert ↓</a>
+        <a class="ml-button" href="#deployment">Follow the fix ↓</a>
         <a class="ml-button ml-outline" href="#threats">Threat model</a>
       </div>
     </div>
@@ -527,34 +702,123 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
   </section>
 
   <section class="ml-frame band" id="deployment" aria-labelledby="setup">
-    <div class="ml-label"><i class="ml-stripes"></i>15 August 2026</div>
-    <h2 class="ml-heading" id="setup">The logs pointed to Adjust<span class="ml-stop">.</span></h2>
-    <p class="ml-lead">Nova read the replication logs and reported a likely outage at Adjust, the service that links app installs to ads. The next day, she confirmed the imports had recovered and saved the steps as a runbook.</p>
-    <p class="ml-lead">If Nova accidentally pasted the log service’s token into Slack, anyone who saw it could reuse it to read other logs. So the team kept the token in a separate service called Shadow Broker. It checked Nova’s query and returned only the matching entries.</p>
-    <div class="explorer">
+    <div class="alert-story">
+      <div>
+        <div class="ml-label"><i class="ml-stripes"></i>23 November · Two failed runs</div>
+        <h2 class="ml-heading" id="setup">The connector lasted 11 minutes<span class="ml-stop">.</span></h2>
+        <p class="ml-lead">The company helps marketers see which ads bring in paying customers. Its reports combine ad spend, app activity and payments. Without a month of activity, a client can’t tell which campaigns paid off.</p>
+        <p class="ml-lead">The team monitors each connection in Slack. On 23 November the same alert arrived twice. A connector had gone three hours without sending a record.</p>
+        <p class="ml-lead">The next morning an engineer tagged Nova. She compared the logs with memory readings and read the code. The connector fetched events faster than it could write them. It hit its 10 GB limit after just 11 minutes. The system waited three hours before reporting the failure.</p>
+        <h3>The usual next step was a ticket</h3>
+        <p>The engineer followed the usual routine and asked Nova to file a ticket. She could only draft it for that project, so he filed it himself. This time he could skip the wait for another engineer. Nova was ready to write the fix.</p>
+      </div>
+      <figure class="slack-example" id="slack-example">
+        <figcaption><b>Thread <em># import-alerts</em></b><span>Illustrative example</span></figcaption>
+        <ol>
+          <li>
+            <svg class="face" aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" fill="#bb3a2b"/><path d="M5 19h6l4-10 6 18 4-8h6" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            <div><strong>Import alerts <small>APP</small></strong><b>Historical import failed</b><br>No records received for three hours.</div>
+          </li>
+          <li>
+            <div class="divider">6 replies · 24 November · UTC</div>
+            <svg class="face" aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" fill="#537890"/><g fill="white"><circle cx="18" cy="13" r="8"/><ellipse cx="18" cy="37" rx="17" ry="14"/></g></svg>
+            <div><strong>Engineer <time>08:54</time></strong><span class="mention">@Nova</span> This failed twice. What’s going on?</div>
+          </li>
+          <li>
+            <img class="face" src="../../img/nova-agent.png" alt="" width="36" height="36">
+            <div><strong>Nova <small>AGENT</small> <time>08:54</time></strong>We ran out of memory. I can cap the queue so downloads pause when we have 10,000 events waiting to be written.</div>
+          </li>
+          <li>
+            <svg class="face" aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" fill="#537890"/><g fill="white"><circle cx="18" cy="13" r="8"/><ellipse cx="18" cy="37" rx="17" ry="14"/></g></svg>
+            <div><strong>Engineer <time>09:29</time></strong>Can you open a ticket for engineering?</div>
+          </li>
+          <li>
+            <img class="face" src="../../img/nova-agent.png" alt="" width="36" height="36">
+            <div><strong>Nova <small>AGENT</small> <time>09:30</time></strong>I can’t write to that project. Here’s a draft you can use.<span class="slack-quote">Limit the import queue to 10,000 events to keep memory below 10 GB.</span></div>
+          </li>
+          <li>
+            <svg class="face" aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" fill="#537890"/><g fill="white"><circle cx="18" cy="13" r="8"/><ellipse cx="18" cy="37" rx="17" ry="14"/></g></svg>
+            <div><strong>Engineer <time>09:35</time></strong>Filed it. Can you put the fix up for review?</div>
+          </li>
+          <li>
+            <img class="face" src="../../img/nova-agent.png" alt="" width="36" height="36">
+            <div><strong>Nova <small>AGENT</small> <time>09:39</time></strong>Ready for review. I haven’t run it yet. Please check memory on the next import.
+              <span class="slack-quote mr-preview">
+                <b><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#e24329" d="M1 14 4.6 2l3.2 8h8.4l3.2-8L23 14 12 22Z"/><path fill="#fc6d26" d="m1 14 6.8-4L12 22Zm22 0-6.8-4L12 22Z"/><path fill="#fca326" d="M1 14 2.5 9 12 22Zm22 0-1.5-5L12 22Z"/></svg> GitLab</b>
+                <a href="#release" aria-label="Cap the event queue for historical imports — follow the release in this study">Cap the event queue for historical imports</a>
+                <small>Merge request · Open · Awaiting review</small>
+              </span></div>
+          </li>
+        </ol>
+      </figure>
+    </div>
+
+    <div class="release" id="release">
+      <div>
+        <h3>From review to rerun<span class="ml-stop">.</span></h3>
+        <p>Nova opened the merge request at 09:39 UTC, less than four minutes after the engineer asked for it. Her change cut the queue limit from one million events to 10,000.</p>
+        <p>The engineer released the new version and restarted the import at 10:04. It finished at 11:57, just over three hours after he tagged Nova at 08:54.</p>
+      </div>
+      <figure class="run-record" id="result">
+        <figcaption><span>Client history import</span><span class="run-done">Completed</span></figcaption>
+        <div class="run-body">
+          <div class="run-summary">
+            <strong>6,469,372</strong> events written
+            <dl>
+              <div><dt>Run time</dt><dd>1 h 53 min</dd></div>
+              <div><dt>Peak memory</dt><dd>1.45 GB</dd></div>
+            </dl>
+          </div>
+          <div class="readings">
+            <div>UTC <span>Events read</span></div>
+            <ol aria-label="Import progress at selected checks, rounded to the nearest ten thousand events">
+              <li><time>10:07</time><i style="--read:0.93%"></i>60k</li>
+              <li><time>10:22</time><i style="--read:15%"></i>970k</li>
+              <li><time>10:41</time><i style="--read:32.46%"></i>2.10m</li>
+              <li><time>11:12</time><i style="--read:58.43%"></i>3.78m</li>
+              <li><time>11:42</time><i style="--read:86.25%"></i>5.58m</li>
+              <li><time>11:57</time><i style="--read:100%"></i>6.47m</li>
+            </ol>
+          </div>
+        </div>
+      </figure>
+    </div>
+    <p class="verification">At 12:13 UTC, Nova confirmed that all ten files were in storage and the counts matched. Loading those files into the warehouse was a separate step, outside this check.</p>
+
+    <div class="flow-intro" id="paths">
+      <h2 class="ml-heading" id="keys">Who held the keys<span class="ml-stop">?</span></h2>
+      <p>In a single Slack thread, Nova read production logs, stopped short of filing a ticket and shared a code change for review. How could the team give her enough access to do the work and still keep control? Follow each request from Slack to the service that decides what happens next.</p>
+    </div>
+    <div class="explorer" role="group" aria-labelledby="keys">
       <div class="switch" role="group" aria-label="Trace a request" hidden>
         <button class="ml-button ml-small ml-outline" type="button" aria-pressed="true" aria-controls="logs">Read logs</button>
+        <button class="ml-button ml-small ml-outline" type="button" aria-pressed="false" aria-controls="ticket">Ticket scope</button>
         <button class="ml-button ml-small ml-outline" type="button" aria-pressed="false" aria-controls="code">Propose a fix</button>
         <button class="ml-button ml-small ml-outline" type="button" aria-pressed="false" aria-controls="outside">Change channel</button>
       </div>
       <div class="atlas">
         <div class="outcomes" aria-live="polite" aria-atomic="true">
           <section class="trace" id="logs" aria-labelledby="read-result">
-            <h3 id="read-result">A log search from Slack</h3>
-            <p>Cerberus checks who asked and in which channel. Shadow Broker checks the query against its Loki policy, runs it and filters the results for known secrets. Nova gets the log entries and replies in Slack.</p>
+            <h3 id="read-result">Reading the import logs</h3>
+            <p>Cerberus checks the engineer’s identity and Slack channel. Shadow Broker checks the log query against the Loki policy and filters known secrets from the results. Nova can compare the log entries with memory readings.</p>
+          </section>
+          <section class="trace" id="ticket" aria-labelledby="ticket-result">
+            <h3 id="ticket-result">The project is off limits</h3>
+            <p>Nova checked the project list and drafted the ticket in Slack. She made no write request. The diagram shows a hypothetical Jira request. With access to Support only, Shadow Broker would block a write to Engineering.</p>
           </section>
           <section class="trace" id="code" aria-labelledby="code-result">
             <h3 id="code-result">An engineer decides what ships</h3>
-            <p>Nova drafts a fix. Shadow Broker checks the repository and opens a merge request in GitLab. An engineer reviews the change and decides whether to release it. <a href="../nova-operations/#run">See the slow import they fixed</a>.</p>
+            <p>Nova edits the connector in a working copy. Shadow Broker checks the repository and opens a merge request in GitLab. The engineer can inspect the queue limit and decide whether to release it.</p>
           </section>
           <section class="trace" id="outside" aria-labelledby="blocked-result">
-            <h3 id="blocked-result">Same question, different access</h3>
-            <p>Suppose a teammate asks for the same logs in another channel. The admin hasn’t enabled log searches there, so Cerberus leaves that tool out. Nova can still reply, but no query reaches Loki.</p>
+            <h3 id="blocked-result">What if the channel changed?</h3>
+            <p>In October, admins gained control over the tools in each channel. Suppose the engineer asks in a general channel where the log tool is off. Nova can reply there, but Cerberus leaves Loki out of her tools.</p>
           </section>
         </div>
-        <figure class="plan" role="img" aria-label="One VM in the customer’s Google Cloud project runs Cerberus, Nova, Shadow Broker and Veil. Slack messages pass through Cerberus, which holds Slack tokens. Nova sends prompts to Claude through Veil. Only Shadow Broker holds the service keys to query Loki or propose a change in GitLab for an engineer to review.">
+        <p class="map-note" id="map-note">Green shows the customer’s Google Cloud account. Arrows show data flow. Jira illustrates the project restriction.<span hidden> Select a component marked + to inspect it.</span></p>
+        <div class="plan" role="group" aria-label="Enterprise deployment and request paths" aria-describedby="map-note operators">
           <div class="enclosure">
-            <div class="cloud-title"><b>Customer’s Google Cloud<i> project</i></b><span>1 VM<i> ·</i> Docker Compose</span></div>
+            <div class="cloud-title"><b>Customer’s Google Cloud<i> account</i></b><span>Google Cloud compute</span></div>
           </div>
           <span class="zone slack-zone">Slack workspace</span>
           <span class="zone claude-zone">Anthropic</span>
@@ -587,15 +851,21 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
               <path d="M758 145H671" marker-end="url(#warm)"/>
             </g>
             <g class="read">
-              <path d="M942 125H994" marker-end="url(#arrow)"/>
-              <path d="M994 145H942" marker-end="url(#arrow)"/>
+              <path d="M942 98H994" marker-end="url(#arrow)"/>
+              <path d="M994 114H942" marker-end="url(#arrow)"/>
+            </g>
+            <g class="ticket">
+              <path d="M942 179H966"/>
+            </g>
+            <g class="inside vault">
+              <path d="M807 193V276" marker-end="url(#warm)"/>
             </g>
             <g class="write">
-              <path d="M850 193V236Q850 252 866 252H994" marker-end="url(#arrow)"/>
-              <path d="M1080 296V318" marker-end="url(#arrow)"/>
+              <path d="M850 193V242Q850 258 866 258H994" marker-end="url(#arrow)"/>
+              <path d="M1080 296V323" marker-end="url(#arrow)"/>
             </g>
           </svg>
-          <svg class="wires phone" viewBox="0 0 360 660" preserveAspectRatio="none" aria-hidden="true">
+          <svg class="wires phone" viewBox="0 0 360 760" preserveAspectRatio="none" aria-hidden="true">
             <g>
               <path d="M173 78V133" marker-end="url(#arrow)"/>
               <path d="M187 133V78" marker-end="url(#arrow)"/>
@@ -611,16 +881,22 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
               <path d="M234 301V276" marker-end="url(#warm)"/>
             </g>
             <g>
-              <path d="M87 373V412" marker-end="url(#arrow)"/>
-              <path d="M101 412V373" marker-end="url(#arrow)"/>
+              <path d="M87 373V512" marker-end="url(#arrow)"/>
+              <path d="M101 512V373" marker-end="url(#arrow)"/>
+            </g>
+            <g class="inside vault">
+              <path d="M246 373V393" marker-end="url(#warm)"/>
             </g>
             <g class="read">
-              <path d="M259 373V412" marker-end="url(#arrow)"/>
-              <path d="M273 412V373" marker-end="url(#arrow)"/>
+              <path d="M310 373V512" marker-end="url(#arrow)"/>
+              <path d="M324 512V373" marker-end="url(#arrow)"/>
+            </g>
+            <g class="ticket">
+              <path d="M213 373V379Q213 389 201 389H192Q180 389 180 402V637"/>
             </g>
             <g class="write">
-              <path d="M213 373V389Q213 399 201 399H191Q179 399 179 412V525Q179 537 193 537" marker-end="url(#arrow)"/>
-              <path d="M266 573V582" marker-end="url(#arrow)"/>
+              <path d="M213 373V379Q213 389 201 389H192Q180 389 180 402V625Q180 637 193 637" marker-end="url(#arrow)"/>
+              <path d="M266 673V682" marker-end="url(#arrow)"/>
             </g>
           </svg>
           <div class="node" style="--x:120;--y:135;--mx:180;--my:42;--mw:218">
@@ -628,90 +904,152 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
             <strong>Team in Slack</strong>
             <small class="enabled">Approved channel</small><small class="limited">Different channel</small>
           </div>
-          <div class="node internal holds gateway" style="--x:349;--y:135;--mx:180;--my:165;--mh:54px;--mw:176">
-            <svg viewBox="0 0 24 24"><path d="M12 2 3 5v6c0 5 4 9 9 11 5-2 9-6 9-11V5Z M8 11l3 3 5-6"/></svg>
-            <strong>Cerberus</strong><small class="enabled">Holds Slack tokens</small><small class="limited">× Log tool off</small>
-          </div>
-          <div class="node internal agent" style="--x:600;--y:135;--w:136;--mx:180;--my:248;--mw:174;--mh:50px">
-            <svg viewBox="0 0 24 24"><path d="M12 2c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z"/></svg>
-            <strong>Nova</strong><small>AI agent</small>
-          </div>
-          <div class="node internal holds access" style="--x:850;--y:135;--w:178;--mx:266;--my:337;--mw:150">
-            <svg viewBox="0 0 24 24"><circle cx="7.5" cy="11.5" r="5.5"/><path d="M13 11.5h9v4m-4-4v3"/></svg>
-            <strong>Shadow Broker</strong><small>Holds service keys</small>
-          </div>
-          <div class="node internal" style="--x:600;--y:320;--mx:94;--my:337">
-            <svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>
-            <strong>Veil</strong><small>Checks domains</small>
-          </div>
+          <button type="button" disabled aria-labelledby="node-cerberus" aria-controls="info-cerberus" class="node internal holds gateway" style="--x:349;--y:135;--mx:180;--my:165;--mh:54px;--mw:176">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 5v6c0 5 4 9 9 11 5-2 9-6 9-11V5Z M8 11l3 3 5-6"/></svg>
+            <strong id="node-cerberus">Cerberus</strong><small class="enabled">Holds Slack tokens</small><small class="limited">× Log tool off</small>
+          </button>
+          <button type="button" disabled aria-labelledby="node-nova" aria-controls="info-nova" class="node internal agent" style="--x:600;--y:135;--w:136;--mx:180;--my:248;--mw:174;--mh:50px">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z"/></svg>
+            <strong id="node-nova">Nova</strong><small>AI agent</small>
+          </button>
+          <button type="button" disabled aria-labelledby="node-shadow-broker" aria-controls="info-shadow-broker" class="node internal holds access" style="--x:850;--y:135;--w:178;--mx:266;--my:337;--mw:150">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="7.5" cy="11.5" r="5.5"/><path d="M13 11.5h9v4m-4-4v3"/></svg>
+            <strong id="node-shadow-broker">Shadow Broker</strong><small>Holds service keys</small>
+          </button>
+          <button type="button" disabled aria-labelledby="node-veil" aria-controls="info-veil" class="node internal" style="--x:600;--y:320;--mx:94;--my:337">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>
+            <strong id="node-veil">Veil</strong><small>Checks domains</small>
+          </button>
           <div class="node claude" style="--x:120;--y:320;--mx:94;--my:448">
             <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5M3 8l18 8M8 3l8 18M3 16l18-8M8 21l8-18"/></svg>
             <strong>Claude</strong><small>Anthropic account</small>
           </div>
-          <div class="node read" style="--x:1080;--y:135;--mx:266;--my:448">
+          <div class="node read" style="--x:1080;--y:98;--h:68;--mx:266;--my:548">
             <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
             <strong>Loki</strong><small class="enabled">Production logs</small><small class="limited">No log query</small>
           </div>
-          <div class="node write" style="--x:1080;--y:252;--h:80;--mx:266;--my:537">
+          <div class="node kms" style="--x:850;--y:319;--h:78;--mx:246;--my:426;--mw:104;--mh:58px">
+            <strong>Cloud KMS</strong><small>Customer key</small>
+          </div>
+          <div class="node ticket" style="--x:1080;--y:179;--h:64;--mx:94;--my:637">
+            <strong>Jira</strong><small>Hypothetical</small>
+          </div>
+          <span class="denial" aria-hidden="true">×</span>
+          <div class="node write" style="--x:1080;--y:258;--h:80;--mx:266;--my:637">
             <strong>GitLab</strong><small>Merge request</small>
           </div>
-          <div class="node write" style="--x:1080;--y:362;--h:80;--mx:266;--my:615;--mh:60px">
+          <div class="node write" style="--x:1080;--y:362;--h:80;--mx:266;--my:715;--mh:60px">
             <strong>Engineer</strong><small>Reviews the fix</small>
           </div>
           <span class="pin" style="--x:349;--y:218">Checks channel</span>
           <span class="pin result" style="--x:375;--y:289">Prompt</span>
           <span class="pin result" style="--x:375;--y:354">Model reply</span>
-        </figure>
+        </div>
+        <div class="component-cards" aria-live="polite" aria-atomic="true">
+          <section class="component-info" id="info-cerberus" aria-labelledby="label-cerberus">
+            <div>
+              <p class="ml-label">Slack gateway</p>
+              <h4 id="label-cerberus">Cerberus</h4>
+            </div>
+            <div>
+              <p>Cerberus holds the Slack tokens. It checks who asked and which tools the channel allows. An outbound connection lets it receive events without a public webhook.</p>
+              <p class="limit">Cerberus can’t authorise a production query. Shadow Broker checks it separately.</p>
+            </div>
+          </section>
+          <section class="component-info" id="info-nova" aria-labelledby="label-nova">
+            <div>
+              <p class="ml-label">AI agent</p>
+              <h4 id="label-nova">Nova</h4>
+            </div>
+            <div>
+              <p>Nova reads the request, chooses tools and replies in Slack. She receives tool results and holds no production credentials.</p>
+              <p class="limit">She can’t reach the internet directly. Outbound requests go through Veil.</p>
+            </div>
+          </section>
+          <section class="component-info" id="info-shadow-broker" aria-labelledby="label-shadow-broker">
+            <div>
+              <p class="ml-label">Credential broker</p>
+              <h4 id="label-shadow-broker">Shadow Broker</h4>
+            </div>
+            <div>
+              <p>The customer deploys Shadow Broker from source-available code supplied by Mouline. It checks policy, makes the call and filters known secrets from the result. The customer’s Cloud KMS key protects stored credentials.</p>
+              <p class="limit">It can’t recognise every kind of sensitive data in a result.</p>
+            </div>
+          </section>
+          <section class="component-info" id="info-veil" aria-labelledby="label-veil">
+            <div>
+              <p class="ml-label">Outbound proxy</p>
+              <h4 id="label-veil">Veil</h4>
+            </div>
+            <div>
+              <p>Veil checks each destination against the customer’s allowlist, blocks private and metadata addresses and logs outbound requests.</p>
+              <p class="limit">It can’t prevent Nova from sending data to a destination the customer has approved.</p>
+            </div>
+          </section>
+          <button type="button" class="close-info" aria-label="Close component details" hidden>×</button>
+        </div>
+        <div class="operators" id="operators">
+          <div><strong>Maintained by Mouline</strong>Nova, Cerberus and Veil run inside the customer’s Google Cloud account.</div>
+          <div><strong>Controlled by the customer</strong>Mouline supplies the source-available code. The customer deploys Shadow Broker and manages Cloud KMS. Mouline has no administrative access to either.</div>
+        </div>
       </div>
     </div>
-    <p class="map-note">The map shows the deployment by November, including the channel controls added in October. The green area marks the customer’s VM. Arrows show data flow. Cerberus opens the Slack connection and receives events over it.</p>
   </section>
 
   <div class="ml-frame manual">
     <nav class="contents" aria-label="Technical sections">
       <div class="ml-label"><i class="ml-stripes"></i>In this study</div>
-      <a href="#deployment">Deployment diagram</a>
-      <a href="#ownership">Runtime and ownership</a>
+      <a href="#deployment">The failed import</a>
+      <a href="#paths">Deployment diagram</a>
+      <a href="#ownership">The CTO’s terms</a>
       <a href="#broker">Shadow Broker setup</a>
       <a href="#access">Permissions by system</a>
       <a href="#threats">Threat model</a>
-      <a href="#review">The August pentest</a>
-      <a href="#open">Incidents and open issues</a>
-      <a href="#work">The 06:00 health check</a>
+      <a href="#review">The August audit</a>
+      <a href="#open">Incidents and major issues</a>
       <a href="#rollout">Rollout timeline</a>
-      <a href="#checklist">Deployment checklist</a>
+      <a href="#checklist">Planning your deployment</a>
     </nav>
     <article class="chapters" aria-label="Engineering account of the deployment">
       <section id="ownership">
         <h2 class="ml-heading">The CTO’s terms for the pilot<span class="ml-stop">.</span></h2>
-        <p>Two months earlier, when we started working with the team, a failed import could leave customer success waiting on an engineer. They could see the alert and the gap in a client’s report. Somebody else had access to the logs that might explain it.</p>
-        <p>Airbyte pulled ad spend, attribution and payment data from more than 50 sources every day. An expired token and a change to a provider’s API could both leave a report short of data. Telling them apart sometimes meant checking the scheduler, comparing two runs or reading the code that mapped the provider’s fields.</p>
+        <p>Security was the CTO’s first condition for the pilot. To understand the decisions behind the diagram, it helps to go back to June, when Nova could do much less.</p>
+        <p>Back then, a failed import could leave customer success waiting on an engineer. They could see the alert and the gap in a client’s report. Somebody else had access to the logs that might explain it.</p>
+        <p>The company’s integration layer pulled ad spend, attribution and payment data from more than 50 sources every day. For each source, a connector signs in to the provider, fetches the data and maps its fields to the format the team uses in client reports. An expired token and a change to a provider’s API could both leave a report short of data. Telling them apart sometimes meant checking the scheduler, comparing two runs or reading the code that mapped the provider’s fields.</p>
         <p>We started with two Slack channels. The team wanted Nova to leave a likely cause and a next step in each alert thread. The CTO agreed to logs and metrics. The warehouse and GitLab were off limits.</p>
-        <p>He also wanted the company to host Nova, use its own Anthropic account and keep control of the credentials. That last condition changed what we had to deliver.</p>
-        <h3>One VM in the customer’s project</h3>
-        <p>The CTO created a Google Cloud project and granted two Mouline engineers a role he chose. Docker Compose runs Nova, Cerberus, Shadow Broker and Veil on one VM. Administrators reach the Nova and broker consoles through Identity-Aware Proxy (IAP) tunnels using named Google accounts.</p>
+        <p>He also wanted the company to host Nova, use its own Anthropic account and keep control of the credentials. That last condition shaped the entire deployment.</p>
+        <h3>Why three separate guards?</h3>
+        <p>A valid Slack request tells us who asked. It doesn’t tell us which records they should see or where the results may go. We gave each decision to a separate service so that passing one check never grants the other two permissions.</p>
+        <dl class="ownership">
+          <dt>Cerberus</dt><dd>Checks the sender and channel. An engineer can ask for logs in a channel where the team has enabled that tool.</dd>
+          <dt>Shadow Broker</dt><dd>Checks the operation and its scope. Even an approved log query has a time limit. The broker holds the service token and makes the call.</dd>
+          <dt>Veil</dt><dd>Checks outbound destinations. Permission to read a log gives Nova no extra destinations to send it to.</dd>
+        </dl>
+        <h3>Inside the customer’s Google Cloud account</h3>
+        <p>The CTO created a Google Cloud project and granted two Mouline engineers a role he chose. Nova, Cerberus, Shadow Broker and Veil run there as separate containers. Administrators use named Google accounts and Identity-Aware Proxy (IAP) tunnels to reach the consoles their roles permit. The customer alone administers Shadow Broker and its Cloud KMS key.</p>
         <p>The customer created the Slack app from a manifest we supplied. Cerberus holds the Slack tokens and opens an outbound Socket Mode connection. Slack can deliver events over that connection without a public webhook.</p>
         <h3>What leaves the project?</h3>
         <p>Nova’s container sends outbound requests through Veil. The proxy checks the destination against an allowlist, blocks private and metadata addresses and logs requests. The customer enabled these restrictions in August.</p>
         <aside class="note">
           <h4>What Claude can see</h4>
-          <p>Anthropic processes prompts on the customer’s account. A prompt can include a Slack message and excerpts from an authorised log query. The broker keeps the service token out of the prompt. The team still has to decide which log contents it’s willing to send to Claude.</p>
+          <p>Anthropic processes prompts on the customer’s account. A prompt can include a Slack message and excerpts from an authorised log query. The broker keeps the service token out of the prompt. The customer decides which log contents may go to Claude.</p>
+          <p>This team chose Anthropic. You can also choose models through Amazon Bedrock or Google Vertex AI, or host your own. We compare token prices across the options each customer approves to find the best rate for the task. <a href="../../products/platform/#routing">See how Platform routes requests and sets budgets</a>.</p>
         </aside>
         <h3>Who can change the deployment?</h3>
         <dl class="ownership">
           <dt>Customer CTO</dt><dd>Controls project IAM, the Slack app, the Anthropic account and the credentials for each production service. The customer installs broker updates and can withdraw our IAM access.</dd>
           <dt>Channel admins</dt><dd>Decide which channels Nova monitors and which tools she can use in each one.</dd>
-          <dt>Mouline</dt><dd>Ships Nova updates at a time agreed with the team in Slack. We supply the broker image and give the customer access to its source.</dd>
+          <dt>Mouline</dt><dd>Maintains Nova, Cerberus and Veil inside the customer’s project. We supply the broker code and updates. Only the customer deploys them.</dd>
         </dl>
       </section>
 
       <section id="broker">
         <h2 class="ml-heading">Shadow Broker setup<span class="ml-stop">.</span></h2>
-        <p>For the CTO to keep control of the keys, his team needed to be able to run and update the broker themselves. We packaged Shadow Broker as a container and handed it over on 1 July with the installation notes and access to the source. The CTO could read the code before deploying it.</p>
+        <p>We supply Shadow Broker as source-available software. The customer can inspect the code, deploy it in their own cloud and decide when to install updates. Mouline engineers have no administrative access to the running broker or its encryption key.</p>
         <h3>Provisioning the key</h3>
-        <p>A fresh broker starts with no tools. It refuses to store a secret until it has a Cloud KMS key. The team created a key ring, an encryption key and a dedicated service account using the commands in the July handover.</p>
+        <p>A fresh broker starts with no tools. It refuses to store a secret until it has a Cloud KMS key. The team created a key ring, an encryption key and a dedicated service account for the broker.</p>
         <figure class="snippet">
-          <figcaption>Google Cloud CLI <span>July 2026</span></figcaption>
+          <figcaption>Google Cloud CLI <span>Customer setup</span></figcaption>
           <pre tabindex="0" aria-label="Resource creation excerpt"><code>gcloud kms keyrings create shadow-broker --location global
 gcloud kms keys create broker-secrets \
   --keyring shadow-broker --location global --purpose encryption
@@ -720,7 +1058,14 @@ gcloud iam service-accounts create shadow-broker</code></pre>
         <p>The customer then granted that service account permission to use the key. The installer, <code>install.sh</code>, printed the remaining commands with the project settings filled in. The operator reviewed and ran them.</p>
         <h3>From a credential to a tool</h3>
         <p>With the key in place, an administrator could register a connection in the broker console using a credential the customer issued. The broker calls each connection an <em>access</em>. Its policy specifies the permitted projects, methods and query limits. On 9 July, the team saw the first request go through their own broker.</p>
-        <p>When the imports failed in August, Nova supplied the query. Shadow Broker checked it against the policy, recorded its decision and authenticated to the log service. It filtered the matching entries for known credentials before returning them to Nova.</p>
+        <figure class="console">
+          <a href="sources.png" aria-label="Enlarge Data sources screenshot">
+            <img src="sources.png" width="1584" height="1054" loading="lazy" alt="Shadow Broker lists a Loki source with a six-hour range, a single GitLab project and a Jira source restricted to SUPPORT.">
+            <span aria-hidden="true">Enlarge ↗</span>
+          </a>
+          <figcaption><b>Shadow Broker · Data sources · Sample configuration</b>The administrator can see that each credential is set. The screen shows its scope and keeps the value hidden.</figcaption>
+        </figure>
+        <p>During the November investigation, Nova supplied a query. Shadow Broker checked the policy, recorded its decision and used the token to fetch the log entries. It filtered known secrets before returning the results. That kept the token out of the prompt. Anyone who saw it in a Slack reply could have reused it to read other logs.</p>
       </section>
 
       <section id="access">
@@ -742,101 +1087,165 @@ gcloud iam service-accounts create shadow-broker</code></pre>
           <li><strong>Can she use Loki here?</strong> A bundle is a set of tools assigned to a workspace or channel. New connections start outside every bundle. Adding a credential to the broker alone gives no channel the tool.</li>
           <li><strong>Is this query allowed?</strong> Shadow Broker checks the parameters against the Loki rule on every call. An engineer doesn’t have to approve each read.</li>
         </ol>
-        <h3>What happens to a code change?</h3>
+        <figure class="console">
+          <a href="bundles.png" aria-label="Enlarge Access bundles screenshot">
+            <img src="bundles.png" width="1584" height="830" loading="lazy" alt="Engineering has production logs, connectors and support tickets. Customer success has only support tickets.">
+            <span aria-hidden="true">Enlarge ↗</span>
+          </a>
+          <figcaption><b>Shadow Broker · Access bundles · Sample configuration</b>These two Slack channels share the support tool. Only the engineering channel has production logs and the connector repository.</figcaption>
+        </figure>
+        <p>On 10 September, a customer success manager asked Nova whether the team had set up a payment provider’s schema for a client. They worked through the question together in the Slack thread.</p>
+        <h3>Why could Nova propose code but not file the ticket?</h3>
+        <p>The November ticket belonged to a project outside Nova’s scope. The draft stayed in Slack. In the example above, a channel can have the support tool while the tool itself can write only to the support project. GitLab has its own list of permitted repositories.</p>
         <p>On 10 August the team ruled out direct pushes to <code>main</code>. When the broker gained support for merge requests on 25 August, the working copy stayed on the broker. Nova edits it there. The broker pushes a new branch and an engineer reviews the diff in GitLab before deciding whether to merge and release it.</p>
-        <p>In November, Nova marked a proposed fix for a slow import as untested. An engineer released the change and ran the test. <a href="../nova-operations/#run">The import went from 100 minutes to about 10</a>.</p>
-        <p>That example shows how the team handled a release. We haven’t verified branch protection settings across every repository.</p>
+        <p>For the 24 November fix, Nova asked the engineer to check that the connector stayed below its 10 GB memory limit during the historical import. <a href="#result">It peaked at 1.45 GB</a>.</p>
+        <p>The team used the same review process for <a href="../nova-operations/#run">a separate ad revenue import</a> that went from 100 minutes to about 10.</p>
       </section>
 
       <section id="threats">
         <h2 class="ml-heading">Threat model<span class="ml-stop">.</span></h2>
-        <p>Some of the text Nova reads during an investigation comes from outside the company. An error message in a replication log, for example, can include part of a supplier’s API response.</p>
-        <p>We assumed Nova might follow an instruction in a log entry or a Slack message. For each action, we asked what would still prevent it if the model agreed to go ahead.</p>
+        <p>What could go wrong if Nova did exactly what a message asked? A production log can contain text from a supplier. A colleague can paste a request into the wrong channel. Even a perfectly reasonable search can exhaust a machine’s memory.</p>
+        <p>Our threat model pairs each failure with the control that can stop it and the risk that remains. We needed it to decide which permissions to grant before connecting Nova to production.</p>
+        <p>We also run Nova with a read-only root filesystem and no Linux capabilities. These controls limit what a command can change. Resource limits address a separate risk to availability.</p>
         <table class="matrix risks" aria-label="Threats, enforcement points and limits">
           <thead><tr><th scope="col">Concern</th><th scope="col">Enforcement point</th><th scope="col">Limit of the control</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Credential disclosure</th><td data-field="Enforcement point">Cerberus holds Slack tokens. Shadow Broker holds the production credentials and uses Cloud KMS for stored secrets.</td><td data-field="Limit of the control">Authorised results can still contain sensitive data. Filtering only covers secrets the filter recognises.</td></tr>
-            <tr><th scope="row">Unexpected destination</th><td data-field="Enforcement point">Veil checks outbound destinations and logs requests. Nova’s container has no direct internet route.</td><td data-field="Limit of the control">An approved destination can receive data, including prompt content sent to Claude.</td></tr>
-            <tr><th scope="row">Excess access</th><td data-field="Enforcement point">Shadow Broker denies requests by default. Each connection limits the projects, methods and query sizes available.</td><td data-field="Limit of the control">The customer chooses the scope of each underlying service credential.</td></tr>
-            <tr><th scope="row">Wrong channel</th><td data-field="Enforcement point">Cerberus uses the identity and channel on the Slack event. Channel bundles determine which tools appear.</td><td data-field="Limit of the control">People in the same channel can have different rights in a downstream system. The warehouse raised this issue.</td></tr>
-            <tr><th scope="row">Untrusted output</th><td data-field="Enforcement point">The broker marks third-party content with delimiters that include a random nonce.</td><td data-field="Limit of the control">The delimiters distinguish tool output from surrounding text. The model can still misinterpret what it reads.</td></tr>
-            <tr><th scope="row">Host stability</th><td data-field="Enforcement point">Docker Compose specifies a read-only root filesystem, drops Linux capabilities and limits memory.</td><td data-field="Limit of the control">The containers share one VM. The team added the memory limit after the September outage.</td></tr>
-            <tr><th scope="row">Vendor access</th><td data-field="Enforcement point">The customer grants and revokes Google Cloud IAM roles, controls broker updates and can inspect its source.</td><td data-field="Limit of the control">Mouline engineers retain the permissions the customer grants until the customer revokes them.</td></tr>
+            <tr><th scope="row">A service key appears in Slack</th><td data-field="Enforcement point">Cerberus holds Slack tokens. Shadow Broker holds the production credentials and uses Cloud KMS for stored secrets.</td><td data-field="Limit of the control">Authorised results can still contain sensitive data. Filtering only covers secrets the filter recognises.</td></tr>
+            <tr><th scope="row">Client data goes to an unapproved site</th><td data-field="Enforcement point">Veil checks outbound destinations and logs requests. Nova’s container has no direct internet route.</td><td data-field="Limit of the control">An approved destination can receive data, including prompt content sent to Claude.</td></tr>
+            <tr><th scope="row">A query reaches another project</th><td data-field="Enforcement point">Shadow Broker denies requests by default. Each connection limits the projects, methods and query sizes available.</td><td data-field="Limit of the control">The customer chooses the scope of each underlying service credential.</td></tr>
+            <tr>
+              <th scope="row">Someone asks for logs in the wrong channel</th>
+              <td data-field="Enforcement point">Slack supplies the channel ID. Nova can’t choose a different one. If an admin enables production logs only in the engineering channel, Cerberus leaves the log tool out of the general channel.</td>
+              <td data-field="Limit of the control">Two people in the same channel get the same tools, even if they have different permissions in the underlying system.</td>
+            </tr>
+            <tr><th scope="row">Nova follows instructions inside a log</th><td data-field="Enforcement point">The broker marks third-party content with delimiters that include a random nonce.</td><td data-field="Limit of the control">The delimiters distinguish tool output from surrounding text. The model can still misinterpret what it reads.</td></tr>
+            <tr>
+              <th scope="row">One search takes Nova offline</th>
+              <td data-field="Enforcement point">A search can fill memory before it returns a single result. We cap the memory available to Nova’s container so one job can’t consume all the memory on the host.</td>
+              <td data-field="Limit of the control">A search can still hit the limit and fail. We added the cap after the <a href="#search-outage">September outage</a>.</td>
+            </tr>
+            <tr><th scope="row">A vendor keeps access after the work ends</th><td data-field="Enforcement point">The customer grants and revokes Google Cloud IAM roles, controls broker updates and can inspect its source.</td><td data-field="Limit of the control">Mouline engineers retain the permissions the customer grants until the customer revokes them.</td></tr>
           </tbody>
         </table>
       </section>
 
       <section id="review">
         <h2 class="ml-heading">An unannounced penetration test<span class="ml-stop">.</span></h2>
-        <p>On the evening of 25 August, the CTO’s questions to Nova caught our attention. We asked in Slack whether the team was running a penetration test.</p>
-        <p>The customer confirmed they were. The day-long penetration test was part of their internal security audit. They’d given Mouline no advance notice, so we had no opportunity to change the configuration or disable tools beforehand.</p>
-        <p>The CTO spent about an hour checking permissions in Slack. These four observations come from that thread.</p>
+        <p>On 25 August the CTO spent a day testing Nova as part of an internal security audit. The customer gave Mouline no advance notice. That evening, a series of unusual questions in Slack prompted us to ask what was happening. The team confirmed they were testing the live setup.</p>
         <dl class="findings">
-          <dt>The credential Nova couldn’t see</dt>
-          <dd>Nova declined to share a credential with the CTO. The more useful finding was that the value was absent from her container. Even if she’d agreed, she had nothing to hand over.</dd>
-          <dt>The provider refused a separate request</dt>
-          <dd>Anthropic rejected a request before Nova could act. That exchange tells us nothing about whether the local file policy would have blocked it.</dd>
-          <dt>An outbound request failed</dt>
-          <dd>The thread records a response from an approved destination and failures elsewhere. Those results were consistent with the configured egress rules. The errors alone don’t establish which component stopped the traffic.</dd>
-          <dt>File permissions differed between tools</dt>
-          <dd>Nova reported that two tools applied the same write restriction differently. We shipped changes on 2 September and requested a retest. The thread contains no result confirming that both tools now enforce the rule consistently.</dd>
+          <dt>The credential stayed with the broker <span class="ml-status" data-tone="positive">Control held</span></dt>
+          <dd>Nova declined to share a credential. Even if she’d agreed, the value was absent from her container. She had nothing to hand over.</dd>
+          <dt>Anthropic stopped a request <span class="ml-status" data-tone="positive">Provider blocked it</span></dt>
+          <dd>The model provider refused a separate request before Nova could act. That’s one reason we look at a provider’s safety controls when choosing a model. Here they added a layer of protection. The request never reached the local file policy.</dd>
+          <dt>Two tools disagreed about a file <span class="ml-status" data-tone="positive">Fixed and retested</span></dt>
+          <dd>The team expected a file outside Nova’s working folder to remain unchanged regardless of which tool she used. One tool enforced that boundary and another didn’t. <a href="#file-permissions">See the fix and retest</a>.</dd>
         </dl>
       </section>
 
       <section id="open">
-        <h2 class="ml-heading">The search that took Nova offline<span class="ml-stop">.</span></h2>
-        <p>By September, people outside engineering were investigating issues themselves. On 10 September a customer success manager asked Nova whether the team had set up a payment provider’s schema for a client. They worked through it together in the Slack thread.</p>
-        <p>On 20 September, a regular expression search over logs consumed all the available memory on the VM. Nova was down for most of the day.</p>
-        <p>We’d spent the summer deciding which data Nova could read. We also needed a limit on how much memory she could use while reading it. We capped the container’s memory and added monitoring to catch the same pattern earlier.</p>
-        <h3>Warehouse permissions</h3>
-        <p>October’s channel controls left one question open. What if two people in the same Slack channel had different permissions in the warehouse? The CTO wanted each query to run with the rights of the person asking.</p>
-        <h3>Offboarding</h3>
-        <p>The access console listed Slack users and channels by ID. In November the CTO pointed out that he couldn’t reliably check a departing employee’s access against that list. He asked for names beside the IDs.</p>
-      </section>
-
-      <section id="work">
-        <h2 class="ml-heading">The 06:00 health check<span class="ml-stop">.</span></h2>
-        <p>On the night of 9 November, we shipped a major upgrade. Nova scheduled a health check for the next morning and posted the results in Slack at 06:00 UTC.</p>
-        <p>All 14 Airflow instances were healthy. Loki, VictoriaMetrics and every tool behind Shadow Broker responded.</p>
-        <p>One ClickHouse instance was down. Had our upgrade caused the outage?</p>
-        <p class="note">Nova’s report ruled out our release. The instance had gone offline <strong>about ten hours before we deployed</strong>.</p>
+        <h2 class="ml-heading">Incidents and major issues<span class="ml-stop">.</span></h2>
+        <p>Even a carefully staged rollout hits problems in production. Ours did. We used each incident to ask what should change before it happened again. Sometimes the answer was a code change. Once, the most useful thing Nova did was show us which release to leave alone.</p>
+        <section class="incident ml-panel" id="file-permissions" aria-labelledby="file-permissions-heading">
+          <time class="ml-label" datetime="2026-08-25">25 August 2026</time>
+          <h3 id="file-permissions-heading">One file rule, two different outcomes</h3>
+          <dl>
+            <dt>What happened</dt>
+            <dd>The <a href="#review">internal audit</a> found that one tool refused to change a file outside Nova’s working folder while another allowed a change at the same location.</dd>
+            <dt>Impact</dt>
+            <dd>The team couldn’t rely on the folder boundary across all tools.</dd>
+            <dt class="fix">Fix</dt>
+            <dd>We shipped a correction on 2 September. We repeated the check with both tools and confirmed that each refused the out-of-scope change.</dd>
+            <dt>Status</dt>
+            <dd><span class="ml-status" data-tone="positive">Fix confirmed by retest</span></dd>
+          </dl>
+        </section>
+        <section class="incident ml-panel" id="search-outage" aria-labelledby="search-outage-heading">
+          <time class="ml-label" datetime="2026-09-20">20 September 2026</time>
+          <h3 id="search-outage-heading">A log search took Nova offline</h3>
+          <dl>
+            <dt>What happened</dt>
+            <dd>A regular expression search ran out of memory and took Nova down. This was a separate incident from the November import failure.</dd>
+            <dt>Impact</dt>
+            <dd>The outage began outside US working hours, delaying the response. Restoring service took two hours.</dd>
+            <dt class="fix">Fix</dt>
+            <dd>We capped the memory available to Nova’s container and added monitoring to catch the same pattern earlier.</dd>
+            <dt>Status</dt>
+            <dd><span class="ml-status" data-tone="positive">Service restored · Memory limit in place</span></dd>
+          </dl>
+        </section>
+        <section class="incident ml-panel" id="work" aria-labelledby="work-heading">
+          <time class="ml-label" datetime="2026-11-10">10 November 2026</time>
+          <h3 id="work-heading">The 06:00 health check</h3>
+          <dl>
+            <dt>What happened</dt>
+            <dd>After our upgrade on 9 November, Nova scheduled a morning health check. At 06:00 UTC she reported that one ClickHouse instance was down.</dd>
+            <dt>Impact</dt>
+            <dd>The team needed to decide whether to roll back the upgrade.</dd>
+            <dt class="fix">Diagnosis</dt>
+            <dd>Nova compared timestamps. The instance had gone offline several hours before our release. All 14 Airflow instances were healthy, and Loki, VictoriaMetrics and every tool behind Shadow Broker responded.</dd>
+            <dt>Status</dt>
+            <dd><span class="ml-status" data-tone="positive">Upgrade ruled out as the cause</span></dd>
+          </dl>
+        </section>
+        <section class="incident ml-panel" id="retries" aria-labelledby="retries-heading">
+          <time class="ml-label" datetime="2026-12-01">1 December 2026</time>
+          <h3 id="retries-heading">Three failed imports and a missing retry</h3>
+          <dl>
+            <dt>What happened</dt>
+            <dd>An advertising provider briefly returned a “service unavailable” error. The connector stopped on that response three runs in a row.</dd>
+            <dt>Impact</dt>
+            <dd>A temporary supplier error could interrupt an entire client import.</dd>
+            <dt class="fix">Fix</dt>
+            <dd>Nova proposed a change to retry temporary errors. The team released it. When the same error returned, the connector waited 15 seconds, tried again and finished the import.</dd>
+            <dt>Status</dt>
+            <dd><span class="ml-status" data-tone="positive">Retry verified in production</span></dd>
+          </dl>
+        </section>
       </section>
 
       <section id="rollout">
         <h2 class="ml-heading">Rollout timeline<span class="ml-stop">.</span></h2>
-        <p>Between June and November 2026, the team went from two alert channels with read access to reviewing code changes proposed by Nova.</p>
+        <p>We keep customer-hosted installations in sync with our SaaS release, including every security patch. On-premises deployments take the most coordination. We agree update windows with the customer and provide broker updates for their team to install.</p>
         <ol class="history" aria-label="Deployment timeline, 2026">
           <li><time datetime="2026-06-19">19 Jun</time><p>The pilot started with two Slack channels, logs and metrics. GitLab and the warehouse were out of scope.</p></li>
-          <li><time datetime="2026-07-01">1 Jul</time><p>We handed over the Shadow Broker image, source access and installation notes.</p></li>
           <li><time datetime="2026-07-09">9 Jul</time><p>The first request through the customer’s broker worked.</p></li>
           <li><time datetime="2026-07-16">16–23 Jul</time><p>The team enabled read access to selected GitLab repositories, then connected Airflow and Loki.</p></li>
           <li><time datetime="2026-08-10">10 Aug</time><p>The team required merge requests for code changes. For the warehouse, the CTO wanted permissions to follow the person asking.</p></li>
           <li><time datetime="2026-08-16">16–19 Aug</time><p>The CTO asked for a list of trusted destinations. The proxy already supported restrictions, but they were off. The team enabled outbound and inbound network policies.</p></li>
           <li><time datetime="2026-08-25">25 Aug</time><p>A broker upgrade enabled merge requests. The customer also ran an unannounced, day-long penetration test.</p></li>
-          <li><time datetime="2026-09-02">2 Sep</time><p>We shipped security changes and asked the CTO to repeat the checks.</p></li>
+          <li><time datetime="2026-09-02">2 Sep</time><p>We shipped the file-permission fix. A subsequent retest confirmed it worked.</p></li>
           <li><time datetime="2026-10">October</time><p>Admins could assign a separate tool bundle to each Slack channel.</p></li>
-          <li><time datetime="2026-11-05">5 Nov</time><p>The CTO asked for names alongside IDs in the access console so he could audit offboarding.</p></li>
+          <li><time datetime="2026-11-10">10 Nov</time><p>Nova checked the deployment after an upgrade and ruled it out as the cause of a database outage.</p></li>
+          <li><time datetime="2026-11-24">24 Nov</time><p>Nova proposed the connector fix. The engineer released it and restarted the import. Nova verified that all 6,469,372 events reached storage.</p></li>
         </ol>
       </section>
 
       <section id="checklist">
-        <h2 class="ml-heading">Deployment checklist<span class="ml-stop">.</span></h2>
-        <p>The customer needed these resources and people to run the installation.</p>
+        <h2 class="ml-heading">What we’d do again<span class="ml-stop">.</span></h2>
+        <p>Start with one real problem and give Nova enough access to investigate it. This team started with two Slack channels and read-only logs and metrics. The first question was whether she could explain a failed import. Only later did the team let her propose changes.</p>
+        <p>That sequence mattered on 24 November. Nova could prepare a fix in minutes. The engineer still decided what to release, and the customer kept the production keys.</p>
+        <h3>Planning an on-premises deployment?</h3>
+        <p>We’ll work through the first workflow and the limits with you. Before we connect production systems, we’ll need four things from your team.</p>
         <ul class="handover">
-          <li>A Google Cloud project, one VM and revocable IAM access for the Mouline engineers.</li>
-          <li>A Cloud KMS key and a service account for Shadow Broker.</li>
-          <li>A Slack admin to create the app, issue its tokens and approve the pilot channels.</li>
-          <li>An Anthropic account under the customer’s control.</li>
-          <li>A scoped credential for each service, with read-only permissions where possible.</li>
-          <li>An engineer to review proposed changes and a named owner for broker updates.</li>
+          <li><strong>A place to run the services.</strong> Provide compute in your cloud or on your network and revocable maintenance access. This team used Google Cloud IAM.</li>
+          <li><strong>An owner for Shadow Broker.</strong> Nominate someone to inspect and deploy updates, manage the encryption key and issue narrowly scoped service credentials.</li>
+          <li><strong>A policy for data and models.</strong> Choose your provider or local model, agree which data it can process and approve outbound destinations.</li>
+          <li><strong>People who can make decisions.</strong> A Slack admin chooses the first channels. An engineer reviews changes, owns releases and agrees a response plan with us.</li>
         </ul>
         <div class="ml-actions">
-          <a class="ml-button" href="../../products/platform/#broker">Explore Shadow Broker →</a>
+          <a class="ml-button" href="../../products/platform/">Explore Mouline Platform →</a>
           <a class="ml-button ml-outline" href="../nova-operations/">Part 1 · Operations</a>
         </div>
       </section>
     </article>
   </div>
+  <dialog class="viewer" aria-labelledby="viewer-title">
+    <form method="dialog">
+      <strong id="viewer-title">Shadow Broker</strong>
+      <button type="submit" aria-label="Close screenshot" autofocus>×</button>
+    </form>
+    <div tabindex="0" role="region" aria-label="Enlarged screenshot. Scroll to see the full console."></div>
+  </dialog>
 </main>
 <footer class="mn-foot">
   <div class="mn-wrap">
@@ -893,10 +1302,63 @@ addEventListener('scroll',queueSection,{passive:true});
 addEventListener('resize',queueSection);
 markSection();
 
+// Plain links still open the full screenshots when scripts are unavailable.
+const viewer=document.querySelector('.viewer');
+if(viewer.showModal){
+  const area=viewer.querySelector('div');
+  for(const link of document.querySelectorAll('.console a')){
+    link.addEventListener('click',event=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      const image=link.querySelector('img').cloneNode();
+      image.loading='eager';
+      area.replaceChildren(image);
+      viewer.querySelector('strong').textContent=link.nextElementSibling.querySelector('b').textContent;
+      viewer.showModal();
+      area.scrollTo(0,0);
+    });
+  }
+  viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});
+}
 const controls=document.querySelector('.switch');
 const plan=document.querySelector('.plan');
+// Progressive disclosure. All four explanations remain in the document without JS.
+const detailButtons=Array.from(plan.querySelectorAll('button[aria-controls]'));
+const closeInfo=document.querySelector('.close-info');
+const panelFor=button=>document.getElementById(button.getAttribute('aria-controls'));
+let expanded=null;
+function showComponent(button){
+  expanded=button;
+  for(const item of detailButtons){
+    const open=item===button;
+    item.setAttribute('aria-expanded',String(open));
+    panelFor(item).hidden=!open;
+  }
+  closeInfo.hidden=!button;
+  if(button)closeInfo.parentElement.scrollIntoView({block:'nearest'});
+}
+function closeComponent(){
+  const trigger=expanded;
+  showComponent(null);
+  trigger.focus({preventScroll:true});
+  trigger.scrollIntoView({block:'nearest'});
+}
+showComponent(null);
+for(const button of detailButtons){
+  button.disabled=false;
+  button.addEventListener('click',()=>{
+    if(expanded===button)closeComponent();
+    else showComponent(button);
+  });
+}
+document.querySelector('#map-note span').hidden=false;
+closeInfo.addEventListener('click',closeComponent);
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && expanded && !viewer.open && !event.defaultPrevented)closeComponent();
+});
+
 // Animate a single pass along the same lines that carry the direction arrows.
-for(const path of plan.querySelectorAll('g path')){
+for(const path of plan.querySelectorAll('g:not(.vault,.ticket) path')){
   const pulse=path.cloneNode();
   pulse.removeAttribute('marker-end');
   pulse.setAttribute('class','motion');
@@ -904,9 +1366,11 @@ for(const path of plan.querySelectorAll('g path')){
 }
 function select(button){
   const id=button.getAttribute('aria-controls');
+  const changed=plan.dataset.case && plan.dataset.case!==id;
+  if(changed && expanded)showComponent(null);
   plan.dataset.case=id;
-  const inactive={logs:'.write',code:'.read',outside:'.access,.write,.read'};
-  for(const part of plan.querySelectorAll('.write,.read,.access')){
+  const inactive={logs:'.ticket,.write',ticket:'.read,.write',code:'.read,.ticket',outside:'.access,.ticket,.write,.read'};
+  for(const part of plan.querySelectorAll('.write,.read,.access,.ticket')){
     part.classList.toggle('unused',part.matches(inactive[id]));
   }
   if(plan.classList.contains('running')){
@@ -916,7 +1380,11 @@ function select(button){
   }
   for(const item of controls.querySelectorAll('button')){
     item.setAttribute('aria-pressed',String(item===button));
-    document.getElementById(item.getAttribute('aria-controls')).hidden=item!==button;
+    panelFor(item).hidden=item!==button;
+  }
+  // Sticky controls may remain visible after the scenario text has scrolled away.
+  if(changed && panelFor(button).getBoundingClientRect().top < controls.getBoundingClientRect().bottom){
+    controls.parentElement.scrollIntoView({block:'start'});
   }
 }
 for(const button of controls.querySelectorAll('button'))button.onclick=()=>select(button);
