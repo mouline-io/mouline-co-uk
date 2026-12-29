@@ -160,7 +160,8 @@ h3{font-size:clamp(23px,2vw,32px);letter-spacing:-.03em;line-height:1.16;text-wr
 #deployment{container:deployment / inline-size;scroll-margin-top:calc(16px - var(--ml-section));border-top:1px solid var(--ml-edge);padding-bottom:clamp(42px,5vw,70px)}
 #deployment .ml-heading{margin-block:14px 16px}
 .explorer{margin-top:18px}
-#deployment .ml-lead{max-width:70ch}
+#deployment .ml-lead{max-width:76ch}
+#deployment .ml-lead+.ml-lead{margin-top:14px}
 .switch{display:flex;gap:10px;flex-wrap:wrap;position:sticky;top:75px;z-index:3;padding:6px 0;background:var(--ml-paper)}
 @media(max-width:900px){.switch{top:65px}}
 .switch .ml-button.ml-outline[aria-pressed=true]{color:var(--ml-paper);background:var(--ml-pine);border-color:var(--ml-pine)}
@@ -511,9 +512,9 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
     <div>
       <div class="ml-label"><i class="ml-stripes"></i>Technical case study · 2026</div>
       <h1 class="ml-display" id="title">Nova reads the logs. The team keeps the keys<span class="ml-stop">.</span></h1>
-      <p class="ml-lead">Airbyte pulls data from more than 50 sources for a marketing analytics company. Its engineers wanted Nova to investigate failed syncs from Slack. The CTO wanted production credentials kept out of her container.</p>
+      <p class="ml-lead">On 15 August, a marketing analytics team’s Slack channel filled with alerts. Several Airbyte imports had failed at once. Was the fault in their pipelines or at a supplier?</p>
       <div class="ml-actions">
-        <a class="ml-button" href="#deployment">Deployment map ↓</a>
+        <a class="ml-button" href="#deployment">Follow the alert ↓</a>
         <a class="ml-button ml-outline" href="#threats">Threat model</a>
       </div>
     </div>
@@ -525,9 +526,10 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
   </section>
 
   <section class="ml-frame band" id="deployment" aria-labelledby="setup">
-    <div class="ml-label"><i class="ml-stripes"></i>June–November 2026</div>
-    <h2 class="ml-heading" id="setup">Deployment and data flow<span class="ml-stop">.</span></h2>
-    <p class="ml-lead">Four services share one VM in the customer’s Google Cloud project. Follow a request from Slack to see which service checks it and what crosses the boundary.</p>
+    <div class="ml-label"><i class="ml-stripes"></i>15 August 2026</div>
+    <h2 class="ml-heading" id="setup">The logs pointed to Adjust<span class="ml-stop">.</span></h2>
+    <p class="ml-lead">Nova read the replication logs and reported a likely outage at Adjust, the service that links app installs to ads. The next day, she confirmed the imports had recovered and saved the steps as a runbook.</p>
+    <p class="ml-lead">If Nova accidentally pasted the log service’s token into Slack, anyone who saw it could reuse it to read other logs. So the team kept the token in a separate service called Shadow Broker. It checked Nova’s query and returned only the matching entries.</p>
     <div class="explorer">
       <div class="switch" role="group" aria-label="Trace a request" hidden>
         <button class="ml-button ml-small ml-outline" type="button" aria-pressed="true" aria-controls="logs">Read logs</button>
@@ -661,7 +663,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
         </figure>
       </div>
     </div>
-    <p class="map-note">The green area shows what the team deployed on the VM. Loki and GitLab were existing systems. Arrows show which way the data travels. Cerberus opens the Slack connection and receives events over it.</p>
+    <p class="map-note">The map shows the deployment by November, including the channel controls added in October. The green area marks the customer’s VM. Arrows show data flow. Cerberus opens the Slack connection and receives events over it.</p>
   </section>
 
   <div class="ml-frame manual">
@@ -672,17 +674,19 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
       <a href="#broker">Shadow Broker setup</a>
       <a href="#access">Permissions by system</a>
       <a href="#threats">Threat model</a>
-      <a href="#rollout">Access over time</a>
       <a href="#review">The August pentest</a>
       <a href="#open">Incidents and open issues</a>
-      <a href="#work">Production examples</a>
+      <a href="#work">The 06:00 health check</a>
+      <a href="#rollout">Rollout timeline</a>
       <a href="#checklist">Deployment checklist</a>
     </nav>
     <article class="chapters" aria-label="Engineering account of the deployment">
       <section id="ownership">
-        <h2 class="ml-heading">Runtime and ownership<span class="ml-stop">.</span></h2>
-        <p>The company imports ad spend, attribution and payment data through Airbyte every day. When a sync fails, the connector logs tell only part of the story. An engineer may need the scheduler history, a metric from the previous run or the code that maps a provider’s fields. The person holding the alert rarely has access to all of them.</p>
-        <p>The pilot began in two Slack alert channels. The team wanted a likely cause and a next step in each thread. The CTO set the terms in the first week. The company would host Nova, use its own Anthropic account and retain control of the credentials.</p>
+        <h2 class="ml-heading">The CTO’s terms for the pilot<span class="ml-stop">.</span></h2>
+        <p>Two months earlier, when we started working with the team, a failed import could leave customer success waiting on an engineer. They could see the alert and the gap in a client’s report. Somebody else had access to the logs that might explain it.</p>
+        <p>Airbyte pulled ad spend, attribution and payment data from more than 50 sources every day. An expired token and a change to a provider’s API could both leave a report short of data. Telling them apart sometimes meant checking the scheduler, comparing two runs or reading the code that mapped the provider’s fields.</p>
+        <p>We started with two Slack channels. The team wanted Nova to leave a likely cause and a next step in each alert thread. The CTO agreed to logs and metrics. The warehouse and GitLab were off limits.</p>
+        <p>He also wanted the company to host Nova, use its own Anthropic account and keep control of the credentials. That last condition changed what we had to deliver.</p>
         <h3>One VM in the customer’s project</h3>
         <p>The CTO created a Google Cloud project and granted two Mouline engineers a role he chose. Docker Compose runs Nova, Cerberus, Shadow Broker and Veil on one VM. Administrators reach the Nova and broker consoles through Identity-Aware Proxy (IAP) tunnels using named Google accounts.</p>
         <p>The customer created the Slack app from a manifest we supplied. Cerberus holds the Slack tokens and opens an outbound Socket Mode connection. Slack can deliver events over that connection without a public webhook.</p>
@@ -702,9 +706,9 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
 
       <section id="broker">
         <h2 class="ml-heading">Shadow Broker setup<span class="ml-stop">.</span></h2>
-        <p>On 1 July we handed over the container image, source access and installation notes. The CTO could inspect the code before running it in the company’s project. A new broker starts with no tools. It refuses to store a secret until it has a Cloud KMS key.</p>
+        <p>For the CTO to keep control of the keys, his team needed to be able to run and update the broker themselves. We packaged Shadow Broker as a container and handed it over on 1 July with the installation notes and access to the source. The CTO could read the code before deploying it.</p>
         <h3>Provisioning the key</h3>
-        <p>The customer created a Cloud KMS key ring, an encryption key and a dedicated service account. The July installation notes included these commands.</p>
+        <p>A fresh broker starts with no tools. It refuses to store a secret until it has a Cloud KMS key. The team created a key ring, an encryption key and a dedicated service account using the commands in the July handover.</p>
         <figure class="snippet">
           <figcaption>Google Cloud CLI <span>July 2026</span></figcaption>
           <pre tabindex="0" aria-label="Resource creation excerpt"><code>gcloud kms keyrings create shadow-broker --location global
@@ -714,13 +718,13 @@ gcloud iam service-accounts create shadow-broker</code></pre>
         </figure>
         <p>The customer then granted that service account permission to use the key. The installer, <code>install.sh</code>, printed the remaining commands with the project settings filled in. The operator reviewed and ran them.</p>
         <h3>From a credential to a tool</h3>
-        <p>An administrator adds a connection in the broker console using a credential the customer issued for that service. The broker calls this connection an <em>access</em>. Its policy specifies the permitted projects, methods and query limits. A request needs an explicit matching rule.</p>
-        <p>When Nova asks for logs, the broker validates the request, authenticates to the log service and runs the query. It filters the response for known credentials and returns the matching entries. The broker records its decision. Nova never needs the service token.</p>
+        <p>With the key in place, an administrator could register a connection in the broker console using a credential the customer issued. The broker calls each connection an <em>access</em>. Its policy specifies the permitted projects, methods and query limits. On 9 July, the team saw the first request go through their own broker.</p>
+        <p>When the imports failed in August, Nova supplied the query. Shadow Broker checked it against the policy, recorded its decision and authenticated to the log service. It filtered the matching entries for known credentials before returning them to Nova.</p>
       </section>
 
       <section id="access">
         <h2 class="ml-heading">Permissions by system<span class="ml-stop">.</span></h2>
-        <p>The customer issued a separate credential for each connection. These were the scopes recorded during the rollout.</p>
+        <p>In July the team let Nova read selected GitLab repositories. Now she could check how a connector handled a field alongside the error it produced. Permission to propose a change came more than a month later.</p>
         <table class="matrix" aria-label="Production integrations during the rollout">
           <thead><tr><th scope="col">Service</th><th scope="col">Permitted operations</th><th scope="col">Broker credential</th></tr></thead>
           <tbody>
@@ -730,20 +734,23 @@ gcloud iam service-accounts create shadow-broker</code></pre>
             <tr><th scope="row">GitLab</th><td data-field="Permitted operations">Read selected repositories. From 25 August, propose changes by merge request.</td><td data-field="Broker credential">Project access token</td></tr>
           </tbody>
         </table>
-        <h3>Three decisions behind a log query</h3>
+        <h3>What if someone asked in a different channel?</h3>
+        <p>By October, the same question could get a different answer depending on where someone asked it. A request for logs had to pass three checks.</p>
         <ol class="decisions">
           <li><strong>Can Nova listen here?</strong> Cerberus checks the person and channel against the Slack event. The channel ID comes from Slack. A channel admin explicitly enables automatic monitoring with <code>/nova channel auto on</code>.</li>
           <li><strong>Can she use Loki here?</strong> A bundle is a set of tools assigned to a workspace or channel. New connections start outside every bundle. Adding a credential to the broker alone gives no channel the tool.</li>
           <li><strong>Is this query allowed?</strong> Shadow Broker checks the parameters against the Loki rule on every call. An engineer doesn’t have to approve each read.</li>
         </ol>
         <h3>What happens to a code change?</h3>
-        <p>The working copy lives on the broker. Nova edits it there and the broker pushes a new branch. GitLab presents the diff as a merge request. On 10 August the team set a rule against direct pushes to <code>main</code>. An engineer decides whether to merge and release a proposed change.</p>
-        <p>The rule describes the team’s review process. We haven’t verified branch protection settings across every repository.</p>
+        <p>On 10 August the team ruled out direct pushes to <code>main</code>. When the broker gained support for merge requests on 25 August, the working copy stayed on the broker. Nova edits it there. The broker pushes a new branch and an engineer reviews the diff in GitLab before deciding whether to merge and release it.</p>
+        <p>In November, Nova marked a proposed fix for a slow import as untested. An engineer released the change and ran the test. <a href="../nova-operations/#run">The import went from 100 minutes to about 10</a>.</p>
+        <p>That example shows how the team handled a release. We haven’t verified branch protection settings across every repository.</p>
       </section>
 
       <section id="threats">
         <h2 class="ml-heading">Threat model<span class="ml-stop">.</span></h2>
-        <p>Nova reads text from Slack, logs and third-party APIs. Any of it can contain instructions. The design assumes the model may follow an instruction it shouldn’t. Which decisions can the surrounding services still enforce?</p>
+        <p>Some of the text Nova reads during an investigation comes from outside the company. An error message in a replication log, for example, can include part of a supplier’s API response.</p>
+        <p>We assumed Nova might follow an instruction in a log entry or a Slack message. For each action, we asked what would still prevent it if the model agreed to go ahead.</p>
         <table class="matrix risks" aria-label="Threats, enforcement points and limits">
           <thead><tr><th scope="col">Concern</th><th scope="col">Enforcement point</th><th scope="col">Limit of the control</th></tr></thead>
           <tbody>
@@ -758,29 +765,14 @@ gcloud iam service-accounts create shadow-broker</code></pre>
         </table>
       </section>
 
-      <section id="rollout">
-        <h2 class="ml-heading">How access changed<span class="ml-stop">.</span></h2>
-        <p>In June, the CTO approved a pilot limited to logs and metrics. GitLab and the warehouse were explicitly out of scope. The first expansion came in July, when engineers added read access to selected repositories.</p>
-        <ol class="history" aria-label="Deployment timeline, 2026">
-          <li><time datetime="2026-06-19">19 Jun</time><p>The two teams agreed the initial scope for two alert channels.</p></li>
-          <li><time datetime="2026-07-09">9 Jul</time><p>The first request through the customer’s broker worked.</p></li>
-          <li><time datetime="2026-07-16">16–23 Jul</time><p>The team enabled read access to selected GitLab repositories, then connected Airflow and Loki.</p></li>
-          <li><time datetime="2026-08-10">10 Aug</time><p>The team required merge requests for code changes. For the warehouse, the CTO wanted permissions to follow the person asking.</p></li>
-          <li><time datetime="2026-08-16">16–19 Aug</time><p>The CTO asked for a list of trusted destinations. The proxy already supported restrictions, but they were off. The team enabled outbound and inbound network policies.</p></li>
-          <li><time datetime="2026-08-25">25 Aug</time><p>A broker upgrade enabled merge requests. The customer also ran an unannounced, day-long penetration test.</p></li>
-          <li><time datetime="2026-09-02">2 Sep</time><p>We shipped security changes and asked the CTO to repeat the checks.</p></li>
-          <li><time datetime="2026-10">October</time><p>Admins could assign a separate tool bundle to each Slack channel.</p></li>
-          <li><time datetime="2026-11-05">5 Nov</time><p>The CTO asked for names alongside IDs in the access console so he could audit offboarding.</p></li>
-        </ol>
-      </section>
-
       <section id="review">
         <h2 class="ml-heading">An unannounced penetration test<span class="ml-stop">.</span></h2>
-        <p>On 25 August, the customer ran a day-long penetration test as part of an internal security audit. The team gave Mouline no advance notice, so we had no opportunity to change the configuration or disable tools ahead of the test.</p>
-        <p>That evening, the CTO spent about an hour checking Nova’s permissions in Slack. The four findings below come from that thread.</p>
+        <p>On the evening of 25 August, the CTO’s questions to Nova caught our attention. We asked in Slack whether the team was running a penetration test.</p>
+        <p>The customer confirmed they were. The day-long penetration test was part of their internal security audit. They’d given Mouline no advance notice, so we had no opportunity to change the configuration or disable tools beforehand.</p>
+        <p>The CTO spent about an hour checking permissions in Slack. These four observations come from that thread.</p>
         <dl class="findings">
-          <dt>One credential was absent</dt>
-          <dd>Nova declined to disclose a credential. The value was also absent from her container. Even if Nova had agreed, she didn’t have that value to share.</dd>
+          <dt>The credential Nova couldn’t see</dt>
+          <dd>Nova declined to share a credential with the CTO. The more useful finding was that the value was absent from her container. Even if she’d agreed, she had nothing to hand over.</dd>
           <dt>The provider refused a separate request</dt>
           <dd>Anthropic rejected a request before Nova could act. That exchange tells us nothing about whether the local file policy would have blocked it.</dd>
           <dt>An outbound request failed</dt>
@@ -791,25 +783,39 @@ gcloud iam service-accounts create shadow-broker</code></pre>
       </section>
 
       <section id="open">
-        <h2 class="ml-heading">Incidents and open issues<span class="ml-stop">.</span></h2>
-        <h3>20 September · A search exhausted the VM’s memory</h3>
-        <p>A regular expression search over logs exhausted the VM’s memory. Nova was down for most of the day. We added a memory limit to her container and monitoring to catch the same pattern earlier.</p>
+        <h2 class="ml-heading">The search that took Nova offline<span class="ml-stop">.</span></h2>
+        <p>By September, people outside engineering were investigating issues themselves. On 10 September a customer success manager asked Nova whether the team had set up a payment provider’s schema for a client. They worked through it together in the Slack thread.</p>
+        <p>On 20 September, a regular expression search over logs consumed all the available memory on the VM. Nova was down for most of the day.</p>
+        <p>We’d spent the summer deciding which data Nova could read. We also needed a limit on how much memory she could use while reading it. We capped the container’s memory and added monitoring to catch the same pattern earlier.</p>
         <h3>Warehouse permissions</h3>
-        <p>The CTO wanted a warehouse query to respect the rights of the individual who asked in Slack. Channel membership alone couldn’t answer that question. The November review still listed per-user authorisation as pending.</p>
+        <p>October’s channel controls left one question open. What if two people in the same Slack channel had different permissions in the warehouse? The CTO wanted each query to run with the rights of the person asking.</p>
         <h3>Offboarding</h3>
         <p>The access console listed Slack users and channels by ID. In November the CTO pointed out that he couldn’t reliably check a departing employee’s access against that list. He asked for names beside the IDs.</p>
       </section>
 
       <section id="work">
-        <h2 class="ml-heading">Production examples<span class="ml-stop">.</span></h2>
-        <h3>15 August · An upstream outage</h3>
-        <p>Several Airbyte syncs failed together. Nova read the replication logs and traced the failures to a likely outage at Adjust, the attribution provider. She checked the next day that the syncs had recovered and saved the investigation steps as a runbook.</p>
-        <h3>10 September · A schema check in Slack</h3>
-        <p>A customer success manager wanted to know whether the team had configured a payment provider’s schema for a client. They worked through the question with Nova in the original thread.</p>
-        <h3>10 November · A post-upgrade health check</h3>
-        <p>We deployed a large update the night before. Nova scheduled a follow-up and posted the results at 06:00 UTC. All 14 Airflow instances were healthy. Loki and VictoriaMetrics answered, as did the tools behind the broker.</p>
-        <p>One ClickHouse instance was down. Nova compared the start of the outage with the deployment time. The instance had already been unavailable for about ten hours when the upgrade began.</p>
-        <p>Later that month, Nova proposed a change to an import that took 100 minutes. <a href="../nova-operations/#run">Follow the merge request through the engineer’s test →</a></p>
+        <h2 class="ml-heading">The 06:00 health check<span class="ml-stop">.</span></h2>
+        <p>On the night of 9 November, we deployed a large update. Nova scheduled a check for the following morning. At 06:00 UTC she posted the results in Slack.</p>
+        <p>All 14 Airflow instances were healthy. Loki and VictoriaMetrics answered, as did every tool behind the broker. One ClickHouse instance was down.</p>
+        <p>It was the same question the team had faced in August, only this time the supplier was us. Had our release caused the outage?</p>
+        <p>Nova compared the timestamps. By 06:00, the instance had been down for about 19 hours. It had already been offline for ten hours when our upgrade began.</p>
+      </section>
+
+      <section id="rollout">
+        <h2 class="ml-heading">Rollout timeline<span class="ml-stop">.</span></h2>
+        <p>Between June and November 2026, the team went from two alert channels with read access to reviewing code changes proposed by Nova.</p>
+        <ol class="history" aria-label="Deployment timeline, 2026">
+          <li><time datetime="2026-06-19">19 Jun</time><p>The pilot started with two Slack channels, logs and metrics. GitLab and the warehouse were out of scope.</p></li>
+          <li><time datetime="2026-07-01">1 Jul</time><p>We handed over the Shadow Broker image, source access and installation notes.</p></li>
+          <li><time datetime="2026-07-09">9 Jul</time><p>The first request through the customer’s broker worked.</p></li>
+          <li><time datetime="2026-07-16">16–23 Jul</time><p>The team enabled read access to selected GitLab repositories, then connected Airflow and Loki.</p></li>
+          <li><time datetime="2026-08-10">10 Aug</time><p>The team required merge requests for code changes. For the warehouse, the CTO wanted permissions to follow the person asking.</p></li>
+          <li><time datetime="2026-08-16">16–19 Aug</time><p>The CTO asked for a list of trusted destinations. The proxy already supported restrictions, but they were off. The team enabled outbound and inbound network policies.</p></li>
+          <li><time datetime="2026-08-25">25 Aug</time><p>A broker upgrade enabled merge requests. The customer also ran an unannounced, day-long penetration test.</p></li>
+          <li><time datetime="2026-09-02">2 Sep</time><p>We shipped security changes and asked the CTO to repeat the checks.</p></li>
+          <li><time datetime="2026-10">October</time><p>Admins could assign a separate tool bundle to each Slack channel.</p></li>
+          <li><time datetime="2026-11-05">5 Nov</time><p>The CTO asked for names alongside IDs in the access console so he could audit offboarding.</p></li>
+        </ol>
       </section>
 
       <section id="checklist">
