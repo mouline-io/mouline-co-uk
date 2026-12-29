@@ -150,15 +150,17 @@ small,.source{color:var(--ml-muted);font-size:14px;line-height:1.55}
 .hero h1{margin:26px 0 22px;font-size:clamp(44px,5.08vw,74px);letter-spacing:-.049em;text-wrap:initial}
 .hero .ml-lead{max-width:42ch}
 .hero .ml-actions,.end .ml-button{margin-top:28px}
-.clock{position:relative;isolation:isolate}
-.clock:before{content:'';position:absolute;inset:-2% -6%;background:radial-gradient(var(--ml-edge) 1px, transparent 1.3px) center/17px 17px;mask-image:radial-gradient(ellipse,black 42%,transparent 73%);z-index:-1}
-.clock img,.clock canvas{display:block;width:107%;height:auto;aspect-ratio:5/4;margin-left:-2%}
-.clock canvas{position:absolute;top:0;left:0;opacity:0}
-.clock.live canvas{opacity:1}
-.clock.live img{opacity:0}
-#replay{position:absolute;right:-2%;bottom:3%;width:44px;height:44px;border:1px solid var(--ml-edge);border-radius:50%;background:var(--ml-paper);color:var(--ml-soft);display:grid;place-items:center}
-#replay:hover{background:var(--ml-card);color:var(--ml-ink)}
-#replay svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.clock{min-width:0}
+.clock-view{position:relative;width:105%;margin-left:-1%;aspect-ratio:5/4;isolation:isolate;overflow:hidden;border-radius:18px;user-select:none}
+.clock-view:before{content:'';position:absolute;inset:0;background:radial-gradient(#8c806579 .86px,transparent 1.1px) 0 0/18px 18px;mask-image:radial-gradient(ellipse,#000 38%,transparent 73%)}
+.clock-view img,.clock-view canvas,.clock-poster{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.clock-scene,.clock.live .clock-poster{visibility:hidden}
+.clock.live .clock-scene{visibility:visible}
+.clock.ready .clock-view{cursor:pointer}
+.clock.live[data-view="0"] .clock-view{cursor:grab;touch-action:pan-y pinch-zoom}
+.clock.live[data-view="0"] .clock-view:active{cursor:grabbing}
+.clock[data-view="1"] .clock-poster{transform:translate(-47%,39%) scale(2.12)}
+.clock[data-view="2"] .clock-poster{transform:translate(9%,-13%) scale(2.24)}
 .ticket{position:relative;display:grid;grid-template-columns:28% 1fr;border-radius:6px;background:var(--ml-card);box-shadow:0 1px 2px #34281726,0 14px 24px -16px #39271040;border:1px solid var(--ml-rule)}
 .stub,.cap,.tape,.volume,.period,.checked b,.corrections article span,.run time{font:500 12px/1.45 var(--ml-mono);letter-spacing:.07em;text-transform:uppercase}
 .stub{position:relative;padding:24px 10%;border-right:2px dashed var(--ml-edge);color:var(--ml-soft);display:flex;flex-direction:column;justify-content:center}
@@ -372,7 +374,7 @@ small,.source{color:var(--ml-muted);font-size:14px;line-height:1.55}
  .arithmetic p{font-size:13px}
  .method>ol li{display:block}
  .method>ol li p{margin-top:8px}
- .clock img,.clock canvas{width:104%}
+ .clock-view{width:104%}
  .fields{gap:14px}
 }
 @media(max-width:820px){
@@ -388,9 +390,7 @@ small,.source{color:var(--ml-muted);font-size:14px;line-height:1.55}
  .hero h1{font-size:clamp(37px,10vw,65px);margin:20px 0 16px}
  .hero .ml-actions{margin-top:22px;gap:10px}
  .clock{width:min(100%,480px);margin:auto}
- .clock img,.clock canvas{width:102%;margin-left:-1%}
- .clock:before{inset:2% -2%}
- #replay{right:0;bottom:8%}
+ .clock-view{width:100%;margin:14px auto 0}
  .ticket{grid-template-columns:1fr}
  .stub{border:0;border-bottom:2px dashed var(--ml-edge);padding:20px 6%;display:grid;grid-template-columns:1fr auto;align-items:center}
  .stub:before,.stub:after{bottom:-10px;top:auto}
@@ -460,8 +460,8 @@ small,.source{color:var(--ml-muted);font-size:14px;line-height:1.55}
  .dial dl{grid-template-columns:1fr 1fr}
 }
 @media print{
- .mn-head,.mn-foot,.ml-actions,.jobs,#replay,.reset,.edits,.choices,.clock canvas{display:none!important}
- .clock.live img{opacity:1}
+ .mn-head,.mn-foot,.ml-actions,.jobs,.reset,.edits,.choices,.clock canvas{display:none!important}
+ .clock[data-view] .clock-poster{visibility:visible;transform:none}
  .job[hidden]{display:grid!important}
  .dark,.paper,.monitor,.ticket{print-color-adjust:exact}
  .band,.ml-section{padding-block:30px}
@@ -599,10 +599,14 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
         <a class="ml-button ml-outline" href="#return">Try the calculator</a>
       </div>
     </div>
-    <figure class="clock">
-      <img src="time-clock.webp" width="1600" height="1280" alt="A Mouline time clock punches an estimate of 130 hours saved onto the November card." fetchpriority="high">
-      <canvas aria-hidden="true"></canvas>
-      <button type="button" id="replay" hidden aria-label="Replay the time clock" title="Replay the time clock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.6 9.7a8.6 8.6 0 1 1 .7 6.2"/></svg></button>
+    <figure class="clock" data-view="0">
+      <div class="clock-view" role="img" aria-label="A Mouline time clock punches an estimate of 130 hours saved onto the November card.">
+        <canvas class="clock-scene" aria-hidden="true"></canvas>
+        <div class="clock-poster">
+          <img src="time-clock.webp" width="1600" height="1280" alt="" fetchpriority="high">
+          <canvas width="1200" height="960" aria-hidden="true"></canvas>
+        </div>
+      </div>
     </figure>
   </section>
   <section class="ml-frame ticket" id="sum" aria-labelledby="estimate">
@@ -1138,6 +1142,28 @@ calculate();
 <script type="module">
 // Clock model · generated
 // Model shared by the inline animation and the still renderer.
+// Camera yaw, tilt, target (x, y, z) and width for the three hero views.
+const clockViews = [
+  [-.42, .3, .1, 2.55, 0, 9.7],
+  [.21, .14, 2.25, 3.79, .7, 4.85],
+  [-.05, .04, -.95, 2.64, 1.5, 4.12]
+];
+
+function clockAngles(now, showSeconds) {
+  const s = showSeconds ? now.getSeconds() : 0;
+  const m = now.getMinutes() + s / 60;
+  const h = now.getHours() % 12 + m / 60;
+  return [h * Math.PI / 6, m * Math.PI / 30, s * Math.PI / 30];
+}
+
+function paintDial(c, w) {
+  const pi = Math.PI;
+  c.translate(w / 2, w / 2); c.beginPath(); c.arc(0, 0, w / 2 - 2, 0, pi * 2); c.fillStyle = '#fbf6e8'; c.fill();
+  for (let i = 0; i < 60; i++) { c.save(); c.rotate(i * pi / 30); c.fillStyle = i % 5 ? '#8a8272' : '#1c1a16'; c.fillRect(i % 5 ? -3 : -9, -480, i % 5 ? 6 : 18, i % 5 ? 28 : 62); c.restore(); }
+  c.fillStyle = '#1c1a16'; c.font = '800 112px Libre Franklin, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  [[12, 0, -345], [3, 350, 8], [6, 0, 352], [9, -350, 8]].forEach(([t, x, y]) => c.fillText(t, x, y));
+}
+
 async function makeClock(canvas) {
   const [{studio}, T] = await Promise.all([
     import('../../products/platform/scene/studio.js'),
@@ -1167,19 +1193,14 @@ async function makeClock(canvas) {
   // Dial
   cylinder(g, chrome, -.95, 2.64, 1.36, 1.36, .22, 'z', 72);
   cylinder(g, black, -.95, 2.64, 1.44, 1.27, .1, 'z', 72);
-  const face = paint(1024, 1024, (c, w) => {
-    c.translate(w / 2, w / 2); c.beginPath(); c.arc(0, 0, w / 2 - 2, 0, pi * 2); c.fillStyle = '#fbf6e8'; c.fill();
-    for (let i = 0; i < 60; i++) { c.save(); c.rotate(i * pi / 30); c.fillStyle = i % 5 ? '#8a8272' : '#1c1a16'; c.fillRect(i % 5 ? -3 : -9, -480, i % 5 ? 6 : 18, i % 5 ? 28 : 62); c.restore(); }
-    c.fillStyle = '#1c1a16'; c.font = '800 112px Libre Franklin, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    [[12, 0, -345], [3, 350, 8], [6, 0, 352], [9, -350, 8]].forEach(([t, x, y]) => c.fillText(t, x, y));
-  });
+  const face = paint(1024, 1024, paintDial);
   const plane = new T.PlaneGeometry(1, 1);
   const dial = object(g, plane, mat(0xffffff, .6, 0, {map: face, transparent: true}), -.95, 2.64, 1.497); dial.scale.set(2.4, 2.4, 1);
   dial.castShadow = false;
-  const hand = (m, a, l, w, z) => { const h = group(g, -.95, 2.64, z); h.rotation.z = -a; box(h, m, 0, l / 2 - .12, 0, w, l, .035, .01); return h; };
-  hand(black, pi * 2 * (10 + 10 / 60) / 12, .72, .11, 1.54);
-  hand(black, pi * 2 * 10 / 60, 1.02, .075, 1.58);
-  const seconds = hand(red, pi * 2 * 41 / 60, 1.08, .03, 1.62);
+  const hand = (m, l, w, z) => { const h = group(g, -.95, 2.64, z); box(h, m, 0, l / 2 - .12, 0, w, l, .035, .01); return h; };
+  const hours = hand(black, .72, .11, 1.54);
+  const minutes = hand(black, 1.02, .075, 1.58);
+  const seconds = hand(red, 1.08, .03, 1.62);
   cylinder(seconds,red,0,-.2,0,.055,.04,'z',20);
   cylinder(g, red, -.95, 2.64, 1.64, .1, .07, 'z', 32);
   // Stamping head and card
@@ -1189,22 +1210,23 @@ async function makeClock(canvas) {
   box(g, chrome, 2.25, 3.25, .72, 1.72, .07, .07, .02);
   box(g, chrome, 2.25, 3.25, .38, 1.72, .07, .07, .02);
   decal(g, 2.25, 2.98, 1.357, 1.5, .3, 'HOURS SAVED', '#fff7ea', 'bold 70px Arial');
-  const art = paint(720, 1200, (c, w, h) => {
+  const timeCard = stamped => paint(720, 1200, (c, w, h) => {
     c.fillStyle = '#fbf3dc'; c.fillRect(0, 0, w, h);
     c.fillStyle = '#ec4021'; c.fillRect(0, 0, w, 150);
     c.fillStyle = '#fffaf0'; c.font = '800 82px Libre Franklin, Arial'; c.textBaseline = 'middle'; c.fillText('NOVEMBER', 46, 80, w-92);
     c.fillStyle='#153a34'; c.textAlign='center'; c.font='900 207px Arial';
-    c.fillText('130 h', w/2, 313);
+    if (stamped) c.fillText('130 h', w/2, 313);
     // One mark is one hour: 160 by hand, 30 still spent by people
     for (let i = 0; i < 160; i++) {
       const x = 64 + (i % 10) * 66, y = 500 + Math.floor(i / 10) * 34;
       c.beginPath(); c.roundRect(x - 17, y - 11, 34, 22, 6);
-      if (i < 130) { c.fillStyle = '#153a34'; c.fill(); } else { c.strokeStyle = '#a99c80'; c.lineWidth = 5; c.stroke(); }
+      if (stamped && i < 130) { c.fillStyle = '#153a34'; c.fill(); } else { c.strokeStyle = '#a99c80'; c.lineWidth = 5; c.stroke(); }
     }
   });
+  const blank = timeCard(false), punched = timeCard(true);
   const card = group(g, 2.25, 4.22, .55); card.rotation.x = -.05;
   box(card, white, 0, 0, 0, 1.42, 2.36, .035, .01);
-  const sheet = object(card, plane, mat(0xffffff, .75, 0, {map: art}), 0, 0, .021); sheet.scale.set(1.4, 2.333, 1);
+  const sheet = object(card, plane, mat(0xffffff, .75, 0, {map: punched}), 0, 0, .021); sheet.scale.set(1.4, 2.333, 1);
   sheet.castShadow = false;
   [0, 1, 2].forEach(i => { cylinder(g, chrome, 1.72 + i * .53, 1.95, 1.33, .19, .08, 'z', 32); cylinder(g, glowing[i], 1.72 + i * .53, 1.95, 1.38, .13, .1, 'z', 32); });
   vents(g, 2.25, 1.35, 1.306, 8, .16, .06, .32);
@@ -1215,68 +1237,225 @@ async function makeClock(canvas) {
   box(lever, red, 0, 1.78, 0, .5, .5, .5, .24);
   cable(g, red, .1, [[-3.15, 1.5, -.4], [-3.85, 1.6, -.2], [-3.95, 2.4, .1], [-3.7, 3.1, .1], [-3.15, 3.2, -.2]]);
   [1.5, 3.2].forEach(y => cylinder(g, black, -3.2, y, -.3, .17, .2, 'x'));
-  const [yaw, tilt, cy, size, ox] = [-.42, .3, 2.55, 9.7, .1];
-  const width = Math.min(1600, Math.round(canvas.clientWidth * Math.max(1.5,devicePixelRatio)));
+  const ray = new T.Raycaster();
+  function onDial(x, y) {
+    ray.setFromCamera({x:2*x-1, y:1-2*y}, camera);
+    return ray.intersectObject(dial).length > 0;
+  }
   renderer.setPixelRatio(1);
-  renderer.setSize(width,Math.round(width*.8),false);
-  bufferSize.set(canvas.width,canvas.height);
   camera.aspect=1.25;
-  const d = size / (2 * Math.tan(camera.fov * pi / 360) * camera.aspect);
-  V.set(ox, cy, 0);
-  camera.position.set(Math.sin(yaw) * Math.cos(tilt),Math.sin(tilt),Math.cos(yaw)*Math.cos(tilt)).multiplyScalar(d).add(V);
-  camera.lookAt(V);
+  const halfFov = Math.tan(camera.fov * pi / 360);
   camera.updateProjectionMatrix();
   function ramp(t,a,b) {
     const x=Math.max(0,Math.min(1,(t-a)/(b-a)));
     return x*x*(3-2*x);
   }
   // Feed the card into the housing, pull the lever and eject the punched card.
-  return function render(t) {
+  function render(t, pose = clockViews[0], now = new Date(), showSeconds = true) {
+    const width = Math.min(1600, Math.round(canvas.clientWidth * Math.max(1.5,devicePixelRatio)));
+    if (!width) return;
+    if (canvas.width !== width || canvas.height !== Math.round(width*.8)) {
+      renderer.setSize(width, Math.round(width*.8), false);
+      bufferSize.set(canvas.width,canvas.height);
+    }
+    const [yaw, tilt, x, y, z, size] = pose;
+    V.set(x, y, z);
+    const distance = size / (2 * halfFov * camera.aspect);
+    // Keep the nearest corner of the 6.8 × 3.6 base inside the bottom of the frame.
+    const sin = Math.sin(tilt), cos = Math.cos(tilt);
+    const near = 3.4 * Math.abs(Math.sin(yaw)) - V.x * Math.sin(yaw) + 1.8 * Math.abs(Math.cos(yaw));
+    const fit = (V.y*cos + near*sin) / (.98*halfFov) + near*cos - V.y*sin;
+    const framing = ramp(size, 5, clockViews[0][5]);
+    const radius = distance + framing * Math.max(0, fit - distance);
+    camera.position.set(Math.sin(yaw)*cos, sin, Math.cos(yaw)*cos).multiplyScalar(radius).add(V);
+    camera.lookAt(V);
+    // Stamp while the total is inside the housing. The still renderer uses t = 1.
+    sheet.material.map = t < .48 ? blank : punched;
     const feed = ramp(t,.04,.32)-ramp(t,.58,.94);
     const pull = ramp(t,.28,.48)-ramp(t,.5,.8);
     card.position.y=4.22-1.58*feed;
     lever.rotation.x=.5+pull*1.18;
-    seconds.rotation.z=-pi*2*(39+ramp(t,.14,.17)+ramp(t,.64,.67))/60;
+    const [h, m, s] = clockAngles(now, showSeconds);
+    hours.rotation.z = -h;
+    minutes.rotation.z = -m;
+    seconds.visible = showSeconds;
+    seconds.rotation.z = -s;
     renderer.shadowMap.needsUpdate = true;
     renderer.render(scene,camera);
-  };
+  }
+  return {render, onDial};
 }
 // End clock model
-const stillMotion=matchMedia('(prefers-reduced-motion: reduce)');
-const clock=document.querySelector('.clock');
-const canvas=clock.querySelector('canvas');
-const replay=document.querySelector('#replay');
-if (!stillMotion.matches && 'WebGL2RenderingContext' in window && location.protocol!=='file:') {
-  let playing=false;
-  function still(){
-    clock.classList.remove('live');
-    replay.hidden=true;
-    playing=false;
+const clock = document.querySelector('.clock');
+const view = clock.querySelector('.clock-view');
+const canvas = clock.querySelector('.clock-scene');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const overviewLabel = view.getAttribute('aria-label');
+const poster = clock.querySelector('.clock-poster canvas').getContext('2d');
+let rig, current = 0, pose = clockViews[0], transition, punchStart, drag;
+let visible = false, frame, timer, intro = true;
+
+// Cover the still's printed hands with a live dial while loading or without WebGL.
+// The transform projects the dial onto the 5:4 poster in its original camera pose.
+function drawPoster(now) {
+  if (!poster) return;
+  poster.setTransform(1,0,0,1,0,0);
+  poster.clearRect(0,0,1200,960);
+  poster.setTransform(.3,-.041,0,.308,548,537);
+  poster.translate(-512,-512);
+  paintDial(poster,1024);
+  clockAngles(now,!reduced.matches).forEach((angle,i) => {
+    if (i===2 && reduced.matches) return;
+    const width = [43,30,12][i];
+    poster.save();
+    poster.rotate(angle);
+    poster.fillStyle = i===2 ? '#cb361e' : '#1c1a16';
+    poster.fillRect(-width/2, -[265,382,410][i], width, [310,430,505][i]);
+    poster.restore();
+  });
+  poster.fillStyle = '#cb361e';
+  poster.beginPath(); poster.arc(0,0,40,0,Math.PI*2); poster.fill();
+}
+
+function request() {
+  clearTimeout(timer);
+  if (visible && !document.hidden && !frame) frame = requestAnimationFrame(draw);
+}
+function draw(time) {
+  frame = 0;
+  if (!visible || document.hidden) return;
+  const now = new Date();
+  if (transition) {
+    const p = Math.min(1, Math.max(0, (time-transition.start)/750));
+    pose = transition.from.map((v,i)=>v+(clockViews[current][i]-v)*p*p*(3-2*p));
+    if (p===1) { pose = clockViews[current]; transition = null; }
   }
-  canvas.addEventListener('webglcontextlost',still);
-  stillMotion.addEventListener('change',still);
-  makeClock(canvas).then(render=>{
-    function play(){
-      if(playing || stillMotion.matches)return;
-      playing=true;
-      let start;
-      function frame(time){
-        if (!playing)return;
-        start??=time;
-        const t=Math.min((time-start)/2000,1);
-        render(t);
-        clock.classList.add('live');
-        if(t<1)requestAnimationFrame(frame);
-        else{
-          playing=false;
-          replay.hidden=false;
-        }
-      }
-      requestAnimationFrame(frame);
-    }
-    replay.onclick=play;
-    play();
-  }).catch(still);
+  let punch = 1;
+  if (punchStart != null) {
+    punch = Math.min(1, Math.max(0, (time-punchStart)/2000));
+    if (punch===1) punchStart = null;
+  }
+  if (rig) {
+    rig.render(punch,pose,now,!reduced.matches);
+    clock.classList.add('live');
+  } else drawPoster(now);
+
+  // Re-read wall time on every tick, including after returning from a hidden tab.
+  if (transition || punchStart != null) request();
+  else {
+    const period = reduced.matches ? 60000 : 1000;
+    timer = setTimeout(request, period - now.getTime()%period);
+  }
+}
+// The machine is the only control. Keyboard activation cycles through its two details.
+function describeView() {
+  const next = ['Open November time card','Show local time','Return to overview'];
+  const hint = rig ? ' Arrow keys turn the clock. Home resets the view.' : '';
+  const descriptions = [overviewLabel + hint, 'November time card, estimated 130 hours saved.', 'Clock showing your local time.'];
+  view.setAttribute('aria-label',next[current]);
+  view.setAttribute('aria-description',descriptions[current]);
+}
+function select(index) {
+  intro = false;
+  current = index;
+  clock.dataset.view = index;
+  describeView();
+  const animate = rig && !reduced.matches;
+  const from = pose.slice();
+  const target = clockViews[index][0];
+  from[0] = target + Math.atan2(Math.sin(from[0]-target),Math.cos(from[0]-target));
+  transition = animate ? {from,start:performance.now()} : null;
+  if (!transition) pose = clockViews[index];
+  punchStart = animate && index===1 ? performance.now() : null;
+  request();
+}
+// A tap opens the detail under the pointer. A drag only turns the overview.
+function turn(x,y) {
+  intro = false;
+  transition = null;
+  pose = [x, Math.min(.95, Math.max(.06,y)), ...clockViews[0].slice(2)];
+  request();
+}
+view.addEventListener('pointerdown',e=>{
+  if (!e.isPrimary || e.button!==0) return;
+  view.setPointerCapture(e.pointerId);
+  drag = {id:e.pointerId,x:e.clientX,y:e.clientY,pose,moved:false};
+});
+view.addEventListener('pointermove',e=>{
+  if (drag?.id !== e.pointerId) return;
+  const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+  if (!drag.moved && Math.hypot(dx,dy)<6) return;
+  if (!drag.moved && e.pointerType==='touch' && Math.abs(dy)>=Math.abs(dx)) {
+    drag = null;
+    return;
+  }
+  drag.moved = true;
+  if (!rig || current!==0) return;
+  const speed = 5/view.clientWidth;
+  turn(drag.pose[0]-dx*speed,drag.pose[1]+dy*speed*.66);
+});
+function release(e) {
+  if (drag?.id !== e.pointerId) return;
+  const tap = e.type==='pointerup' && !drag.moved;
+  drag = null;
+  if (!tap) return;
+  const box=view.getBoundingClientRect();
+  const x=(e.clientX-box.left)/box.width, y=(e.clientY-box.top)/box.height;
+  const dial = rig ? rig.onDial(x,y) : Math.hypot((x-.46)/.13,(y-.56)/.17)<1;
+  select(current ? 0 : dial ? 2 : 1);
+}
+for (const event of ['pointerup','pointercancel','lostpointercapture']) view.addEventListener(event,release);
+view.addEventListener('click',e=>{ if (e.detail===0) select((current+1)%3); });
+view.addEventListener('keydown', e=>{
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key==='Home' || e.key==='Escape') select(0);
+  else if (rig && current===0 && e.key.startsWith('Arrow')) {
+    const x = e.key==='ArrowLeft' ? .25 : e.key==='ArrowRight' ? -.25 : 0;
+    const y = e.key==='ArrowUp' ? .12 : e.key==='ArrowDown' ? -.12 : 0;
+    turn(pose[0]+x,pose[1]+y);
+  } else if (e.key==='Enter' || e.key===' ') {
+    if (!e.repeat) select((current+1)%3);
+  }
+  else return;
+  e.preventDefault();
+});
+
+clock.classList.add('ready');
+view.setAttribute('role','button');
+view.tabIndex = 0;
+describeView();
+
+function sync() {
+  if (rig && visible && !document.hidden && intro && !reduced.matches) {
+    intro=false;
+    punchStart=performance.now();
+  }
+  request();
+}
+new IntersectionObserver(([entry])=>{
+  visible = entry.isIntersecting;
+  sync();
+}).observe(view);
+document.addEventListener('visibilitychange',sync);
+reduced.addEventListener('change',()=>{
+  transition = punchStart = null;
+  pose = clockViews[current];
+  intro = false;
+  request();
+});
+new ResizeObserver(request).observe(view);
+canvas.addEventListener('webglcontextlost',()=>{
+  rig=null;
+  describeView();
+  clock.classList.remove('live');
+  request();
+});
+if ('WebGL2RenderingContext' in window && location.protocol !== 'file:') {
+  makeClock(canvas).then(model=>{
+    rig = model;
+    describeView();
+    sync();
+  }).catch(()=>{ /* The poster keeps a working dial and all three views. */ });
 }
 </script>
 </body>
