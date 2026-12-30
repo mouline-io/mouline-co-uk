@@ -136,6 +136,8 @@
 .study-parts span{font:500 12px var(--ml-mono)}
 @media(max-width:550px){.study-parts{font-size:13px;gap:14px}.study-parts a{gap:5px}.study-parts span{display:none}}
 @media(max-width:365px){.study-parts{font-size:12px;gap:9px}}
+@media(max-width:620px){.study-parts{gap:14px}.study-parts a:last-child{max-width:15ch;text-align:right;line-height:1.25}.study-parts span{display:none}}
+@media(max-width:380px){.study-parts{gap:8px;font-size:12px}.study-parts a:first-child{white-space:nowrap}}
 @media print{.study-parts{display:none}}
 html{scroll-padding-top:92px}
 [hidden]{display:none!important}
@@ -601,7 +603,7 @@ html.embed .mn-head,html.embed .mn-foot{display:none}
   <nav class="ml-frame study-parts" aria-label="Case study parts">
     <a href="../">← Case studies</a>
     <a href="../nova-operations/" aria-current="page"><span>01</span> Operations</a>
-    <a href="../nova-security/"><span>02</span> Security</a>
+    <a href="../nova-security/"><span>02</span> Implementation and security</a>
   </nav>
   <section class="ml-frame hero" aria-labelledby="title">
     <div>
